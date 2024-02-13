@@ -434,67 +434,56 @@ public class MatchBoard : Singleton<MatchBoard>
             for (int y = 0; y < info.size.y; y++)
             {
                 Vector2Int position = new(x, y);
-                Vector2Int gravEdge = new(x, y);
-                Vector2Int swapDir = new Vector2Int(0, -1);
+                Vector2Int hightstPoint = new(x, y);
+                Vector2Int motionDirection = new Vector2Int(0, -1);
                 SlotType type = info.data.boardInfo[position.x, position.y].Type;
-                switch (info.data.gravity)
-                {
-                    case LevelInfo.Gravity.up:
-                        {
-                            //if slot below is air then slot is bottom slot for creation
-                            //else move downward and check
-                            swapDir = Vector2Int.up;
-                            while (board.IsSlot(new(x, gravEdge.y - 1)))
-                            {
-                                gravEdge.y--;
-                            }
-                        }
-                        break;
-                    case LevelInfo.Gravity.down:
-                        {
-                            //if slot above is air then slot is topmost slot for creation
-                            //else move upward and check
-                            swapDir = Vector2Int.down;
-                            while (board.IsSlot(new(x, gravEdge.y + 1)))
-                            {
-                                gravEdge.y++;
-                            }
-                        }
-                        break;
-                    case LevelInfo.Gravity.right:
-                        {
-                            swapDir = Vector2Int.right;
-                            while (board.IsSlot(new(gravEdge.x - 1, y)))
-                            {
-                                gravEdge.x--;
-                            }
-                        }
-                        break;
-                    case LevelInfo.Gravity.left:
-                        {
-                            swapDir = Vector2Int.left;
-                            while (board.IsSlot(new(gravEdge.x + 1, y)))
-                            {
-                                gravEdge.x++;
-                            }
-                        }
-                        break;
-                    default: break;
-                }
                 if (type is SlotType.normal)
                 {
-                    if (board.Get(position).id > 0 && board.IsInBoard(position + swapDir) && board.Get(position + swapDir).id == 0)
+                    switch (info.data.gravity)
                     {
-                        bool grav = board.Get(position).id != 0 && !IsAirSlots(x + swapDir.x, y + swapDir.y); 
-                        bool isTopAir = board.Get(new Vector2Int(x + swapDir.x, y + swapDir.y)).id == 0;
-                        if (grav)
-                        {
-                            SwapSlots(position, position + swapDir);
-                            found = true;
-                        }
-
+                        case LevelInfo.Gravity.up:
+                            {
+                                //if slot below is air then slot is bottom slot for creation
+                                //else move downward and check
+                                motionDirection = Vector2Int.up;
+                                while (board.IsSlot(new(x, hightstPoint.y - 1)))
+                                {
+                                    hightstPoint -= motionDirection;
+                                }
+                            }
+                            break;
+                        case LevelInfo.Gravity.down:
+                            {
+                                //if slot above is air then slot is topmost slot for creation
+                                //else move upward and check
+                                motionDirection = Vector2Int.down;
+                                while (board.IsSlot(new(x, hightstPoint.y + 1)))
+                                {
+                                    hightstPoint -= motionDirection;
+                                }
+                            }
+                            break;
+                        case LevelInfo.Gravity.right:
+                            {
+                                motionDirection = Vector2Int.right;
+                                while (board.IsSlot(new(hightstPoint.x - 1, y)))
+                                {
+                                    hightstPoint -= motionDirection;
+                                }
+                            }
+                            break;
+                        case LevelInfo.Gravity.left:
+                            {
+                                motionDirection = Vector2Int.left;
+                                while (board.IsSlot(new(hightstPoint.x + 1, y)))
+                                {
+                                    hightstPoint -= motionDirection;
+                                }
+                            }
+                            break;
+                        default: break;
                     }
-                    bool makeNew = board.Get(position).id == 0 && (position == gravEdge) && board.IsInBoard(position + swapDir) && board.Get(position + swapDir).id > 0;
+                    bool makeNew = board.Get(position).id == 0 && (position == hightstPoint);
                     if (makeNew)
                     {
                         board.Insert(SlotType.normal, position);
@@ -508,6 +497,16 @@ public class MatchBoard : Singleton<MatchBoard>
                             board.boardItems[x, y].Move();
                         }
                         found = true;
+                    }
+                    else if (board.Get(position).id > 0 && board.IsInBoard(position + motionDirection))
+                    {
+                        var end = board.Get(position + motionDirection);
+                        if (end.id == 0 && info.data.boardInfo[end.pos.x, end.pos.y].Type == SlotType.normal)
+                        {
+                            SwapSlots(position, end.pos);
+                        }
+                        found = true;
+
                     }
                 }
             }
@@ -797,6 +796,10 @@ public class MatchBoard : Singleton<MatchBoard>
     {
         info.state = GameData.GameState.target_failed;
         HandlePostRun();
+    }
+    private void OnDestroy()
+    {
+        
     }
     [System.Serializable]
     public class UIElements

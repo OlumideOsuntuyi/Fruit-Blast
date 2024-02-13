@@ -15,7 +15,6 @@ namespace FruitBlast
             {SlotType.permanent, new(){-10} },
         };
 
-
         internal Slot[,] board = new Slot[0, 0];
         internal Match[,] boardItems = new Match[0, 0];
         int x => MatchBoard.Instance._info.size.x;
@@ -26,7 +25,6 @@ namespace FruitBlast
         {
             board = new Slot[info.size.x, info.size.y];
             boardItems = new Match[info.size.x, info.size.y];
-
             specials = new();
             for (int phase = 0; phase < (int)MatchItem.Phase.colorbomb + 1; phase++)
             {
@@ -99,64 +97,105 @@ namespace FruitBlast
         {
             int changeCount = 0;
             float size = x * y;
+            if(size == 0)
+            {
+                Debug.Log($"size of board is 0");
+            }
             int cb = Random.Range(-20, 0 + 1);
             List<Vector2Int> adjacent = new() { new(-1, 0), new(1, 0), new(0, 1), new(0, -1), };
+            float chance = (amount / size) * 100f;
+            int checkCount = 0;
             while (changeCount < amount)
             {
-                for (int i = 0; i < x; i++)
+                foreach(var slot in board)
                 {
-                    for (int j = 0; j < y; j++)
+                    var pos = slot.pos;
+                    if (changeCount < amount)
                     {
-                        var pos = new Vector2Int(i, j);
-                        if(changeCount < amount)
+                        if (slot.id > 0)
                         {
-                            if (IsSlot(pos) && Get(pos).phase is MatchItem.Phase.normal)
+                            bool can = slot.phase is MatchItem.Phase.normal;
+                            foreach (var adj in adjacent)
                             {
-                                bool can = true;
-                                foreach (var adj in adjacent)
+                                var pos_ = pos + adj;
+                                if (IsSlot(pos_))
                                 {
-                                    var pos_ = pos + adj;
-                                    if (IsSlot(pos_) && (Get(pos_).id == target || Get(pos_).phase is not MatchItem.Phase.normal))
+                                    if (Get(pos_).id == target || Get(pos_).phase is MatchItem.Phase.colorbomb)
                                     {
                                         can = false;
+                                        Debug.Log($"cannot place here - adjacent failed test");
                                         break;
                                     }
                                 }
-                                if(can)
+                            }
+                            if (can)
+                            {
+                                checkCount++;
+                                bool change = Chance((amount / size) * 100f);
+                                if (change)
                                 {
-                                    bool change = StaticShortcuts.GetRandomChance((amount / size) * 100f);
-                                    if (change)
+                                    slot.id = target;
+                                    slot.phase = MatchItem.Phase.target;
+                                    boardItems[pos.x, pos.y]?.Set(slot);
+                                    changeCount++;
+                                    await Task.Delay(250);
+                                }
+                                else
+                                {
+                                    Debug.Log($"cannot place here - failed chance pass");
+                                }
+                                if (cb == 0 && !change)
+                                {
+                                    bool change2 = Chance((amount / size) * 100f);
+                                    if (change2)
                                     {
-                                        board[i, j].id = target;
-                                        board[i, j].phase = MatchItem.Phase.target;
-                                        boardItems[i, j]?.Set(board[i, j]);
-                                        changeCount++;
-                                        await Task.Delay(250);
-                                    }
-                                    else if (cb == 0)
-                                    {
-                                        bool change2 = StaticShortcuts.GetRandomChance((amount / size) * 100f);
-                                        board[i, j].id = target;
-                                        board[i, j].phase = MatchItem.Phase.colorbomb;
-                                        boardItems[i, j]?.Set(board[i, j]);
+                                        slot.id = target;
+                                        slot.phase = MatchItem.Phase.colorbomb;
+                                        boardItems[pos.x, pos.y]?.Set(slot);
                                         cb++;
                                     }
                                 }
                             }
+                            else
+                            {
+                                Debug.Log($"cannot place here - failed adjacent pass");
+                            }
                         }
                         else
                         {
-                            break;
+                            if (IsInBoard(pos))
+                            {
+                                Debug.Log($"cannot place here - is not fruit {slot.Log()}");
+                            }
+                            else
+                            {
+                                Debug.Log($"cannot place here - is out of board");
+                            }
                         }
                     }
+                    else
+                    {
+                        break;
+                    }
                 }
-                Debug.Log($"{changeCount} changed to target of {amount}");
+                Debug.Log($"{changeCount} changed to target of {chance}% chance {amount} amount and size {size} - checked {checkCount} times of size {new Vector2Int(x, y)}");
+                await Task.Delay(50);
             }
             return changeCount;
+        }
+        bool Chance(float percentage)
+        {
+            percentage *= 100;
+            return Random.Range(0, 10000) <= percentage;
         }
         public void Insert(SlotType type, Vector2Int position)
         {
             int id = ids[type].Randomise();
+            if(type == SlotType.normal)
+            {
+                id = MatchBoard.Instance._info.data.acceptableTypes.Randomise();
+            }
+            Debug.Log($"ID: {id} inserted at slot type {type}");
             board[position.x, position.y] = new Slot(id, MatchItem.Phase.normal, position);
         }
         public List<Vector2Int> Check()
@@ -401,7 +440,7 @@ namespace FruitBlast
         }
         public bool IsSlot(Vector2Int a)
         {
-            return (a.x >= 0 && a.x < x) && (a.y >= 0 && a.y < y) && Get(a).id > 0;
+            return IsInBoard(a) && MatchBoard.Instance._info.data.boardInfo[a.x, a.y].Type == SlotType.normal;
         }
         public bool IsInBoard(Vector2Int a)
         {

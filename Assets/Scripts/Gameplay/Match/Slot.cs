@@ -44,5 +44,9 @@ namespace FruitBlast
                 brokenTimes = brokenTimes
             };
         }
+        public string Log()
+        {
+            return $"ID: {id} - Phase: {phase} - Position: {pos}";
+        }
     }
 }
