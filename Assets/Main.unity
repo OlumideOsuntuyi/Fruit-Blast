@@ -11846,2410 +11846,510 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   getLevels: 0
-  levelCount: 200
-  groupSize: 200
+  levelCount: 50
+  groupSize: 50
   Levels:
   - level: 0
-    board: 6
-    maxMoves: 50
-    maxTime: 0
-    targetScore: 19224
-    targetTypeAmount: 6
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 05000000020000000600000004000000
-    difficulty: 10000
-  - level: 0
-    board: 6
-    maxMoves: 52
-    maxTime: 0
-    targetScore: 29368
-    targetTypeAmount: 6
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 06000000030000000100000004000000
-    difficulty: 11200
-  - level: 0
-    board: 5
-    maxMoves: 51
-    maxTime: 0
-    targetScore: 37234
-    targetTypeAmount: 6
-    targetType: 4
-    gravity: 2
-    acceptableTypes: 05000000020000000100000004000000
-    difficulty: 12600
-  - level: 0
     board: 4
-    maxMoves: 48
-    maxTime: 0
-    targetScore: 59929
-    targetTypeAmount: 6
-    targetType: 2
-    gravity: 1
-    acceptableTypes: 03000000060000000500000002000000
-    difficulty: 14400
-  - level: 0
-    board: 1
-    maxMoves: 49
-    maxTime: 0
-    targetScore: 19568
-    targetTypeAmount: 7
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 02000000060000000400000005000000
-    difficulty: 15277.778
-  - level: 0
-    board: 7
-    maxMoves: 51
-    maxTime: 0
-    targetScore: 17970
-    targetTypeAmount: 7
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 0600000001000000040000000500000003000000
-    difficulty: 18750
-  - level: 0
-    board: 6
-    maxMoves: 47
-    maxTime: 0
-    targetScore: 29297
-    targetTypeAmount: 6
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 0300000001000000040000000600000002000000
-    difficulty: 19500
-  - level: 0
-    board: 4
-    maxMoves: 40
-    maxTime: 0
-    targetScore: 59652
-    targetTypeAmount: 6
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 04000000010000000300000006000000
-    difficulty: 20000
-  - level: 0
-    board: 1
-    maxMoves: 47
-    maxTime: 0
-    targetScore: 43189
-    targetTypeAmount: 7
-    targetType: 6
-    gravity: 1
-    acceptableTypes: 03000000050000000400000006000000
-    difficulty: 21666.668
-  - level: 0
-    board: 7
-    maxMoves: 50
-    maxTime: 0
-    targetScore: 13538
-    targetTypeAmount: 8
-    targetType: 4
-    gravity: 3
-    acceptableTypes: 06000000010000000400000002000000
-    difficulty: 24888.89
-  - level: 0
-    board: 0
-    maxMoves: 41
-    maxTime: 0
-    targetScore: 37111
-    targetTypeAmount: 6
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 0500000001000000030000000600000004000000
-    difficulty: 28500
-  - level: 0
-    board: 6
-    maxMoves: 36
-    maxTime: 0
-    targetScore: 47222
-    targetTypeAmount: 6
-    targetType: 4
-    gravity: 1
-    acceptableTypes: 03000000040000000200000005000000
-    difficulty: 28799.998
-  - level: 0
-    board: 4
-    maxMoves: 46
-    maxTime: 0
-    targetScore: 37538
-    targetTypeAmount: 7
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 0400000003000000050000000100000002000000
-    difficulty: 29166.666
-  - level: 0
-    board: 0
-    maxMoves: 39
-    maxTime: 0
-    targetScore: 19320
-    targetTypeAmount: 7
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 06000000020000000400000001000000
-    difficulty: 29166.668
-  - level: 0
-    board: 4
-    maxMoves: 48
-    maxTime: 0
-    targetScore: 43489
-    targetTypeAmount: 7
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 0100000005000000060000000200000003000000
-    difficulty: 30000
-  - level: 0
-    board: 0
-    maxMoves: 43
-    maxTime: 0
-    targetScore: 41398
-    targetTypeAmount: 8
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 06000000020000000300000001000000
-    difficulty: 30222.225
-  - level: 0
-    board: 7
-    maxMoves: 54
-    maxTime: 0
-    targetScore: 23870
-    targetTypeAmount: 11
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 0200000005000000030000000400000001000000
-    difficulty: 31800
-  - level: 0
-    board: 5
-    maxMoves: 42
-    maxTime: 0
-    targetScore: 19443
-    targetTypeAmount: 8
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 01000000050000000600000004000000
-    difficulty: 32000.002
-  - level: 0
-    board: 1
-    maxMoves: 49
-    maxTime: 0
-    targetScore: 23689
-    targetTypeAmount: 11
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 06000000030000000400000002000000
-    difficulty: 32388.889
-  - level: 0
-    board: 1
-    maxMoves: 37
-    maxTime: 0
-    targetScore: 53551
-    targetTypeAmount: 6
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 0400000006000000010000000300000002000000
-    difficulty: 34499.996
-  - level: 0
-    board: 0
-    maxMoves: 48
-    maxTime: 0
-    targetScore: 53309
-    targetTypeAmount: 7
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 0400000002000000010000000600000005000000
-    difficulty: 35000
-  - level: 0
-    board: 5
-    maxMoves: 39
-    maxTime: 0
-    targetScore: 37788
-    targetTypeAmount: 8
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 02000000050000000600000003000000
-    difficulty: 37333.336
-  - level: 0
-    board: 5
-    maxMoves: 52
-    maxTime: 0
-    targetScore: 47513
-    targetTypeAmount: 13
-    targetType: 5
-    gravity: 3
-    acceptableTypes: 01000000050000000300000004000000
-    difficulty: 41688.887
-  - level: 0
-    board: 1
-    maxMoves: 18
-    maxTime: 0
-    targetScore: 31938
-    targetTypeAmount: 6
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 04000000010000000600000003000000
-    difficulty: 42000
-  - level: 0
-    board: 7
-    maxMoves: 44
-    maxTime: 0
-    targetScore: 53347
-    targetTypeAmount: 8
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 0100000005000000060000000400000003000000
-    difficulty: 42666.668
-  - level: 0
-    board: 2
-    maxMoves: 40
-    maxTime: 0
-    targetScore: 41935
-    targetTypeAmount: 9
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 04000000050000000100000003000000
-    difficulty: 43333.336
-  - level: 0
-    board: 0
-    maxMoves: 42
-    maxTime: 0
-    targetScore: 47561
-    targetTypeAmount: 7
-    targetType: 2
-    gravity: 1
-    acceptableTypes: 0600000003000000020000000500000001000000
-    difficulty: 45000
-  - level: 0
-    board: 0
-    maxMoves: 33
-    maxTime: 0
-    targetScore: 41944
-    targetTypeAmount: 8
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 02000000010000000600000004000000
-    difficulty: 48000
-  - level: 0
-    board: 7
-    maxMoves: 41
-    maxTime: 0
-    targetScore: 53864
-    targetTypeAmount: 10
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 01000000050000000400000003000000
-    difficulty: 48555.555
-  - level: 0
-    board: 1
-    maxMoves: 45
-    maxTime: 0
-    targetScore: 17664
-    targetTypeAmount: 9
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 0200000006000000050000000100000003000000
-    difficulty: 48750
-  - level: 0
-    board: 5
-    maxMoves: 25
-    maxTime: 0
-    targetScore: 43701
-    targetTypeAmount: 6
-    targetType: 5
-    gravity: 3
-    acceptableTypes: 05000000020000000300000004000000
-    difficulty: 49000
-  - level: 0
-    board: 7
-    maxMoves: 37
-    maxTime: 0
-    targetScore: 47034
-    targetTypeAmount: 8
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 02000000050000000600000001000000
-    difficulty: 49066.664
-  - level: 0
-    board: 2
-    maxMoves: 48
-    maxTime: 0
-    targetScore: 47526
-    targetTypeAmount: 14
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 01000000060000000300000005000000
-    difficulty: 49333.332
-  - level: 0
-    board: 1
-    maxMoves: 40
-    maxTime: 0
-    targetScore: 41701
-    targetTypeAmount: 8
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 06000000010000000400000005000000
-    difficulty: 49777.78
-  - level: 0
-    board: 6
-    maxMoves: 47
-    maxTime: 0
-    targetScore: 31177
-    targetTypeAmount: 10
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 0600000005000000010000000200000004000000
-    difficulty: 49833.332
-  - level: 0
-    board: 5
-    maxMoves: 47
-    maxTime: 0
-    targetScore: 43471
-    targetTypeAmount: 10
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 0100000002000000040000000500000003000000
-    difficulty: 49833.332
-  - level: 0
-    board: 6
-    maxMoves: 37
-    maxTime: 0
-    targetScore: 37746
-    targetTypeAmount: 9
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 01000000050000000200000003000000
-    difficulty: 49833.332
-  - level: 0
-    board: 2
-    maxMoves: 45
-    maxTime: 0
-    targetScore: 29532
-    targetTypeAmount: 12
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 06000000010000000200000004000000
-    difficulty: 50000
-  - level: 0
-    board: 1
-    maxMoves: 31
-    maxTime: 0
-    targetScore: 31227
-    targetTypeAmount: 8
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 02000000060000000300000004000000
-    difficulty: 51555.555
-  - level: 0
-    board: 2
-    maxMoves: 40
-    maxTime: 0
-    targetScore: 43666
-    targetTypeAmount: 9
-    targetType: 3
-    gravity: 1
-    acceptableTypes: 06000000030000000400000005000000
-    difficulty: 52000.004
-  - level: 0
-    board: 7
-    maxMoves: 21
-    maxTime: 0
-    targetScore: 43395
-    targetTypeAmount: 7
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 01000000060000000200000003000000
-    difficulty: 54166.668
-  - level: 0
-    board: 5
-    maxMoves: 46
-    maxTime: 0
-    targetScore: 37786
-    targetTypeAmount: 7
-    targetType: 5
-    gravity: 2
-    acceptableTypes: 040000000300000005000000060000000100000002000000
-    difficulty: 54444.44
-  - level: 0
-    board: 4
-    maxMoves: 29
-    maxTime: 0
-    targetScore: 17599
-    targetTypeAmount: 8
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 06000000010000000200000003000000
-    difficulty: 55111.11
-  - level: 0
-    board: 0
-    maxMoves: 45
-    maxTime: 0
-    targetScore: 23586
-    targetTypeAmount: 13
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 05000000040000000600000002000000
-    difficulty: 55833.33
-  - level: 0
-    board: 6
-    maxMoves: 45
-    maxTime: 0
-    targetScore: 43223
-    targetTypeAmount: 13
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 03000000020000000100000006000000
-    difficulty: 55833.33
-  - level: 0
-    board: 4
-    maxMoves: 37
-    maxTime: 0
-    targetScore: 37255
-    targetTypeAmount: 8
-    targetType: 4
-    gravity: 2
-    acceptableTypes: 05000000030000000100000004000000
-    difficulty: 57244.44
-  - level: 0
-    board: 7
-    maxMoves: 12
-    maxTime: 0
-    targetScore: 37766
-    targetTypeAmount: 6
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 05000000040000000100000006000000
-    difficulty: 57600
-  - level: 0
-    board: 5
-    maxMoves: 28
-    maxTime: 0
-    targetScore: 37732
-    targetTypeAmount: 6
-    targetType: 3
-    gravity: 1
-    acceptableTypes: 0600000005000000020000000400000003000000
-    difficulty: 57600
-  - level: 0
-    board: 2
-    maxMoves: 27
-    maxTime: 0
-    targetScore: 31588
-    targetTypeAmount: 8
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 01000000040000000500000006000000
-    difficulty: 58666.668
-  - level: 0
-    board: 1
-    maxMoves: 40
-    maxTime: 0
-    targetScore: 53412
-    targetTypeAmount: 11
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 02000000040000000300000001000000
-    difficulty: 58888.89
-  - level: 0
-    board: 4
-    maxMoves: 51
-    maxTime: 0
-    targetScore: 13675
-    targetTypeAmount: 13
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 0100000004000000050000000600000002000000
-    difficulty: 60300
-  - level: 0
-    board: 2
-    maxMoves: 16
-    maxTime: 0
-    targetScore: 29705
-    targetTypeAmount: 7
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 06000000030000000100000002000000
-    difficulty: 61111.113
-  - level: 0
-    board: 5
-    maxMoves: 31
-    maxTime: 0
-    targetScore: 41002
-    targetTypeAmount: 8
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 06000000010000000500000004000000
-    difficulty: 61866.664
-  - level: 0
-    board: 6
-    maxMoves: 25
-    maxTime: 0
-    targetScore: 11086
-    targetTypeAmount: 8
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 02000000040000000600000001000000
-    difficulty: 62222.227
-  - level: 0
-    board: 1
-    maxMoves: 25
-    maxTime: 0
-    targetScore: 13286
-    targetTypeAmount: 6
-    targetType: 2
-    gravity: 1
-    acceptableTypes: 0100000003000000040000000200000006000000
-    difficulty: 63000
-  - level: 0
-    board: 6
-    maxMoves: 41
-    maxTime: 0
-    targetScore: 17557
-    targetTypeAmount: 7
-    targetType: 5
-    gravity: 1
-    acceptableTypes: 040000000200000006000000050000000300000001000000
-    difficulty: 63333.336
-  - level: 0
-    board: 5
-    maxMoves: 28
-    maxTime: 0
-    targetScore: 23484
-    targetTypeAmount: 6
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 020000000400000005000000030000000100000006000000
-    difficulty: 64000
-  - level: 0
-    board: 6
-    maxMoves: 39
-    maxTime: 0
-    targetScore: 29653
-    targetTypeAmount: 10
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 01000000050000000300000002000000
-    difficulty: 64400
-  - level: 0
-    board: 2
-    maxMoves: 38
-    maxTime: 0
-    targetScore: 29746
-    targetTypeAmount: 11
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 03000000050000000100000002000000
-    difficulty: 64777.773
-  - level: 0
-    board: 5
-    maxMoves: 38
-    maxTime: 0
-    targetScore: 29067
-    targetTypeAmount: 10
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 03000000060000000100000004000000
-    difficulty: 67466.664
-  - level: 0
-    board: 6
-    maxMoves: 37
-    maxTime: 0
-    targetScore: 59883
-    targetTypeAmount: 11
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 05000000060000000200000003000000
-    difficulty: 67722.22
-  - level: 0
-    board: 7
-    maxMoves: 44
-    maxTime: 0
-    targetScore: 17549
-    targetTypeAmount: 9
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 040000000200000005000000010000000300000006000000
-    difficulty: 69333.336
-  - level: 0
-    board: 2
-    maxMoves: 18
-    maxTime: 0
-    targetScore: 59826
-    targetTypeAmount: 7
-    targetType: 3
-    gravity: 1
-    acceptableTypes: 05000000060000000100000003000000
-    difficulty: 70000
-  - level: 0
-    board: 1
-    maxMoves: 40
-    maxTime: 0
-    targetScore: 31689
-    targetTypeAmount: 8
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 060000000400000001000000050000000200000003000000
-    difficulty: 71111.12
-  - level: 0
-    board: 8
-    maxMoves: 50
-    maxTime: 0
-    targetScore: 41166
-    targetTypeAmount: 8
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 06000000030000000200000005000000
-    difficulty: 71111.12
-  - level: 0
-    board: 1
-    maxMoves: 20
-    maxTime: 0
-    targetScore: 19130
-    targetTypeAmount: 6
-    targetType: 2
-    gravity: 1
-    acceptableTypes: 0100000003000000050000000600000002000000
-    difficulty: 72000
-  - level: 0
-    board: 7
-    maxMoves: 34
-    maxTime: 0
-    targetScore: 47954
-    targetTypeAmount: 7
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 050000000400000001000000060000000300000002000000
-    difficulty: 72222.22
-  - level: 0
-    board: 6
-    maxMoves: 36
-    maxTime: 0
-    targetScore: 31446
-    targetTypeAmount: 10
-    targetType: 5
-    gravity: 1
-    acceptableTypes: 03000000040000000500000002000000
-    difficulty: 73599.99
-  - level: 0
-    board: 0
-    maxMoves: 29
-    maxTime: 0
-    targetScore: 37005
-    targetTypeAmount: 8
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 02000000040000000100000005000000
-    difficulty: 77155.555
-  - level: 0
-    board: 4
-    maxMoves: 46
-    maxTime: 0
-    targetScore: 47348
-    targetTypeAmount: 13
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 0600000003000000020000000400000001000000
-    difficulty: 78166.66
-  - level: 0
-    board: 0
-    maxMoves: 23
-    maxTime: 0
-    targetScore: 23261
-    targetTypeAmount: 9
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 03000000040000000600000001000000
-    difficulty: 80166.67
-  - level: 0
-    board: 6
     maxMoves: 35
     maxTime: 0
-    targetScore: 53110
-    targetTypeAmount: 9
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 0400000003000000020000000500000006000000
-    difficulty: 81250
-  - level: 0
-    board: 2
-    maxMoves: 49
-    maxTime: 0
-    targetScore: 47861
-    targetTypeAmount: 14
-    targetType: 3
-    gravity: 1
-    acceptableTypes: 0500000003000000060000000200000004000000
-    difficulty: 81400
-  - level: 0
-    board: 2
-    maxMoves: 21
-    maxTime: 0
-    targetScore: 41706
-    targetTypeAmount: 6
-    targetType: 4
-    gravity: 2
-    acceptableTypes: 0400000006000000020000000500000003000000
-    difficulty: 81900
-  - level: 0
-    board: 7
-    maxMoves: 21
-    maxTime: 0
-    targetScore: 29974
-    targetTypeAmount: 6
-    targetType: 3
-    gravity: 2
-    acceptableTypes: 0600000005000000010000000400000003000000
-    difficulty: 81900
-  - level: 0
-    board: 6
-    maxMoves: 21
-    maxTime: 0
-    targetScore: 19584
-    targetTypeAmount: 9
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 06000000020000000300000005000000
-    difficulty: 84500.01
-  - level: 0
-    board: 7
-    maxMoves: 40
-    maxTime: 0
-    targetScore: 11163
-    targetTypeAmount: 9
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 010000000300000004000000060000000500000002000000
-    difficulty: 86666.67
-  - level: 0
-    board: 7
-    maxMoves: 48
-    maxTime: 0
-    targetScore: 53985
-    targetTypeAmount: 13
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 010000000500000002000000060000000300000004000000
-    difficulty: 89333.33
-  - level: 0
-    board: 5
-    maxMoves: 24
-    maxTime: 0
-    targetScore: 29963
-    targetTypeAmount: 7
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 0300000004000000020000000600000001000000
-    difficulty: 90000
-  - level: 0
-    board: 0
-    maxMoves: 23
-    maxTime: 0
-    targetScore: 53568
-    targetTypeAmount: 7
-    targetType: 6
-    gravity: 1
-    acceptableTypes: 0600000004000000050000000200000001000000
-    difficulty: 92500
-  - level: 0
-    board: 6
-    maxMoves: 35
-    maxTime: 0
-    targetScore: 29216
-    targetTypeAmount: 13
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 01000000060000000500000004000000
-    difficulty: 93055.55
-  - level: 0
-    board: 0
-    maxMoves: 35
-    maxTime: 0
-    targetScore: 13271
-    targetTypeAmount: 13
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 02000000050000000100000004000000
-    difficulty: 93055.55
-  - level: 0
-    board: 7
-    maxMoves: 28
-    maxTime: 0
-    targetScore: 11452
+    targetScore: 47809
     targetTypeAmount: 7
     targetType: 3
-    gravity: 3
-    acceptableTypes: 0200000005000000010000000600000003000000
-    difficulty: 93333.336
-  - level: 0
-    board: 0
-    maxMoves: 36
-    maxTime: 0
-    targetScore: 17868
-    targetTypeAmount: 9
-    targetType: 2
     gravity: 1
-    acceptableTypes: 0200000003000000050000000600000004000000
-    difficulty: 93600
-  - level: 0
-    board: 5
-    maxMoves: 31
-    maxTime: 0
-    targetScore: 41001
-    targetTypeAmount: 12
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 05000000040000000100000002000000
-    difficulty: 96666.664
-  - level: 0
-    board: 5
-    maxMoves: 34
-    maxTime: 0
-    targetScore: 13789
-    targetTypeAmount: 8
-    targetType: 3
-    gravity: 2
-    acceptableTypes: 0100000003000000050000000400000006000000
-    difficulty: 97066.664
-  - level: 0
-    board: 1
-    maxMoves: 41
-    maxTime: 0
-    targetScore: 13209
-    targetTypeAmount: 10
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 020000000600000001000000050000000400000003000000
-    difficulty: 97111.11
-  - level: 0
-    board: 0
-    maxMoves: 15
-    maxTime: 0
-    targetScore: 31763
-    targetTypeAmount: 9
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 01000000050000000600000002000000
-    difficulty: 97500.01
-  - level: 0
-    board: 2
-    maxMoves: 14
-    maxTime: 0
-    targetScore: 19033
-    targetTypeAmount: 8
-    targetType: 5
-    gravity: 1
-    acceptableTypes: 01000000040000000500000002000000
-    difficulty: 98133.336
+    acceptableTypes: 0300000004000000060000000100000002000000
+    difficulty: 31250.004
   - level: 0
     board: 4
-    maxMoves: 45
-    maxTime: 0
-    targetScore: 11009
-    targetTypeAmount: 12
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 040000000600000003000000010000000500000002000000
-    difficulty: 100000
-  - level: 0
-    board: 7
-    maxMoves: 32
-    maxTime: 0
-    targetScore: 41661
-    targetTypeAmount: 10
-    targetType: 2
-    gravity: 3
-    acceptableTypes: 02000000010000000400000005000000
-    difficulty: 100177.78
-  - level: 0
-    board: 4
-    maxMoves: 47
-    maxTime: 0
-    targetScore: 29926
-    targetTypeAmount: 13
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 0600000002000000030000000100000004000000
-    difficulty: 101616.664
-  - level: 0
-    board: 5
-    maxMoves: 35
-    maxTime: 0
-    targetScore: 13570
-    targetTypeAmount: 14
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 02000000010000000500000006000000
-    difficulty: 102777.766
-  - level: 0
-    board: 7
-    maxMoves: 25
-    maxTime: 0
-    targetScore: 23453
-    targetTypeAmount: 11
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 05000000020000000300000004000000
-    difficulty: 103055.555
-  - level: 0
-    board: 5
-    maxMoves: 26
-    maxTime: 0
-    targetScore: 37094
-    targetTypeAmount: 9
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 01000000050000000600000002000000
-    difficulty: 103133.336
-  - level: 0
-    board: 6
-    maxMoves: 29
-    maxTime: 0
-    targetScore: 13661
-    targetTypeAmount: 12
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 02000000050000000600000001000000
-    difficulty: 103333.336
-  - level: 0
-    board: 2
-    maxMoves: 12
-    maxTime: 0
-    targetScore: 19421
-    targetTypeAmount: 9
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 04000000030000000200000006000000
-    difficulty: 104000.01
-  - level: 0
-    board: 5
-    maxMoves: 40
-    maxTime: 0
-    targetScore: 53089
-    targetTypeAmount: 9
-    targetType: 4
-    gravity: 1
-    acceptableTypes: 050000000600000003000000010000000200000004000000
-    difficulty: 104000.01
-  - level: 0
-    board: 7
-    maxMoves: 25
-    maxTime: 0
-    targetScore: 47932
-    targetTypeAmount: 9
-    targetType: 4
-    gravity: 2
-    acceptableTypes: 02000000040000000500000003000000
-    difficulty: 106166.67
-  - level: 0
-    board: 6
-    maxMoves: 48
-    maxTime: 0
-    targetScore: 29035
-    targetTypeAmount: 13
-    targetType: 4
-    gravity: 1
-    acceptableTypes: 050000000300000004000000010000000600000002000000
-    difficulty: 107200
-  - level: 0
-    board: 4
-    maxMoves: 19
-    maxTime: 0
-    targetScore: 23741
-    targetTypeAmount: 8
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 0100000004000000020000000600000005000000
-    difficulty: 109333.336
-  - level: 0
-    board: 2
-    maxMoves: 38
-    maxTime: 0
-    targetScore: 17779
-    targetTypeAmount: 12
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 0300000002000000010000000400000006000000
-    difficulty: 110000
-  - level: 0
-    board: 2
-    maxMoves: 29
-    maxTime: 0
-    targetScore: 19321
-    targetTypeAmount: 8
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 030000000600000004000000010000000500000002000000
-    difficulty: 110222.22
-  - level: 0
-    board: 2
     maxMoves: 22
     maxTime: 0
-    targetScore: 19598
-    targetTypeAmount: 11
-    targetType: 1
+    targetScore: 59976
+    targetTypeAmount: 6
+    targetType: 3
     gravity: 0
-    acceptableTypes: 03000000010000000600000005000000
-    difficulty: 111888.89
+    acceptableTypes: 04000000030000000100000006000000
+    difficulty: 32000
   - level: 0
-    board: 2
-    maxMoves: 44
+    board: 3
+    maxMoves: 31
     maxTime: 0
-    targetScore: 53611
-    targetTypeAmount: 11
-    targetType: 2
-    gravity: 1
-    acceptableTypes: 010000000600000003000000050000000200000004000000
-    difficulty: 113066.664
-  - level: 0
-    board: 6
-    maxMoves: 35
-    maxTime: 0
-    targetScore: 23953
-    targetTypeAmount: 10
+    targetScore: 17208
+    targetTypeAmount: 8
     targetType: 4
-    gravity: 1
-    acceptableTypes: 0600000002000000030000000400000005000000
-    difficulty: 114999.99
-  - level: 0
-    board: 4
-    maxMoves: 21
-    maxTime: 0
-    targetScore: 11146
-    targetTypeAmount: 9
-    targetType: 1
-    gravity: 2
-    acceptableTypes: 01000000020000000600000003000000
-    difficulty: 118300.01
-  - level: 0
-    board: 2
-    maxMoves: 36
-    maxTime: 0
-    targetScore: 47759
-    targetTypeAmount: 14
-    targetType: 5
-    gravity: 1
-    acceptableTypes: 03000000050000000600000002000000
-    difficulty: 118399.99
-  - level: 0
-    board: 2
-    maxMoves: 33
-    maxTime: 0
-    targetScore: 29646
-    targetTypeAmount: 11
-    targetType: 1
     gravity: 0
-    acceptableTypes: 0600000002000000010000000300000004000000
-    difficulty: 119249.99
+    acceptableTypes: 03000000020000000400000001000000
+    difficulty: 32888.89
   - level: 0
-    board: 4
-    maxMoves: 20
+    board: 1
+    maxMoves: 26
     maxTime: 0
-    targetScore: 11155
-    targetTypeAmount: 9
-    targetType: 6
-    gravity: 2
-    acceptableTypes: 05000000010000000400000006000000
-    difficulty: 121333.34
-  - level: 0
-    board: 7
-    maxMoves: 36
-    maxTime: 0
-    targetScore: 47885
-    targetTypeAmount: 11
-    targetType: 5
-    gravity: 1
-    acceptableTypes: 0500000001000000040000000300000006000000
-    difficulty: 127199.99
-  - level: 0
-    board: 8
-    maxMoves: 37
-    maxTime: 0
-    targetScore: 59512
+    targetScore: 47137
     targetTypeAmount: 7
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 06000000050000000200000003000000
-    difficulty: 127777.77
-  - level: 0
-    board: 8
-    maxMoves: 42
-    maxTime: 0
-    targetScore: 53172
-    targetTypeAmount: 8
     targetType: 6
     gravity: 0
-    acceptableTypes: 06000000020000000500000003000000
-    difficulty: 128000.01
-  - level: 0
-    board: 8
-    maxMoves: 45
-    maxTime: 0
-    targetScore: 37087
-    targetTypeAmount: 9
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 02000000030000000400000006000000
-    difficulty: 130000
-  - level: 0
-    board: 4
-    maxMoves: 21
-    maxTime: 0
-    targetScore: 19479
-    targetTypeAmount: 12
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 02000000040000000100000005000000
-    difficulty: 130000.01
+    acceptableTypes: 02000000010000000600000005000000
+    difficulty: 36111.11
   - level: 0
     board: 1
-    maxMoves: 27
+    maxMoves: 26
     maxTime: 0
-    targetScore: 41830
-    targetTypeAmount: 11
+    targetScore: 13132
+    targetTypeAmount: 6
+    targetType: 6
+    gravity: 0
+    acceptableTypes: 0500000001000000030000000200000006000000
+    difficulty: 38999.996
+  - level: 0
+    board: 4
+    maxMoves: 22
+    maxTime: 0
+    targetScore: 11229
+    targetTypeAmount: 6
     targetType: 6
     gravity: 2
-    acceptableTypes: 06000000010000000400000002000000
-    difficulty: 136033.33
+    acceptableTypes: 06000000020000000400000005000000
+    difficulty: 44800
   - level: 0
-    board: 3
-    maxMoves: 51
+    board: 2
+    maxMoves: 21
     maxTime: 0
-    targetScore: 41725
+    targetScore: 29962
+    targetTypeAmount: 7
+    targetType: 2
+    gravity: 1
+    acceptableTypes: 01000000020000000600000004000000
+    difficulty: 55833.336
+  - level: 0
+    board: 5
+    maxMoves: 32
+    maxTime: 0
+    targetScore: 19603
+    targetTypeAmount: 7
+    targetType: 6
+    gravity: 1
+    acceptableTypes: 050000000300000006000000040000000200000001000000
+    difficulty: 56666.668
+  - level: 0
+    board: 4
+    maxMoves: 31
+    maxTime: 0
+    targetScore: 23090
     targetTypeAmount: 10
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 0200000004000000060000000100000005000000
-    difficulty: 138000
-  - level: 0
-    board: 1
-    maxMoves: 24
-    maxTime: 0
-    targetScore: 17328
-    targetTypeAmount: 9
     targetType: 5
     gravity: 1
-    acceptableTypes: 0600000001000000030000000500000004000000
-    difficulty: 140400.02
-  - level: 0
-    board: 0
-    maxMoves: 21
-    maxTime: 0
-    targetScore: 41804
-    targetTypeAmount: 8
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 0400000005000000030000000200000001000000
-    difficulty: 145600
-  - level: 0
-    board: 6
-    maxMoves: 16
-    maxTime: 0
-    targetScore: 37491
-    targetTypeAmount: 12
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 03000000020000000100000004000000
-    difficulty: 146666.67
-  - level: 0
-    board: 8
-    maxMoves: 43
-    maxTime: 0
-    targetScore: 43760
-    targetTypeAmount: 9
-    targetType: 3
-    gravity: 0
-    acceptableTypes: 06000000030000000100000005000000
-    difficulty: 147333.34
+    acceptableTypes: 04000000050000000300000001000000
+    difficulty: 56733.332
   - level: 0
     board: 5
-    maxMoves: 42
+    maxMoves: 29
     maxTime: 0
-    targetScore: 13003
-    targetTypeAmount: 11
-    targetType: 5
-    gravity: 2
-    acceptableTypes: 050000000200000003000000040000000600000001000000
-    difficulty: 148400
-  - level: 0
-    board: 2
-    maxMoves: 30
-    maxTime: 0
-    targetScore: 23776
-    targetTypeAmount: 12
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 0600000005000000040000000200000003000000
-    difficulty: 150000.02
-  - level: 0
-    board: 0
-    maxMoves: 42
-    maxTime: 0
-    targetScore: 41831
-    targetTypeAmount: 14
-    targetType: 3
-    gravity: 3
-    acceptableTypes: 0100000005000000060000000300000004000000
-    difficulty: 155400
-  - level: 0
-    board: 7
-    maxMoves: 12
-    maxTime: 0
-    targetScore: 37630
-    targetTypeAmount: 9
+    targetScore: 31924
+    targetTypeAmount: 8
     targetType: 3
     gravity: 0
-    acceptableTypes: 0100000004000000020000000300000006000000
-    difficulty: 156000.02
-  - level: 0
-    board: 7
-    maxMoves: 41
-    maxTime: 0
-    targetScore: 47968
-    targetTypeAmount: 14
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 030000000400000002000000050000000100000006000000
-    difficulty: 156222.22
-  - level: 0
-    board: 1
-    maxMoves: 28
-    maxTime: 0
-    targetScore: 43633
-    targetTypeAmount: 14
-    targetType: 5
-    gravity: 1
-    acceptableTypes: 05000000030000000400000002000000
-    difficulty: 157866.67
-  - level: 0
-    board: 8
-    maxMoves: 48
-    maxTime: 0
-    targetScore: 11331
-    targetTypeAmount: 12
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 01000000050000000300000004000000
-    difficulty: 160000.02
-  - level: 0
-    board: 1
-    maxMoves: 18
-    maxTime: 0
-    targetScore: 43356
-    targetTypeAmount: 9
-    targetType: 6
-    gravity: 1
-    acceptableTypes: 0200000006000000030000000500000001000000
-    difficulty: 163800.02
-  - level: 0
-    board: 4
-    maxMoves: 30
-    maxTime: 0
-    targetScore: 53741
-    targetTypeAmount: 13
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 0200000005000000060000000400000001000000
-    difficulty: 167500
-  - level: 0
-    board: 2
-    maxMoves: 39
-    maxTime: 0
-    targetScore: 13628
-    targetTypeAmount: 12
-    targetType: 2
-    gravity: 1
-    acceptableTypes: 050000000600000004000000030000000200000001000000
-    difficulty: 168000.02
+    acceptableTypes: 0300000001000000060000000500000004000000
+    difficulty: 57333.336
   - level: 0
     board: 3
-    maxMoves: 48
+    maxMoves: 21
     maxTime: 0
-    targetScore: 13399
+    targetScore: 11128
     targetTypeAmount: 8
-    targetType: 1
+    targetType: 5
     gravity: 0
-    acceptableTypes: 020000000400000001000000050000000600000003000000
-    difficulty: 170666.67
+    acceptableTypes: 01000000020000000500000004000000
+    difficulty: 59555.56
   - level: 0
     board: 5
-    maxMoves: 16
+    maxMoves: 36
     maxTime: 0
-    targetScore: 29823
-    targetTypeAmount: 9
-    targetType: 5
-    gravity: 1
-    acceptableTypes: 0500000003000000010000000400000002000000
-    difficulty: 171600.02
+    targetScore: 43236
+    targetTypeAmount: 13
+    targetType: 2
+    gravity: 0
+    acceptableTypes: 0600000002000000030000000500000004000000
+    difficulty: 61416.664
   - level: 0
-    board: 7
-    maxMoves: 18
-    maxTime: 0
-    targetScore: 29777
-    targetTypeAmount: 11
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 03000000020000000100000006000000
-    difficulty: 173133.33
-  - level: 0
-    board: 6
+    board: 3
     maxMoves: 28
     maxTime: 0
-    targetScore: 29760
-    targetTypeAmount: 13
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 0300000002000000050000000600000001000000
-    difficulty: 178666.66
+    targetScore: 59239
+    targetTypeAmount: 7
+    targetType: 3
+    gravity: 2
+    acceptableTypes: 0500000004000000020000000100000003000000
+    difficulty: 67083.33
   - level: 0
     board: 1
-    maxMoves: 20
+    maxMoves: 18
     maxTime: 0
-    targetScore: 31592
+    targetScore: 23217
+    targetTypeAmount: 8
+    targetType: 3
+    gravity: 0
+    acceptableTypes: 06000000020000000400000003000000
+    difficulty: 67555.56
+  - level: 0
+    board: 0
+    maxMoves: 22
+    maxTime: 0
+    targetScore: 23164
     targetTypeAmount: 9
     targetType: 6
-    gravity: 2
-    acceptableTypes: 0200000004000000060000000100000003000000
-    difficulty: 182000.02
+    gravity: 0
+    acceptableTypes: 06000000020000000100000003000000
+    difficulty: 69333.336
+  - level: 0
+    board: 0
+    maxMoves: 31
+    maxTime: 0
+    targetScore: 31511
+    targetTypeAmount: 10
+    targetType: 5
+    gravity: 0
+    acceptableTypes: 0500000002000000010000000600000004000000
+    difficulty: 70916.664
+  - level: 0
+    board: 4
+    maxMoves: 22
+    maxTime: 0
+    targetScore: 19257
+    targetTypeAmount: 10
+    targetType: 5
+    gravity: 0
+    acceptableTypes: 05000000040000000200000001000000
+    difficulty: 81777.77
   - level: 0
     board: 0
     maxMoves: 23
     maxTime: 0
-    targetScore: 31619
-    targetTypeAmount: 14
-    targetType: 6
-    gravity: 1
-    acceptableTypes: 06000000020000000300000001000000
-    difficulty: 182533.33
-  - level: 0
-    board: 0
-    maxMoves: 28
-    maxTime: 0
-    targetScore: 13514
-    targetTypeAmount: 11
-    targetType: 2
+    targetScore: 29767
+    targetTypeAmount: 7
+    targetType: 4
     gravity: 0
-    acceptableTypes: 010000000600000002000000030000000400000005000000
-    difficulty: 188444.45
-  - level: 0
-    board: 3
-    maxMoves: 38
-    maxTime: 0
-    targetScore: 31562
-    targetTypeAmount: 9
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 01000000030000000200000005000000
-    difficulty: 190666.66
-  - level: 0
-    board: 6
-    maxMoves: 29
-    maxTime: 0
-    targetScore: 47825
-    targetTypeAmount: 11
-    targetType: 2
-    gravity: 3
-    acceptableTypes: 0100000004000000060000000300000002000000
-    difficulty: 191683.33
-  - level: 0
-    board: 5
-    maxMoves: 28
-    maxTime: 0
-    targetScore: 41776
-    targetTypeAmount: 10
-    targetType: 2
-    gravity: 1
-    acceptableTypes: 020000000100000004000000060000000500000003000000
-    difficulty: 196266.67
+    acceptableTypes: 020000000100000003000000050000000600000004000000
+    difficulty: 84722.23
   - level: 0
     board: 4
-    maxMoves: 12
-    maxTime: 0
-    targetScore: 13615
-    targetTypeAmount: 14
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 06000000050000000400000003000000
-    difficulty: 197333.33
-  - level: 0
-    board: 0
-    maxMoves: 27
-    maxTime: 0
-    targetScore: 29844
-    targetTypeAmount: 12
-    targetType: 2
-    gravity: 1
-    acceptableTypes: 0200000001000000030000000500000006000000
-    difficulty: 198000.02
-  - level: 0
-    board: 5
-    maxMoves: 35
-    maxTime: 0
-    targetScore: 47078
-    targetTypeAmount: 12
-    targetType: 4
-    gravity: 1
-    acceptableTypes: 020000000300000004000000050000000100000006000000
-    difficulty: 200000
-  - level: 0
-    board: 8
-    maxMoves: 51
-    maxTime: 0
-    targetScore: 19420
-    targetTypeAmount: 13
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 0500000002000000060000000100000004000000
-    difficulty: 201000
-  - level: 0
-    board: 3
     maxMoves: 34
     maxTime: 0
-    targetScore: 59783
-    targetTypeAmount: 7
-    targetType: 6
-    gravity: 2
-    acceptableTypes: 05000000060000000400000001000000
-    difficulty: 202222.22
-  - level: 0
-    board: 2
-    maxMoves: 27
-    maxTime: 0
-    targetScore: 23214
-    targetTypeAmount: 10
+    targetScore: 11484
+    targetTypeAmount: 14
     targetType: 3
-    gravity: 1
-    acceptableTypes: 060000000400000003000000050000000100000002000000
-    difficulty: 202400
+    gravity: 0
+    acceptableTypes: 0500000002000000040000000300000006000000
+    difficulty: 86333.33
   - level: 0
     board: 1
-    maxMoves: 35
+    maxMoves: 25
     maxTime: 0
-    targetScore: 23828
-    targetTypeAmount: 11
+    targetScore: 43440
+    targetTypeAmount: 9
     targetType: 1
-    gravity: 3
-    acceptableTypes: 050000000400000001000000020000000600000003000000
-    difficulty: 206111.1
-  - level: 0
-    board: 3
-    maxMoves: 44
-    maxTime: 0
-    targetScore: 19205
-    targetTypeAmount: 9
-    targetType: 6
     gravity: 0
-    acceptableTypes: 0300000002000000010000000500000006000000
-    difficulty: 208000
+    acceptableTypes: 0400000003000000010000000200000006000000
+    difficulty: 89375.01
   - level: 0
-    board: 2
-    maxMoves: 14
+    board: 1
+    maxMoves: 19
     maxTime: 0
-    targetScore: 17297
-    targetTypeAmount: 9
+    targetScore: 37732
+    targetTypeAmount: 7
     targetType: 2
-    gravity: 2
-    acceptableTypes: 0300000005000000020000000100000006000000
-    difficulty: 209300.02
+    gravity: 1
+    acceptableTypes: 0300000005000000020000000400000001000000
+    difficulty: 91250
   - level: 0
-    board: 1
-    maxMoves: 33
+    board: 0
+    maxMoves: 29
     maxTime: 0
-    targetScore: 13926
-    targetTypeAmount: 13
-    targetType: 1
-    gravity: 2
-    acceptableTypes: 0100000003000000040000000600000002000000
-    difficulty: 211049.98
-  - level: 0
-    board: 2
-    maxMoves: 18
-    maxTime: 0
-    targetScore: 47410
-    targetTypeAmount: 10
-    targetType: 5
+    targetScore: 37187
+    targetTypeAmount: 9
+    targetType: 3
     gravity: 0
-    acceptableTypes: 060000000300000004000000020000000100000005000000
-    difficulty: 214666.67
+    acceptableTypes: 040000000500000002000000030000000600000001000000
+    difficulty: 93166.67
   - level: 0
     board: 5
-    maxMoves: 14
+    maxMoves: 29
     maxTime: 0
-    targetScore: 23976
-    targetTypeAmount: 12
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 04000000060000000100000003000000
-    difficulty: 214666.69
-  - level: 0
-    board: 3
-    maxMoves: 37
-    maxTime: 0
-    targetScore: 13391
-    targetTypeAmount: 6
-    targetType: 5
-    gravity: 1
-    acceptableTypes: 050000000400000006000000010000000300000002000000
-    difficulty: 220799.98
-  - level: 0
-    board: 1
-    maxMoves: 15
-    maxTime: 0
-    targetScore: 17981
-    targetTypeAmount: 8
-    targetType: 2
-    gravity: 3
-    acceptableTypes: 040000000500000006000000010000000200000003000000
-    difficulty: 224000.02
-  - level: 0
-    board: 2
-    maxMoves: 31
-    maxTime: 0
-    targetScore: 13110
+    targetScore: 37970
     targetTypeAmount: 13
-    targetType: 2
-    gravity: 2
-    acceptableTypes: 0500000002000000030000000100000004000000
-    difficulty: 226683.31
+    targetType: 4
+    gravity: 1
+    acceptableTypes: 06000000010000000400000002000000
+    difficulty: 96033.33
   - level: 0
-    board: 4
+    board: 5
+    maxMoves: 18
+    maxTime: 0
+    targetScore: 53142
+    targetTypeAmount: 10
+    targetType: 1
+    gravity: 0
+    acceptableTypes: 03000000010000000200000005000000
+    difficulty: 97111.11
+  - level: 0
+    board: 5
     maxMoves: 27
     maxTime: 0
-    targetScore: 17186
+    targetScore: 29137
     targetTypeAmount: 12
-    targetType: 3
-    gravity: 2
-    acceptableTypes: 0600000002000000030000000100000004000000
-    difficulty: 231000.02
-  - level: 0
-    board: 2
-    maxMoves: 14
-    maxTime: 0
-    targetScore: 29216
-    targetTypeAmount: 10
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 040000000300000001000000060000000200000005000000
-    difficulty: 235111.11
-  - level: 0
-    board: 0
-    maxMoves: 29
-    maxTime: 0
-    targetScore: 37036
-    targetTypeAmount: 13
-    targetType: 2
-    gravity: 3
-    acceptableTypes: 0200000003000000040000000500000006000000
-    difficulty: 242316.64
-  - level: 0
-    board: 3
-    maxMoves: 50
-    maxTime: 0
-    targetScore: 31150
-    targetTypeAmount: 14
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 0200000005000000040000000300000006000000
-    difficulty: 246666.67
-  - level: 0
-    board: 0
-    maxMoves: 19
-    maxTime: 0
-    targetScore: 19284
-    targetTypeAmount: 14
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 0100000005000000060000000400000002000000
-    difficulty: 252833.33
-  - level: 0
-    board: 6
-    maxMoves: 24
-    maxTime: 0
-    targetScore: 41741
-    targetTypeAmount: 14
-    targetType: 3
-    gravity: 1
-    acceptableTypes: 0300000004000000010000000200000006000000
-    difficulty: 266400
-  - level: 0
-    board: 4
-    maxMoves: 24
-    maxTime: 0
-    targetScore: 47858
-    targetTypeAmount: 13
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 060000000500000004000000030000000100000002000000
-    difficulty: 268000
-  - level: 0
-    board: 3
-    maxMoves: 35
-    maxTime: 0
-    targetScore: 47855
-    targetTypeAmount: 11
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 02000000030000000500000001000000
-    difficulty: 294444.44
-  - level: 0
-    board: 7
-    maxMoves: 11
-    maxTime: 0
-    targetScore: 59138
-    targetTypeAmount: 9
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 060000000100000003000000050000000400000002000000
-    difficulty: 297266.7
-  - level: 0
-    board: 2
-    maxMoves: 20
-    maxTime: 0
-    targetScore: 53807
-    targetTypeAmount: 13
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 030000000500000002000000060000000100000004000000
-    difficulty: 297777.78
-  - level: 0
-    board: 1
-    maxMoves: 16
-    maxTime: 0
-    targetScore: 23185
-    targetTypeAmount: 11
     targetType: 2
     gravity: 1
-    acceptableTypes: 010000000600000002000000040000000500000003000000
-    difficulty: 310933.34
+    acceptableTypes: 02000000040000000500000006000000
+    difficulty: 98000.01
   - level: 0
-    board: 8
-    maxMoves: 38
-    maxTime: 0
-    targetScore: 59970
-    targetTypeAmount: 8
-    targetType: 3
-    gravity: 3
-    acceptableTypes: 0600000003000000050000000200000004000000
-    difficulty: 328533.3
-  - level: 0
-    board: 3
-    maxMoves: 40
-    maxTime: 0
-    targetScore: 13007
-    targetTypeAmount: 14
-    targetType: 4
-    gravity: 0
-    acceptableTypes: 02000000050000000300000004000000
-    difficulty: 328888.88
-  - level: 0
-    board: 8
+    board: 5
     maxMoves: 17
     maxTime: 0
-    targetScore: 17985
+    targetScore: 13094
+    targetTypeAmount: 8
+    targetType: 6
+    gravity: 3
+    acceptableTypes: 01000000030000000500000006000000
+    difficulty: 98311.12
+  - level: 0
+    board: 2
+    maxMoves: 29
+    maxTime: 0
+    targetScore: 43183
+    targetTypeAmount: 10
+    targetType: 3
+    gravity: 1
+    acceptableTypes: 0500000003000000010000000200000006000000
+    difficulty: 98900
+  - level: 0
+    board: 3
+    maxMoves: 26
+    maxTime: 0
+    targetScore: 53908
     targetTypeAmount: 7
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 0200000004000000050000000300000001000000
-    difficulty: 358333.34
-  - level: 0
-    board: 1
-    maxMoves: 19
-    maxTime: 0
-    targetScore: 13684
-    targetTypeAmount: 13
-    targetType: 5
-    gravity: 1
-    acceptableTypes: 060000000200000001000000050000000400000003000000
-    difficulty: 366266.66
-  - level: 0
-    board: 1
-    maxMoves: 13
-    maxTime: 0
-    targetScore: 31300
-    targetTypeAmount: 13
-    targetType: 5
-    gravity: 3
-    acceptableTypes: 0400000005000000060000000200000003000000
-    difficulty: 367383.3
-  - level: 0
-    board: 1
-    maxMoves: 17
-    maxTime: 0
-    targetScore: 17924
-    targetTypeAmount: 14
-    targetType: 5
-    gravity: 3
-    acceptableTypes: 0500000004000000010000000300000006000000
-    difficulty: 371233.34
-  - level: 0
-    board: 8
-    maxMoves: 31
-    maxTime: 0
-    targetScore: 17209
-    targetTypeAmount: 9
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 0100000006000000020000000400000005000000
-    difficulty: 377000
-  - level: 0
-    board: 8
-    maxMoves: 21
-    maxTime: 0
-    targetScore: 59319
-    targetTypeAmount: 10
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 03000000060000000500000002000000
-    difficulty: 398666.66
-  - level: 0
-    board: 3
-    maxMoves: 42
-    maxTime: 0
-    targetScore: 31600
-    targetTypeAmount: 13
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 0400000002000000030000000100000005000000
-    difficulty: 402000
-  - level: 0
-    board: 1
-    maxMoves: 10
-    maxTime: 0
-    targetScore: 59765
-    targetTypeAmount: 14
-    targetType: 1
-    gravity: 0
-    acceptableTypes: 010000000500000004000000030000000200000006000000
-    difficulty: 411111.1
-  - level: 0
-    board: 3
-    maxMoves: 46
-    maxTime: 0
-    targetScore: 31850
-    targetTypeAmount: 13
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 020000000300000005000000060000000400000001000000
-    difficulty: 416888.84
-  - level: 0
-    board: 3
-    maxMoves: 18
-    maxTime: 0
-    targetScore: 31613
-    targetTypeAmount: 9
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 05000000010000000300000002000000
-    difficulty: 436800.03
-  - level: 0
-    board: 8
-    maxMoves: 25
-    maxTime: 0
-    targetScore: 31052
-    targetTypeAmount: 12
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 03000000060000000500000001000000
-    difficulty: 466666.7
-  - level: 0
-    board: 8
-    maxMoves: 28
-    maxTime: 0
-    targetScore: 29496
-    targetTypeAmount: 13
-    targetType: 6
-    gravity: 0
-    acceptableTypes: 06000000030000000100000005000000
-    difficulty: 476444.44
-  - level: 0
-    board: 8
-    maxMoves: 33
-    maxTime: 0
-    targetScore: 11428
-    targetTypeAmount: 10
-    targetType: 3
-    gravity: 1
-    acceptableTypes: 0300000006000000020000000500000001000000
-    difficulty: 496799.97
-  - level: 0
-    board: 8
-    maxMoves: 36
-    maxTime: 0
-    targetScore: 17629
-    targetTypeAmount: 11
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 0600000004000000010000000200000003000000
-    difficulty: 508799.97
-  - level: 0
-    board: 8
-    maxMoves: 11
-    maxTime: 0
-    targetScore: 43129
-    targetTypeAmount: 8
     targetType: 4
-    gravity: 0
-    acceptableTypes: 0500000003000000020000000100000004000000
-    difficulty: 522666.7
-  - level: 0
-    board: 3
-    maxMoves: 25
-    maxTime: 0
-    targetScore: 43545
-    targetTypeAmount: 9
-    targetType: 1
-    gravity: 1
-    acceptableTypes: 0500000001000000020000000300000004000000
-    difficulty: 546000.06
+    gravity: 2
+    acceptableTypes: 010000000200000006000000040000000300000005000000
+    difficulty: 101111.11
   - level: 0
     board: 2
-    maxMoves: 11
-    maxTime: 0
-    targetScore: 19632
-    targetTypeAmount: 14
-    targetType: 3
-    gravity: 3
-    acceptableTypes: 020000000600000005000000010000000400000003000000
-    difficulty: 564044.44
-  - level: 0
-    board: 3
-    maxMoves: 20
-    maxTime: 0
-    targetScore: 13173
-    targetTypeAmount: 8
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 060000000100000005000000020000000400000003000000
-    difficulty: 568888.94
-  - level: 0
-    board: 3
     maxMoves: 29
     maxTime: 0
-    targetScore: 17816
-    targetTypeAmount: 12
-    targetType: 6
-    gravity: 3
-    acceptableTypes: 06000000050000000300000002000000
-    difficulty: 578666.7
-  - level: 0
-    board: 3
-    maxMoves: 20
-    maxTime: 0
-    targetScore: 23210
-    targetTypeAmount: 13
-    targetType: 2
-    gravity: 0
-    acceptableTypes: 04000000010000000500000002000000
-    difficulty: 595555.56
-  - level: 0
-    board: 8
-    maxMoves: 30
-    maxTime: 0
-    targetScore: 43023
-    targetTypeAmount: 13
-    targetType: 6
-    gravity: 2
-    acceptableTypes: 01000000060000000300000002000000
-    difficulty: 625333.4
-  - level: 0
-    board: 8
-    maxMoves: 16
-    maxTime: 0
-    targetScore: 23572
+    targetScore: 53503
     targetTypeAmount: 14
     targetType: 3
     gravity: 1
-    acceptableTypes: 04000000060000000300000001000000
-    difficulty: 868266.7
+    acceptableTypes: 03000000050000000400000001000000
+    difficulty: 106066.664
   - level: 0
-    board: 3
-    maxMoves: 21
-    maxTime: 0
-    targetScore: 17841
-    targetTypeAmount: 13
-    targetType: 5
-    gravity: 0
-    acceptableTypes: 0500000001000000040000000300000002000000
-    difficulty: 871000
-  - level: 0
-    board: 8
-    maxMoves: 14
-    maxTime: 0
-    targetScore: 41584
-    targetTypeAmount: 14
-    targetType: 6
-    gravity: 1
-    acceptableTypes: 01000000060000000500000004000000
-    difficulty: 907733.3
-  - level: 0
-    board: 3
+    board: 2
     maxMoves: 25
     maxTime: 0
-    targetScore: 47624
-    targetTypeAmount: 12
+    targetScore: 29519
+    targetTypeAmount: 14
     targetType: 4
-    gravity: 2
-    acceptableTypes: 0100000005000000030000000600000004000000
-    difficulty: 980000.06
+    gravity: 0
+    acceptableTypes: 04000000010000000300000002000000
+    difficulty: 113055.555
   - level: 0
-    board: 3
+    board: 1
     maxMoves: 15
     maxTime: 0
-    targetScore: 37331
-    targetTypeAmount: 13
-    targetType: 3
+    targetScore: 19006
+    targetTypeAmount: 8
+    targetType: 4
     gravity: 0
-    acceptableTypes: 0600000003000000020000000100000005000000
-    difficulty: 1005000
+    acceptableTypes: 0100000006000000020000000300000004000000
+    difficulty: 113333.336
   - level: 0
-    board: 8
-    maxMoves: 30
+    board: 0
+    maxMoves: 24
     maxTime: 0
-    targetScore: 47940
-    targetTypeAmount: 14
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 0300000002000000040000000600000001000000
-    difficulty: 1036000.06
+    targetScore: 23506
+    targetTypeAmount: 12
+    targetType: 4
+    gravity: 1
+    acceptableTypes: 06000000030000000400000005000000
+    difficulty: 116000
   - level: 0
-    board: 3
-    maxMoves: 12
+    board: 2
+    maxMoves: 16
     maxTime: 0
-    targetScore: 23149
+    targetScore: 31192
     targetTypeAmount: 11
     targetType: 2
-    gravity: 2
-    acceptableTypes: 0100000002000000060000000400000003000000
-    difficulty: 1187200
+    gravity: 0
+    acceptableTypes: 05000000020000000400000001000000
+    difficulty: 120722.23
+  - level: 0
+    board: 2
+    maxMoves: 25
+    maxTime: 0
+    targetScore: 23780
+    targetTypeAmount: 14
+    targetType: 5
+    gravity: 1
+    acceptableTypes: 04000000020000000100000005000000
+    difficulty: 135666.67
+  - level: 0
+    board: 1
+    maxMoves: 24
+    maxTime: 0
+    targetScore: 19277
+    targetTypeAmount: 14
+    targetType: 4
+    gravity: 1
+    acceptableTypes: 06000000030000000400000001000000
+    difficulty: 143066.66
   - level: 0
     board: 3
+    maxMoves: 20
+    maxTime: 0
+    targetScore: 13692
+    targetTypeAmount: 10
+    targetType: 2
+    gravity: 1
+    acceptableTypes: 0500000002000000010000000600000004000000
+    difficulty: 161000
+  - level: 0
+    board: 6
+    maxMoves: 34
+    maxTime: 0
+    targetScore: 41510
+    targetTypeAmount: 7
+    targetType: 3
+    gravity: 3
+    acceptableTypes: 0200000004000000060000000300000001000000
+    difficulty: 163333.33
+  - level: 0
+    board: 1
+    maxMoves: 20
+    maxTime: 0
+    targetScore: 59774
+    targetTypeAmount: 12
+    targetType: 6
+    gravity: 3
+    acceptableTypes: 02000000040000000600000001000000
+    difficulty: 163333.34
+  - level: 0
+    board: 4
+    maxMoves: 20
+    maxTime: 0
+    targetScore: 17856
+    targetTypeAmount: 12
+    targetType: 2
+    gravity: 3
+    acceptableTypes: 06000000040000000300000002000000
+    difficulty: 163333.34
+  - level: 0
+    board: 4
+    maxMoves: 20
+    maxTime: 0
+    targetScore: 31034
+    targetTypeAmount: 10
+    targetType: 2
+    gravity: 0
+    acceptableTypes: 050000000200000004000000060000000300000001000000
+    difficulty: 178888.89
+  - level: 0
+    board: 5
+    maxMoves: 21
+    maxTime: 0
+    targetScore: 41570
+    targetTypeAmount: 14
+    targetType: 2
+    gravity: 2
+    acceptableTypes: 04000000050000000200000006000000
+    difficulty: 192811.11
+  - level: 0
+    board: 3
+    maxMoves: 27
+    maxTime: 0
+    targetScore: 31909
+    targetTypeAmount: 12
+    targetType: 6
+    gravity: 1
+    acceptableTypes: 020000000100000004000000060000000500000003000000
+    difficulty: 196000.02
+  - level: 0
+    board: 4
     maxMoves: 18
     maxTime: 0
-    targetScore: 23469
+    targetScore: 47835
+    targetTypeAmount: 13
+    targetType: 6
+    gravity: 0
+    acceptableTypes: 0400000001000000060000000300000002000000
+    difficulty: 212166.66
+  - level: 0
+    board: 5
+    maxMoves: 21
+    maxTime: 0
+    targetScore: 53033
+    targetTypeAmount: 10
+    targetType: 1
+    gravity: 3
+    acceptableTypes: 010000000300000002000000060000000500000004000000
+    difficulty: 239711.11
+  - level: 0
+    board: 2
+    maxMoves: 19
+    maxTime: 0
+    targetScore: 37920
+    targetTypeAmount: 12
+    targetType: 3
+    gravity: 0
+    acceptableTypes: 020000000100000006000000030000000500000004000000
+    difficulty: 243333.36
+  - level: 0
+    board: 1
+    maxMoves: 15
+    maxTime: 0
+    targetScore: 19249
+    targetTypeAmount: 14
+    targetType: 6
+    gravity: 3
+    acceptableTypes: 0100000004000000020000000300000006000000
+    difficulty: 366916.66
+  - level: 0
+    board: 5
+    maxMoves: 15
+    maxTime: 0
+    targetScore: 29783
+    targetTypeAmount: 13
+    targetType: 6
+    gravity: 1
+    acceptableTypes: 020000000300000005000000040000000100000006000000
+    difficulty: 379666.66
+  - level: 0
+    board: 5
+    maxMoves: 19
+    maxTime: 0
+    targetScore: 37944
+    targetTypeAmount: 14
+    targetType: 1
+    gravity: 2
+    acceptableTypes: 020000000300000004000000010000000600000005000000
+    difficulty: 420155.56
+  - level: 0
+    board: 6
+    maxMoves: 13
+    maxTime: 0
+    targetScore: 59447
+    targetTypeAmount: 9
+    targetType: 3
+    gravity: 1
+    acceptableTypes: 03000000040000000100000006000000
+    difficulty: 473200.03
+  - level: 0
+    board: 6
+    maxMoves: 15
+    maxTime: 0
+    targetScore: 31378
     targetTypeAmount: 13
     targetType: 3
     gravity: 0
-    acceptableTypes: 060000000100000002000000030000000400000005000000
-    difficulty: 1250666.6
-  - level: 0
-    board: 3
-    maxMoves: 30
-    maxTime: 0
-    targetScore: 59964
-    targetTypeAmount: 14
-    targetType: 1
-    gravity: 3
-    acceptableTypes: 060000000100000002000000040000000500000003000000
-    difficulty: 1381333.4
-  - level: 0
-    board: 3
-    maxMoves: 12
-    maxTime: 0
-    targetScore: 19313
-    targetTypeAmount: 13
-    targetType: 6
-    gravity: 3
-    acceptableTypes: 0300000001000000020000000600000004000000
-    difficulty: 1500800
-  results:
-  - maxScore: 327708
-    lastScore: 297789
-  - maxScore: 2440445
-    lastScore: 166959
-  - maxScore: 61155
-    lastScore: 61155
-  - maxScore: 322509
-    lastScore: 322509
-  - maxScore: 168931
-    lastScore: 168931
-  - maxScore: 152795
-    lastScore: 152795
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 4205
-    lastScore: 4205
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 97249
-    lastScore: 97249
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
-  - maxScore: 0
-    lastScore: 0
+    acceptableTypes: 040000000300000002000000050000000100000006000000
+    difficulty: 1265555.5
+  results: []
 --- !u!114 &716470025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18949,123 +17049,495 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   boards:
-  - name: a_board_a
+  - name: a
     difficulty: 1
     x: 9
     y: 9
     maxItemType: 0
     maxTargetAmount: 0
     rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
     excludeGravityTypes: 
-  - name: DownArrow
+  - name: no edge 2_1
     difficulty: 1
     x: 9
     y: 9
     maxItemType: 0
     maxTargetAmount: 0
     rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
+    - columns:
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+    - columns:
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
     excludeGravityTypes: 
-  - name: no edge_a
+  - name: no edge 2_2
     difficulty: 1
     x: 9
     y: 9
     maxItemType: 0
     maxTargetAmount: 0
     rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
+    - columns:
+      - type: 0
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
+    - columns:
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+    - columns:
+      - type: 0
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
     excludeGravityTypes: 
-  - name: no edge_b
-    difficulty: 4
-    x: 8
-    y: 8
-    maxItemType: 0
-    maxTargetAmount: 0
-    rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    excludeGravityTypes: 
-  - name: no edge_c
+  - name: tilt_left
     difficulty: 1
     x: 9
     y: 9
     maxItemType: 0
     maxTargetAmount: 0
     rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
+      - type: 0
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 0
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 0
+      - type: 0
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
     excludeGravityTypes: 
-  - name: n_board_a
+  - name: tilt_right
     difficulty: 1
     x: 9
     y: 9
     maxItemType: 0
     maxTargetAmount: 0
     rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    excludeGravityTypes: 
-  - name: Star
-    difficulty: 1
-    x: 9
-    y: 9
-    maxItemType: 0
-    maxTargetAmount: 0
-    rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
+    - columns:
+      - type: 0
+      - type: 0
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 0
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 0
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 0
+      - type: 0
+      - type: 0
     excludeGravityTypes: 
   - name: defaultx9
     difficulty: 1
@@ -19074,15 +17546,96 @@ MonoBehaviour:
     maxItemType: 6
     maxTargetAmount: 15
     rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
     excludeGravityTypes: 
   - name: defaultx8
     difficulty: 4
@@ -19091,14 +17644,78 @@ MonoBehaviour:
     maxItemType: 6
     maxTargetAmount: 14
     rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
     excludeGravityTypes: 
   - name: defaultx7
     difficulty: 5
@@ -19107,13 +17724,62 @@ MonoBehaviour:
     maxItemType: 6
     maxTargetAmount: 13
     rows:
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
-    - columns: []
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+    - columns:
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
+      - type: 1
     excludeGravityTypes: 
   scriptable: {fileID: 11400000, guid: 72de58b42eb53c34ba2a6e01f33de007, type: 2}
 --- !u!1 &1094161796
@@ -31363,6 +30029,7 @@ MonoBehaviour:
   cornerRadius: -5
   cornerWidth: 10
   startEditing: 0
+  fastEdit: 0
   content: {fileID: 503085781}
   selected: {x: 0, y: 0}
   _allMatchItems:

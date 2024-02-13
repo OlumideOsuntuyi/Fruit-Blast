@@ -18,7 +18,7 @@ public class BoardInfo
     public List<Row> rows = new();
     public List<LevelInfo.Gravity> excludeGravityTypes = new();
     public string SavePath => Path.Combine(BoardEditorList.SavePath, $"{name.Trim()}.board");
-    public Slot this[int x, int y]
+    public Row.Column this[int x, int y]
     {
         get
         {
@@ -37,13 +37,7 @@ public class BoardInfo
 
     }
     [System.Serializable]
-    public abstract class Slot
-    {
-        public SlotType Type => type;
-        protected SlotType type = SlotType.normal;
-    }
-    [System.Serializable]
-    public class Row : Slot
+    public class Row
     {
         public List<Column> columns = new();
 
@@ -66,12 +60,15 @@ public class BoardInfo
             this.columns = columns;
         }
         [System.Serializable]
-        public class Column : Slot
+        public class Column
         {
+            public SlotType Type => type;
+            public SlotType type = SlotType.normal;
             public Column(SlotType type)
             {
                 this.type = type;
             }
         }
     }
+
 }

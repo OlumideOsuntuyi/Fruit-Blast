@@ -139,7 +139,7 @@ public class LevelGroup : Singleton<LevelGroup>
                 {
                     return a.Difficulty.CompareTo(b.Difficulty);
                 });
-                //Levels.ShuffleListInChunks(20, 5);
+                Levels.ShuffleListInChunks(groupSize / 4, groupSize / 16, true);
                 SaveLevels();
             }
         }

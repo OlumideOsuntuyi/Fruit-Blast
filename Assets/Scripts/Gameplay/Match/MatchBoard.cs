@@ -29,15 +29,14 @@ public class MatchBoard : Singleton<MatchBoard>
     public GameData _info => info;
     public async void StartMatchBoard(GameData info)
     {
-        this.info = info;
-        board = new(info);
-        info.state = GameData.GameState.beginning;
         popping = false;
+        this.info = info;
+        this.info.state = GameData.GameState.beginning;
+        board = new(info);
         board.Start();
         CheckMatches();
         UI.targetItem.sprite = Gameplay.items[info.data.targetType].phases.Find(p => p.phase == MatchItem.Phase.target).icon;
         UI.boardBG.sprite = await CreateBoard();
-        UI.boardBG.size = new Vector2(info.size.x, info.size.y) * (UI.boardSlotSize);
         int changedAmount = await board.ChangeTarget(info.data.targetType, info.data.targetTypeAmount);
     }
     public Slot GetRandomMatch(Vector2Int pos_)

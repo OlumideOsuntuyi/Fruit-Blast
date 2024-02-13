@@ -26,7 +26,10 @@ namespace Level.Creator
         }
         private void OnEnable()
         {
-            BoardGroup.Instance.GetBoards();
+            if(Application.isEditor)
+            {
+                BoardGroup.Instance.GetBoards();
+            }
             List();
         }
         private void OnDisable()

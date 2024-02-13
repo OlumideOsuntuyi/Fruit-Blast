@@ -16,7 +16,7 @@ public class MatchBoardMaker : Singleton<MatchBoardMaker>
     public int slotSize;
     public int itemSize;
     public int cornerRadius, cornerWidth;
-    public bool startEditing;
+    public bool startEditing, fastEdit;
     public Image content;
     public Vector2Int selected;
     internal static Dictionary<SlotType, MatchEditorItem> items = new();
@@ -261,7 +261,10 @@ public class MatchBoardMaker : Singleton<MatchBoardMaker>
             RemoveSlots(Axis.y, diffY);
         }
         _size += sz;
-        CreateBoard();
+        if(!fastEdit)
+        {
+            CreateBoard();
+        }
     }
     void AddSlots(Axis axis, int start)
     {
@@ -311,7 +314,10 @@ public class MatchBoardMaker : Singleton<MatchBoardMaker>
     {
         SlotType tp = type == 0 ? SlotType.empty : (type == 1 ? SlotType.normal : (type == 2 ? SlotType.permanent : SlotType.twoBreak));
         slots[selected].slotType = tp;
-        CreateBoard();
+        if(!fastEdit)
+        {
+            CreateBoard();
+        }
     }
     public UIElements UI;
     [System.Serializable]
@@ -342,25 +348,40 @@ public static class List_Extensions
     {
         return self[UnityEngine.Random.Range(0, self.Count)];
     }
-    public static List<T> ShuffleListInChunks<T>(this List<T> list, int chunkSize, int subChunkSize)
+    public static List<T> ShuffleListInChunks<T>(this List<T> list, int chunkSize, int subChunkSize, bool randomizeChunk)
     {
         if (list == null)
         {
             Debug.LogWarning("List is null. Cannot shuffle.");
             return null;
         }
-
-        List<T> shuffledList = new List<T>(list);
-        int count = shuffledList.Count;
-
-        System.Random rng = new System.Random();
-
-        for (int i = 0; i < count; i += chunkSize)
+        List<List<T>> chunks = new();
+        int possibleAmunt = Mathf.CeilToInt(list.Count / (chunkSize * 1f));
+        
+        for (int c = 0; c < possibleAmunt; c++)
         {
-            int chunkEnd = Mathf.Min(i + chunkSize, count);
-            ShuffleChunk(shuffledList, i, chunkEnd, subChunkSize);
+            int start = c * chunkSize;
+            int end = Mathf.Clamp((c + 1) * chunkSize, 0, list.Count);
+            List<T> chunk = new();
+            for (int index = start; index < end; index++)
+            {
+                chunk.Add(list[index]);
+            }
+            ShuffleChunk(chunk, subChunkSize);
+            chunks.Add(chunk);
         }
-
+        if(randomizeChunk)
+        {
+            ShuffleChunk(chunks, chunkSize);
+        }
+        List<T> shuffledList = new List<T>(list);
+        foreach(var c in chunks)
+        {
+            foreach(var t in c)
+            {
+                shuffledList.Add(t);
+            }
+        }
         return shuffledList;
     }
     private static void ShuffleChunk<T>(List<T> list, int start, int end, int subChunkSize)
@@ -389,6 +410,20 @@ public static class List_Extensions
             T value = list[randomIndex];
             list[randomIndex] = list[start + subChunkSize];
             list[start + subChunkSize] = value;
+        }
+    }
+    private static void ShuffleChunk<T>(List<T> list, int subChunkSize)
+    {
+        System.Random rng = new System.Random();
+        int end = list.Count;
+        int start = 0;
+        int chunkSize = end - start;
+        while (chunkSize > 0)
+        {
+            int subChunkEnd = start + Mathf.Min(subChunkSize, chunkSize);
+            ShuffleSubChunk(list, start, subChunkEnd);
+            chunkSize -= subChunkSize;
+            start = subChunkEnd;
         }
     }
 }

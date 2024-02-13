@@ -14,8 +14,23 @@ namespace FruitBlast.Prefab
         public void Set(int index, BoardInfo board)
         {
             title.text = $"{index + 1}. {board.name}";
-            details.text = $"X: {board.x} y: {board.y} -> {board.maxItemType} Max";
+            details.text = $"X: {board.x} y: {board.y} -> {Count(SlotType.normal)} normal - {Count(SlotType.empty)} empty";
             this.board = board;
+        }
+        int Count(SlotType type)
+        {
+            int count = 0;
+            foreach(var r in board.rows)
+            {
+                foreach(var c in r.columns)
+                {
+                    if(c.Type == type)
+                    {
+                        count++;
+                    }
+                }
+            }
+            return 0;
         }
         public void Open()
         {

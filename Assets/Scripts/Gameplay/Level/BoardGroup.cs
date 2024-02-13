@@ -7,8 +7,6 @@ using Level.Creator;
 
 using LostOasis;
 
-using Unity.VisualScripting;
-
 using UnityEngine;
 
 [ExecuteInEditMode]
@@ -40,7 +38,10 @@ public class BoardGroup : Singleton<BoardGroup>
     }
     private void Awake()
     {
-        GetBoards();
+        if(Application.isEditor)
+        {
+            GetBoards();
+        }
     }
     public bool IsValidName(string name)
     {
