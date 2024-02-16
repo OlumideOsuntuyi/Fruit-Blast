@@ -64,7 +64,6 @@ public class LevelSelector : Singleton<LevelSelector>
 
 
         public Image targetType;
-        public TMP_Text hearts;
         public TMP_Text level;
         public TMP_Text match_amount;
         public Image[] stars;
