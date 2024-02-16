@@ -28,20 +28,11 @@ public class LevelSelector : Singleton<LevelSelector>
             var clone = Instantiate(UI.prefab, UI.content);
             clone.Set(level);
         }
-        UI.selector.SetActive(false);
-    }
-    public void ChangePage(int dir)
-    {
-        page = Mathf.Clamp(page + dir, 0, maxPages);
-        if(UI.content.childCount > 0)
-        {
-            OnOpen();
-        }
+        UI.selector.SetActiveBox(0);
     }
     public void OnClose()
     {
         StaticShortcuts.ClearChildren(UI.content);
-        UI.selector.SetActive(false);
     }
     public LevelSelectPrefab GetLevelPrefab(int level)
     {
@@ -60,13 +51,13 @@ public class LevelSelector : Singleton<LevelSelector>
         }
         UI.targetType.sprite = Gameplay.items[levelInfo.targetType].phases.Find(p => p.phase == MatchItem.Phase.target).icon;
         UI.level.text = $"LEVEL {StaticShortcuts.AddCommasToNumber(currentLevel + 1)}";
-        UI.selector.SetActive(true);
         UI.playButton.enabled = FruitBlast.Player.Player.Instance.Hearts() > 0;
+        UI.selector.SetActiveBox(1);
     }
     [System.Serializable]
     public class UIElements
     {
-        public GameObject selector;
+        public ScreenControl selector;
         public Transform content;
         public TMP_Text[] pages;
         public LevelSelectPrefab prefab;
