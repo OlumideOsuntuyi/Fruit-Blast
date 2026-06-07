@@ -12,7 +12,7 @@ public class Gameplay : MonoBehaviour
     [SerializeField] public MatchBoard board;
     internal static Dictionary<int, MatchItem> items = new();
     [SerializeField] private List<MatchItem> _allMatchItems = new();
-    public ScreenControl mainControl;
+
     private void Awake()
     {
         Instance = this;
@@ -24,7 +24,13 @@ public class Gameplay : MonoBehaviour
             }
         }
     }
+
     public bool isPlaying => board._info.state is not (GameData.GameState.none or GameData.GameState.quit);
+    
+    /// <summary>
+    /// Gameplay final entry
+    /// On click from level select screen
+    /// </summary>
     public void OnClickPlay()
     {
         if(!isPlaying)
@@ -32,6 +38,8 @@ public class Gameplay : MonoBehaviour
             board.StartMatchBoard(new GameData(DeepCopyHelper.DeepCopy(LevelGroup.Instance.Levels[LevelSelector.Instance.currentLevel])));
         }
     }
+
+
     public void OnGameOver()
     {
 

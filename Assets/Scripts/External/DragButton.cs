@@ -81,7 +81,7 @@ public class DragButton : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     }
     public void ClampRadius(float radius)
     {
-        StaticShortcuts.ClampTransformToRadius(currentImage.transform, new Vector3(), radius);
+        MegaUtils.ClampTransformToRadius(currentImage.transform, new Vector3(), radius);
     }
     public void ResetImages()
     {

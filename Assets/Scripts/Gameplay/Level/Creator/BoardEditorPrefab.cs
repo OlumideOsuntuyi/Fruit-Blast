@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+using LostOasis;
 
 using TMPro;
 
@@ -13,28 +12,13 @@ namespace FruitBlast.Prefab
         public BoardInfo board;
         public void Set(int index, BoardInfo board)
         {
-            title.text = $"{index + 1}. {board.name}";
-            details.text = $"X: {board.x} y: {board.y} -> {Count(SlotType.normal)} normal - {Count(SlotType.empty)} empty";
             this.board = board;
-        }
-        int Count(SlotType type)
-        {
-            int count = 0;
-            foreach(var r in board.rows)
-            {
-                foreach(var c in r.columns)
-                {
-                    if(c.Type == type)
-                    {
-                        count++;
-                    }
-                }
-            }
-            return 0;
+            title.text = $"{index + 1}. {board.name}";
+            details.text = $"{board.Count(SlotType.twoBreak)} breakable - {board.Count(SlotType.permanent)} permanent";
         }
         public void Open()
         {
-            MatchBoardMaker.Instance.LoadBoard(board);
+            MatchBoardMaker.Instance.LoadBoard(DeepCopyHelper.DeepCopy(board));
         }
     }
 }

@@ -4,13 +4,11 @@ using System.IO;
 
 using Level.Creator;
 
-using UnityEngine;
-
 [System.Serializable]
 public class BoardInfo
 {
     public string name;
-    public int difficulty;
+    public float difficulty => Difficulty();
     public int x;
     public int y;
     public int maxItemType = 6;
@@ -31,10 +29,68 @@ public class BoardInfo
         this.excludeGravityTypes = excludeGravityTypes;
         x = rows.Count;
         y = rows[0].Length;
-        difficulty = (int)Mathf.Sqrt(82 - (x * y));
         this.maxItemType = maxItemType;
         this.maxTargetAmount = maxTargetAmount;
 
+    }
+    public int Normal()
+    {
+        return Count(SlotType.normal);
+    }
+    public int Breakable()
+    {
+        return Count(SlotType.twoBreak);
+    }
+    public int Permanent()
+    {
+        return Count(SlotType.permanent);
+    }
+    public int Count(SlotType type)
+    {
+        int count = 0;
+        foreach(var r in rows)
+        {
+            foreach(var c in r.columns)
+            {
+                if(c.type == type)
+                {
+                    count++;
+                }
+            }
+        }
+        return count;
+    }
+    public static readonly Dictionary<SlotType, float> typeScore = new()
+    {
+        {SlotType.empty, 1.5f }, {SlotType.normal, 1 },{SlotType.twoBreak, 12 },{SlotType.permanent, 24 }
+    };
+    public float Difficulty()
+    {
+        float score = 0;
+        for (int i = 0; i < (int)SlotType.permanent; i++)
+        {
+            score += typeScore[(SlotType)i];
+        }
+        return score / (9 * 9 * .5f);
+    }
+    public SlotType Heaviest()
+    {
+        SlotType type = SlotType.empty;
+        float maxSxore = float.MinValue;
+        for (int i = 0; i < (int)SlotType.permanent; i++)
+        {
+            var tp = (SlotType)i;
+            float scr = typeScore[tp] * Count(tp);
+            if (maxSxore <= scr)
+            {
+                maxSxore = scr;
+            }
+        }
+        return type;
+    }
+    public float Weight(SlotType type)
+    {
+        return Count(type) / (x * y * 1f);
     }
     [System.Serializable]
     public class Row

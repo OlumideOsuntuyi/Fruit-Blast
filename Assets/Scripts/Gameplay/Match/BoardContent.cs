@@ -7,13 +7,14 @@ namespace FruitBlast
 {
     public class BoardContent
     {
-        public Dictionary<SlotType, List<int>> ids = new()
+        public static readonly Dictionary<SlotType, List<int>> ids = new()
         {
             {SlotType.empty, new(){0} },
             {SlotType.normal, new(){1, 2, 3, 4, 5, 6} },
-            {SlotType.twoBreak, new(){-1, -2, -3, -4} },
+            {SlotType.twoBreak, new(){-1} },
             {SlotType.permanent, new(){-10} },
         };
+        public static readonly List<Vector2Int> adjacent = new() { new(-1, 0), new(1, 0), new(0, 1), new(0, -1), };
 
         internal Slot[,] board = new Slot[0, 0];
         internal Match[,] boardItems = new Match[0, 0];
@@ -83,7 +84,7 @@ namespace FruitBlast
             {
                 for (int j = 0; j < y; j++)
                 {
-                    var type = MatchBoard.Instance._info.data.boardInfo[i, j].Type;
+                    var type = MatchBoard.Instance._info.boardInfo[i, j].Type;
                     if (!boardItems[i, j])
                     {
                         var pos = new Vector2Int(i, j);
@@ -102,7 +103,6 @@ namespace FruitBlast
                 Debug.Log($"size of board is 0");
             }
             int cb = Random.Range(-20, 0 + 1);
-            List<Vector2Int> adjacent = new() { new(-1, 0), new(1, 0), new(0, 1), new(0, -1), };
             float chance = (amount / size) * 100f;
             int checkCount = 0;
             while (changeCount < amount)
@@ -122,8 +122,8 @@ namespace FruitBlast
                                 {
                                     if (Get(pos_).id == target || Get(pos_).phase is MatchItem.Phase.colorbomb)
                                     {
-                                        can = false;
-                                        Debug.Log($"cannot place here - adjacent failed test");
+                                        //can = false;
+                                        //Debug.Log($"cannot place here - adjacent failed test");
                                         break;
                                     }
                                 }
@@ -142,7 +142,7 @@ namespace FruitBlast
                                 }
                                 else
                                 {
-                                    Debug.Log($"cannot place here - failed chance pass");
+                                    //Debug.Log($"cannot place here - failed chance pass");
                                 }
                                 if (cb == 0 && !change)
                                 {
@@ -158,18 +158,18 @@ namespace FruitBlast
                             }
                             else
                             {
-                                Debug.Log($"cannot place here - failed adjacent pass");
+                                //Debug.Log($"cannot place here - failed adjacent pass");
                             }
                         }
                         else
                         {
                             if (IsInBoard(pos))
                             {
-                                Debug.Log($"cannot place here - is not fruit {slot.Log()}");
+                                //Debug.Log($"cannot place here - is not fruit {slot.Log()}");
                             }
                             else
                             {
-                                Debug.Log($"cannot place here - is out of board");
+                                //Debug.Log($"cannot place here - is out of board");
                             }
                         }
                     }
@@ -178,8 +178,8 @@ namespace FruitBlast
                         break;
                     }
                 }
-                Debug.Log($"{changeCount} changed to target of {chance}% chance {amount} amount and size {size} - checked {checkCount} times of size {new Vector2Int(x, y)}");
-                await Task.Delay(50);
+                //Debug.Log($"{changeCount} changed to target of {chance}% chance {amount} amount and size {size} - checked {checkCount} times of size {new Vector2Int(x, y)}");
+                await Task.Delay(15);
             }
             return changeCount;
         }
@@ -191,12 +191,16 @@ namespace FruitBlast
         public void Insert(SlotType type, Vector2Int position)
         {
             int id = ids[type].Randomise();
+            MatchItem.Phase phase = MatchItem.Phase.normal;
             if(type == SlotType.normal)
             {
                 id = MatchBoard.Instance._info.data.acceptableTypes.Randomise();
+                phase = MatchItem.Phase.normal;
+            }else if(type == SlotType.twoBreak)
+            {
+                phase = MatchItem.Phase.breakable_3;
             }
-            Debug.Log($"ID: {id} inserted at slot type {type}");
-            board[position.x, position.y] = new Slot(id, MatchItem.Phase.normal, position);
+            board[position.x, position.y] = new Slot(id, phase, position);
         }
         public List<Vector2Int> Check()
         {
@@ -440,7 +444,7 @@ namespace FruitBlast
         }
         public bool IsSlot(Vector2Int a)
         {
-            return IsInBoard(a) && MatchBoard.Instance._info.data.boardInfo[a.x, a.y].Type == SlotType.normal;
+            return IsInBoard(a) && (MatchBoard.Instance._info.boardInfo[a.x, a.y].Type == SlotType.normal);
         }
         public bool IsInBoard(Vector2Int a)
         {
@@ -501,7 +505,6 @@ namespace FruitBlast
                             justMadeSpecial = false
                         };
                         MakeAt(new Vector2Int(i, j));
-                        Debug.Log("made special");
                     }
                 }
             }
@@ -510,6 +513,7 @@ namespace FruitBlast
                 specials[(MatchItem.Phase)phase] = new();
             }
         }
+
         public void MakeAt(Vector2Int pos)
         {
             int i = pos.x;
@@ -518,6 +522,80 @@ namespace FruitBlast
             boardItems[i, j].transform.localPosition = MatchBoard.Instance.GetPosition(new(i, j));
             boardItems[i, j].Set(board[i, j]);
             boardItems[i, j].Move();
+        }
+        public bool CheckMatchAvaliable()
+        {
+            var board = Clone();
+            return board.IsMatchAvaliable();
+        }
+        
+        bool IsMatchAvaliable()
+        {
+            foreach(var slot in board)
+            {
+                if(slot.id > 0 && slot.phase is not (MatchItem.Phase.locked or MatchItem.Phase.colorbomb))
+                {
+                    foreach (var adj in adjacent)
+                    {
+                        var endPos = adj + slot.pos;
+                        bool adjFound = false;
+                        if (IsInBoard(endPos))
+                        {
+                            var target = Get(endPos);
+                            if (target.id != slot.id && target.id > 0 && target.phase is not (MatchItem.Phase.locked or MatchItem.Phase.colorbomb))
+                            {
+                                foreach (var adj_ in adjacent)
+                                {
+                                    var endPosAdj = endPos + adj;
+                                    if(IsInBoard(endPosAdj) && Get(endPosAdj).id == slot.id)
+                                    {
+                                        adjFound = true;
+                                        break;
+                                    }
+                                }
+                                if(adjFound)
+                                {
+                                    Swap(slot.pos, endPos);
+                                    if (Check().Count > 0)
+                                    {
+                                        return true;
+                                    }
+                                    else
+                                    {
+                                        Swap(slot.pos, endPos);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            return false;
+        }
+        public void Shuffle()
+        {
+            var clone = Clone();
+            List<Vector2Int>[] positions = {new(), new() };
+            foreach(var slot in board)
+            {
+                if(slot.id > 0 && MatchBoard.Instance._info.boardInfo[slot.pos.x, slot.pos.y].type is SlotType.normal)
+                {
+                    for (int i = 0; i < 2; i++)
+                    {
+                        positions[i].Add(slot.pos);
+                    }
+                }
+            }
+            
+            foreach(var position in positions[1])
+            {
+                var rand = positions[0].Randomise();
+                positions[0].Remove(rand);
+
+                clone.board[rand.x, rand.y].pos = position;
+                board[position.x, position.y] = clone.board[rand.x, rand.y];
+                boardItems[position.x, position.y]?.Set(board[position.x, position.y]);
+            }
         }
         public struct SpecialInfo
         {

@@ -1,5 +1,3 @@
-
-
 using System.Collections.Generic;
 
 using UnityEngine;
@@ -65,6 +63,27 @@ public class LevelInfo
         targetScore += Mathf.LerpUnclamped(5, 40, range2);
 
         return (targetScore * 1f) * (moveScore * 1.0f) * (typeScore * 1f) * (boardInfo.difficulty) * (gravScore * 1f);
+    }
+    public static int CalculateStars(float score, float targetScore)
+    {
+        float percentage = (score / targetScore) * 100;
+
+        if (percentage >= 100)
+        {
+            return 3; // 100% or more = 3 stars
+        }
+        else if (percentage >= 70)
+        {
+            return 2; // 75% or more = 2 stars
+        }
+        else if (percentage >= 50)
+        {
+            return 1; // 60% or more = 1 star
+        }
+        else
+        {
+            return 0; // Less than 60% = 0 stars
+        }
     }
     public enum Gravity { down, up, left, right }
 }

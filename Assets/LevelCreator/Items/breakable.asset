@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: breakable
   m_EditorClassIdentifier: 
   itemName: 
-  slotType: 3
-  icon: {fileID: 192490374, guid: 4d75804be73111946a4b1ab7a53ec748, type: 3}
+  slotType: 2
+  icon: {fileID: 1935493970, guid: 4d75804be73111946a4b1ab7a53ec748, type: 3}

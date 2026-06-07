@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: permanent
   m_EditorClassIdentifier: 
   itemName: 
-  slotType: 2
+  slotType: 3
   icon: {fileID: 498912091, guid: 4d75804be73111946a4b1ab7a53ec748, type: 3}

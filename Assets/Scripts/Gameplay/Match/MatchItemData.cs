@@ -26,6 +26,8 @@ namespace FruitBlast.Data
             gradient.SetKeys(keys, alphas);
             return (phaseInfo.curveWidth, phaseInfo.duration, gradient);
         }
+
+
         [System.Serializable]
         public class PhaseTrailInfo
         {
@@ -34,6 +36,7 @@ namespace FruitBlast.Data
             public float curveWidth = .5f;
             public float duration = .2f;
         }
+
         [System.Serializable]
         public class IDTrailInfo
         {

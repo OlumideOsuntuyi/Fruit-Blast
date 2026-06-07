@@ -1,205 +1,237 @@
 using System;
 using System.Collections.Generic;
 
+using TLab.UI.SDF;
+
 using TMPro;
 
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 [ExecuteInEditMode]
 public class ProgressBar : MonoBehaviour
 {
-    [System.Serializable]
-    public class ColorOverlayBar
-    {
-        public float range { get; private set; }
-        public Image bubble;
-        public Color minColor, maxColor;
-        public float min, max;
-        [Range(1, 10)] public float colorMultiplier = 2;
-        private float currentValue;
-        public TMP_Text label;
-        public bool useLabel;
-        public void Update(float value)
-        {
-            this.currentValue = value;
-            range = (value - min) / (max - min); range = Mathf.Clamp01(range);
-            if (bubble)
-            {
-                bubble.fillAmount = range;
-                bubble.color = Color.Lerp(minColor, maxColor, Mathf.Pow(range, colorMultiplier / 5)) * 1;
-            }
-            if(useLabel && label)
-            {
-                label.text = $"{Mathf.Round(range * 100)}%";
-            }
-        }
-    }
-    [System.Serializable]
-    public class MenuTabs
-    {
-        [System.Serializable]
-        public class Tab
-        {
-            [SerializeField] public string name { get; private set; }
-            public GameObject[] tabBlocks;
-            public Color TabColor;
-            public List<Vector3> deactivatedPos, activatedPos;
-            public Button button;
-            [Range(0, 2)] public int tabIndex;
-            [HideInInspector] public int prevTabIndex;
-            [SerializeField] public List<Image> TabIconImages = new List<Image>();
-            public void Enable()
-            {
-                foreach (Image image in TabIconImages)
-                {
-                    image.color = TabColor * 0.6f;
-                }
-                TabIconImages[tabIndex].color = TabColor * 1;
-            }
-        }
-        [Range(0, 2)] public int tabIndex;
-        private int prev_tabIndex;
-        public List<Tab> tabs = new List<Tab>();
-        public void EnableTab(int index)
-        {
-            DisableTab();
-            tabs[tabIndex].tabBlocks[tabs[tabIndex].tabIndex].SetActive(true);
-            tabs[tabIndex].TabIconImages[tabs[tabIndex].tabIndex].gameObject.transform.localPosition = tabs[tabIndex].activatedPos[tabs[tabIndex].tabIndex];
-            tabs[tabIndex].Enable();
-        }
-        public void DisableTab()
-        {
-            tabs[tabIndex].tabBlocks[tabs[tabIndex].prevTabIndex].SetActive(false);
-            tabs[tabIndex].TabIconImages[tabs[tabIndex].prevTabIndex].gameObject.transform.localPosition = tabs[tabIndex].deactivatedPos[tabs[tabIndex].prevTabIndex];
-            tabs[tabIndex].prevTabIndex = tabs[tabIndex].tabIndex;
-        }
-        public void Update()
-        {
-            if (tabs[tabIndex].tabIndex != tabs[tabIndex].prevTabIndex)
-            {
-                EnableTab(tabs[tabIndex].tabIndex);
-            }
-        }
-    }
-    [System.Serializable]
-    public class GravityBar
-    {
-        [System.Serializable]
-        public struct DropBar
-        {
-            public Image image;
-            public int index;
-        }
-        public DropBar[] drops;
-        public Color[] colors = new Color[2];
-        public float min, max, currentValue;
-        public bool useColor, twoColor;
-        public float range { get; private set; }
-        public float ratio = 0.1f;
+    // ─── Enums ───────────────────────────────────────────────────────────────
 
-        public void Update(float currentValue)
-        {
-            this.currentValue = currentValue;
-            range = (currentValue - min) / (max - min);
-            foreach (var bar in drops)
-            {
-                UpdateEachBar(bar);
-            }
-        }
-        void UpdateEachBar(DropBar bar)
-        {
-            float indexPosition = bar.index;
-            float indexBound = ratio * indexPosition;
-            float imageFill = 0;
-            if (range <= (ratio * (indexPosition - 1)))
-            {
-                imageFill = 0f;
-            }
-            else if (range >= (ratio * indexPosition))
-            {
-                imageFill = 1;
-            }
-            else
-            {
-                imageFill = 1 - Mathf.Clamp01((indexBound - range) / ratio);
-            }
-            bar.image.fillAmount = imageFill;
-            if (useColor)
-            {
-                bar.image.color = Color.Lerp(colors[(int)Mathf.Max(0, indexPosition - 1)], colors[(int)Mathf.Min(colors.Length - 1, indexPosition)], indexPosition / drops.Length);
-            }
-        }
+    public enum FillDirection
+    {
+        LeftToRight,
+        RightToLeft,
+        BottomToTop,
+        TopToBottom
     }
 
-    [System.Serializable]
-    public class MultipleDropScreen
-    {
-        public Image[] images;
-        public Vector3[] start, finish;
-        public float min, max;
-        public float currentValue;
-        public void Update(float currentValue)
-        {
-            float range = (currentValue - min) / (max - min);
-            for (int i = 0; i < images.Length; i++)
-            {
-                images[i].gameObject.transform.localPosition = Vector3.Lerp(start[i], finish[i], range);
-            }
-        }
-    }
-    [SerializeField] private ColorOverlayBar simpleBar;
-    [SerializeField] private MenuTabs tabs;
-    [SerializeField] private GravityBar gravityBar;
-    [SerializeField] private MultipleDropScreen multipleDropScreen;
+    // ─── Public fields ────────────────────────────────────────────────────────
 
-    public bool doProgressBar;
-    public bool doTab;
-    public bool doGravityBar;
-    public bool doMultipleDropScreen;
+    public float range { get; private set; }
+
+    [Header("Target")]
+    public Graphic bubble;
+
+    [Header("Fill Settings")]
+    public FillDirection fillDirection = FillDirection.LeftToRight;
+    public Gradient color;
+
+    [Header("Value Range")]
+    public float min;
+    public float max;
     public float currentValue;
+
+    [Header("Label")]
+    public TMP_Text label;
+    public bool useLabel;
+
+    [Header("Smoothing")]
+    public float blendSpeed;
+    public bool doSmoothLerp;
+
+    [Header("Events")]
+    [Tooltip("Fired once when the bar reaches exactly zero (currentValue <= min).")]
+    public UnityEvent onZero;
+    [Tooltip("Fired once when the bar rises above zero after having been zero.")]
+    public UnityEvent onNotZero;
+
+    // ─── Private fields ───────────────────────────────────────────────────────
+
     private float previousValue;
-    void Update()
+    private float newrange;
+    private bool wasZero;
+
+    // ─── Unity lifecycle ──────────────────────────────────────────────────────
+
+    private void Awake()
     {
-        if(previousValue != currentValue)
+        previousValue = -1;
+    }
+
+    private void Update()
+    {
+        bool valueChanged = previousValue != currentValue;
+        bool lerpInProgress = doSmoothLerp && range != newrange;
+
+        if (!valueChanged && !lerpInProgress) return;
+
+        previousValue = currentValue;
+        newrange = Mathf.InverseLerp(min, max, currentValue);
+        range = doSmoothLerp
+            ? Mathf.Lerp(range, newrange, Time.deltaTime * blendSpeed)
+            : newrange;
+
+        if (bubble)
+            ApplyToBubble(range);
+
+        if (useLabel && label)
+            label.text = $"{Mathf.Round(range * 100)}%";
+
+        // ── Edge-triggered zero / not-zero callbacks ──────────────────────────
+        bool isZero = currentValue <= min;
+        if (isZero && !wasZero)
         {
-            if (doProgressBar)
-            {
-                simpleBar.Update(currentValue);
-            }
-            if (doTab)
-            {
-                tabs.Update();
-            }
-            if (doGravityBar)
-            {
-                gravityBar.Update(currentValue);
-            }
-            if (doMultipleDropScreen)
-            {
-                multipleDropScreen.Update(currentValue);
-            }
-            previousValue = currentValue;
+            wasZero = true;
+            onZero?.Invoke();
+        }
+        else if (!isZero && wasZero)
+        {
+            wasZero = false;
+            onNotZero?.Invoke();
         }
     }
+
     public void SetMinMax(float min, float max)
     {
-        if (doProgressBar)
+        this.min = min;
+        this.max = max;
+    }
+
+    // ─── Helpers ──────────────────────────────────────────────────────────────
+
+    private void ApplyToBubble(float t)
+    {
+        bubble.color = color.Evaluate(t);          // tint on all types
+
+        if (bubble is Image img)
+            ApplyImageFill(img, t);
+        else if (bubble is SDFCircle circle)
+            ApplySDFCircleFill(circle, t);
+        else if (bubble is SDFQuad quad)
+            ApplySDFQuadFill(quad, t);
+        else if (bubble is SDFArc arc)
+            ApplySDFArcFill(arc, t);
+    }
+
+    // ── Image ─────────────────────────────────────────────────────────────────
+
+    private void ApplyImageFill(Image img, float t)
+    {
+        img.type = Image.Type.Filled;
+
+        switch (fillDirection)
         {
-            simpleBar.min = min; simpleBar.max = max;
+            case FillDirection.LeftToRight:
+                img.fillMethod = Image.FillMethod.Horizontal;
+                img.fillOrigin = (int)Image.OriginHorizontal.Left;
+                break;
+
+            case FillDirection.RightToLeft:
+                img.fillMethod = Image.FillMethod.Horizontal;
+                img.fillOrigin = (int)Image.OriginHorizontal.Right;
+                break;
+
+            case FillDirection.BottomToTop:
+                img.fillMethod = Image.FillMethod.Vertical;
+                img.fillOrigin = (int)Image.OriginVertical.Bottom;
+                break;
+
+            case FillDirection.TopToBottom:
+                img.fillMethod = Image.FillMethod.Vertical;
+                img.fillOrigin = (int)Image.OriginVertical.Top;
+                break;
         }
-        else if (doGravityBar)
+
+        img.fillAmount = t;
+    }
+
+    // ── SDFCircle ─────────────────────────────────────────────────────────────
+
+    private void ApplySDFCircleFill(SDFCircle circle, float t)
+    {
+        // SDFCircle doesn't have a directional fill model —
+        // drive fillAmount if exposed, otherwise fall through silently.
+        circle.fillColor = color.Evaluate(t);
+#if UNITY_EDITOR
+        // Future: map t → radius scale or arc angle if the SDF API exposes it.
+#endif
+    }
+
+    // ── SDFQuad ───────────────────────────────────────────────────────────────
+
+    /// <summary>
+    /// Resizes the SDFQuad's RectTransform by adjusting anchors from the
+    /// chosen direction, keeping offsetMin/Max at zero so it stays pixel-perfect.
+    /// </summary>
+    private void ApplySDFQuadFill(SDFQuad quad, float t)
+    {
+        //quad.fillColor = color.Evaluate(t);
+
+        var rect = quad.rectTransform;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        switch (fillDirection)
         {
-            gravityBar.min = min; gravityBar.max = max;
-        }
-        else if (doMultipleDropScreen)
-        {
-            multipleDropScreen.min = min; multipleDropScreen.max = max;
+            // grow right  →  left edge fixed at 0, right edge moves
+            case FillDirection.LeftToRight:
+                rect.anchorMin = new Vector2(0f, 0f);
+                rect.anchorMax = new Vector2(t, 1f);
+                rect.pivot = new Vector2(0f, 0.5f);
+                break;
+
+            // grow left   →  right edge fixed at 1, left edge moves
+            case FillDirection.RightToLeft:
+                rect.anchorMin = new Vector2(1f - t, 0f);
+                rect.anchorMax = new Vector2(1f, 1f);
+                rect.pivot = new Vector2(1f, 0.5f);
+                break;
+
+            // grow up     →  bottom edge fixed at 0, top edge moves
+            case FillDirection.BottomToTop:
+                rect.anchorMin = new Vector2(0f, 0f);
+                rect.anchorMax = new Vector2(1f, t);
+                rect.pivot = new Vector2(0.5f, 0f);
+                break;
+
+            // grow down   →  top edge fixed at 1, bottom edge moves
+            case FillDirection.TopToBottom:
+                rect.anchorMin = new Vector2(0f, 1f - t);
+                rect.anchorMax = new Vector2(1f, 1f);
+                rect.pivot = new Vector2(0.5f, 1f);
+                break;
         }
     }
-    public void MoveToTab(int index)
+
+    // ── SDFArc ────────────────────────────────────────────────────────────────
+
+    private void ApplySDFArcFill(SDFArc arc, float t)
     {
-        tabs.tabs[tabs.tabIndex].tabIndex = index;
+        arc.fillAmount = t;
+        arc.fillColor = color.Evaluate(t);
+    }
+
+    // ─── Public API ───────────────────────────────────────────────────────────
+
+    /// <summary>Sets currentValue directly, clamped to [min, max].</summary>
+    public void Set(float value)
+    {
+        currentValue = Mathf.Clamp(value, min, max);
+    }
+
+    /// <summary>Snap the bar back to zero without waiting for the next Update.</summary>
+    public void Zero()
+    {
+        currentValue = min;
+        previousValue = float.MinValue;   // force next Update to re-evaluate
+        newrange = -1f;
+        wasZero = false;            // reset so onZero fires on next Update
     }
 }
-public enum BarType { Health, Nitro, Time }

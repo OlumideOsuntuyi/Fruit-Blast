@@ -14,16 +14,20 @@ public class DictionarySerializer<TKey, TValue>
         this.dictionary = dictionary;
     }
 
-    public void SaveToFile(string filePath)
+    public void SaveToFile(string filePath, bool debug = false)
     {
         BinaryFormatter formatter = new BinaryFormatter();
         using (FileStream fileStream = File.Create(filePath))
         {
             formatter.Serialize(fileStream, dictionary);
+            if(debug)
+            {
+                Debug.Log("Saved Successfully!");
+            }
         }
     }
 
-    public static Dictionary<TKey, TValue> LoadFromFile(string filePath)
+    public static Dictionary<TKey, TValue> LoadFromFile(string filePath, bool debug = false)
     {
         BinaryFormatter formatter = new BinaryFormatter();
 
@@ -31,13 +35,19 @@ public class DictionarySerializer<TKey, TValue>
         {
             using (FileStream fileStream = File.Open(filePath, FileMode.Open))
             {
-                Debug.Log($"opened {typeof(Dictionary<TKey, TValue>)} file of size {fileStream.Length}");
+                if(debug)
+                {
+                    Debug.Log($"opened {typeof(Dictionary<TKey, TValue>)} file of size {fileStream.Length}");
+                }
                 return (Dictionary<TKey, TValue>)formatter.Deserialize(fileStream);
             }
         }
         else
         {
-            Debug.LogWarning("File not found. Creating a new dictionary.");
+            if (debug)
+            {
+                Debug.LogWarning("File not found. Creating a new dictionary.");
+            }
             return new Dictionary<TKey, TValue>();
         }
     }

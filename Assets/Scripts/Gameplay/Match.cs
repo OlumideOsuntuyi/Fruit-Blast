@@ -2,6 +2,7 @@ using System.Collections;
 
 using FruitBlast;
 using FruitBlast.Data;
+using FruitBlast.Effects;
 
 using UnityEngine;
 
@@ -45,12 +46,23 @@ public class Match : MonoBehaviour
         {
             icon.sprite = details.icon;
             icon.color = Color.white;
+            icon.transform.localScale = Vector3.one * details.sizeMultiplier;
         }
         else
         {
             icon.color = Color.clear;
         }
-        icon.size = AdaptiveScreen.ScreenScale * Gameplay.Instance.board.UI.itemSize * Vector3.one;
+
+        //icon.size = AdaptiveScreen.ScreenScale * Gameplay.Instance.board.UI.itemSize * Vector3.one;
+
+        if(slot.phase is MatchItem.Phase.colorbomb)
+        {
+            ParticleManager.Spawn(ParticleManager.BUBBLES, transform);
+        }else if(slot.phase is not MatchItem.Phase.normal)
+        {
+            ParticleManager.Spawn(ParticleManager.STARS, transform);
+        }
+
         if(slot.phase is not MatchItem.Phase.normal)
         {
             particle.Play();
@@ -128,9 +140,10 @@ public class Match : MonoBehaviour
         Gameplay.Instance.board.Pop(slotT);
         destroy.volume = slot.phase == MatchItem.Phase.normal ? .2f : .85f;
         destroy.Play();
+        slot.id = 0;
+        slot.phase = MatchItem.Phase.normal;
+        MatchBoard.Instance.queuedPops.Add(slot.pos);
         Destroy(gameObject, .5f);
-        yield return new WaitForSeconds(.4f);
-        Gameplay.Instance.board.ForceDestroySlot(slot);
         yield return null;
     }
     IEnumerator OnPop()

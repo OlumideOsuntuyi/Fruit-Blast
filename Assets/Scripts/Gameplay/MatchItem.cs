@@ -11,19 +11,13 @@ public class MatchItem : ScriptableObject
 
     public PhaseDetails GetDetails(Phase phase)
     {
-        int id = ((int)phase);
         if(phase is Phase.colorbomb)
         {
             return Gameplay.Instance.board.GetColorBombPhase();
         }
-        if(id > phases.Count - 1)
-        {
-            Debug.Log($"{itemName} of {phase} out of bounds of list {phases.Count}");
-            return phases[0];
-        }
         return phases.Find(p => p.phase == phase);
     }
-    public enum Phase { normal, horizontalStriped, verticalStriped, bomb, search, colorbomb, target, locked};
+    public enum Phase { normal, horizontalStriped, verticalStriped, bomb, search, colorbomb, target, locked, breakable_1, breakable_2, breakable_3};
 
     [System.Serializable]
     public class PhaseDetails

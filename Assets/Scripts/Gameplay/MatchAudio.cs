@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 
+using Core.Audio;
+
 using UnityEngine;
 
 public class MatchAudio : MonoBehaviour
@@ -79,7 +81,7 @@ public class MatchAudio : MonoBehaviour
             }
             endTime = Time.time + sounds[current].length;
             src.clip = sounds[current].clip;
-            src.volume = FruitBlast.Settings.Settings.Instance.settings.sfx_volume;
+            src.volume = AudioSystem.GetChannel(AudioChannelType.SFX).Volume;
             src.Play();
             current++;
         }

@@ -63,7 +63,7 @@ namespace FruitBlast.Prefab
             var trailA = Instantiate(trailP.trail, transform);
             var trailB = Instantiate(trailP.trail, transform);
 
-            float time = 0;
+            float time = -0.05f;
             Vector2Int[] endSlots = new Vector2Int[2] { new(), new() };
             Vector3[] endPositions = new Vector3[2] {new(), new()};
             Vector3 startPosition = MatchBoard.Instance.GetPosition(slotPosition);
@@ -85,8 +85,8 @@ namespace FruitBlast.Prefab
             {
                 time += Time.deltaTime;
                 float range = time / STRIPED_SPEED;
-                trailA.transform.position = Vector3.Lerp(startPosition, endPositions[0], range);
-                trailB.transform.position = Vector3.Lerp(startPosition, endPositions[1], range);
+                trailA.transform.position = Vector3.LerpUnclamped(startPosition, endPositions[0], range);
+                trailB.transform.position = Vector3.LerpUnclamped(startPosition, endPositions[1], range);
                 yield return new WaitForEndOfFrame();
             }
             Destroy(gameObject, .1f);

@@ -43,12 +43,12 @@ namespace FruitBlast.Player
         {
             if(UI.content.gameObject.activeInHierarchy)
             {
-                UI.coins.text = StaticShortcuts.AddCommasToNumber(Player.Instance.Coins());
+                UI.coins.text = MegaUtils.AddCommasToNumber(Player.Instance.Coins());
             }
         }
         void Clear()
         {
-            StaticShortcuts.ClearChildren(UI.content);
+            MegaUtils.ClearChildren(UI.content);
         }
         public void OnOpen()
         {
@@ -104,9 +104,14 @@ namespace FruitBlast.Player
                     item.value++;
                 }
             }
+            public bool CanUse()
+            {
+                return Player.Instance.CanUseItem(this);
+            }
             public void Use()
             {
-
+                Player.Instance.UseItem(this);
+                item.value--;
             }
             [System.Serializable]
             public struct InventoryValue

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 [ExecuteAlways]
@@ -13,8 +11,15 @@ public class LerpTransformState : MonoBehaviour
     public Vector3[] rotation = new Vector3[2];
     public Vector3[] scale = new Vector3[2];
 
+    float prevLerpTime = -1;
+
     private void Update()
     {
+        if(lerpTime != prevLerpTime)
+        {
+            prevLerpTime = lerpTime;
+
+        }
         if (_lerpTime <= 0)
         {
             direction = 1;
@@ -24,6 +29,7 @@ public class LerpTransformState : MonoBehaviour
             direction = -1;
         }
         _lerpTime += Time.deltaTime * direction;
+        _lerpTime = Mathf.Clamp(_lerpTime, 0, lerpTime);
         float range = _lerpTime / lerpTime;
 
         if (pos)

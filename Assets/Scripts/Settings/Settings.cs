@@ -19,21 +19,22 @@ namespace FruitBlast.Settings
         void OnLoad()
         {
             settings = FileHandler.LoadObject<SettingsData>(SavePath, false);
-            AudioManager.Instance.SetVolume(settings.sfx_volume);
         }
         public void OnSave()
         {
             FileHandler.SaveObject(settings, SavePath, false);
         }
+
         public void OnOpen()
         {
-            UI.music_slider.slider.value = settings.music_volume;
-            UI.sfx_slider.slider.value = settings.sfx_volume;
+
         }
+
         public void OnClose()
         {
             OnSave();
         }
+
         [System.Serializable]
         public class UIElements
         {
@@ -41,11 +42,10 @@ namespace FruitBlast.Settings
             public FancySlider sfx_slider;
             public FancySlider music_slider;
         }
+
         void Refresh()
         {
-            settings.music_volume = UI.music_slider.slider.value;
-            settings.sfx_volume = UI.sfx_slider.slider.value;
-            AudioManager.Instance.SetVolume(settings.sfx_volume);
+
         }
         private void Update()
         {
@@ -60,8 +60,6 @@ namespace FruitBlast.Settings
     public class SettingsData
     {
         public bool generated;
-        public float sfx_volume = .5f;
-        public float music_volume = .5f;
         public bool vibrate = true;
 
         public void OnLoaded()
@@ -69,8 +67,6 @@ namespace FruitBlast.Settings
             if(!generated)
             {
                 generated = true;
-                sfx_volume = .5f;
-                music_volume = .5f;
                 vibrate = false;
             }
         }

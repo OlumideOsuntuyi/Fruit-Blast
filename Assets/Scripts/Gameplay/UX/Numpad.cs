@@ -49,7 +49,7 @@ namespace FruitBlast
         {
             _number = post;
             onValueChanged?.Invoke();
-            number_display.text = StaticShortcuts.AddCommasToNumber(_number);
+            number_display.text = MegaUtils.AddCommasToNumber(_number);
         }
     }
 }

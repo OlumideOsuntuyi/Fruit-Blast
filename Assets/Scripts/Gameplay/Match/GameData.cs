@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+
+using LostOasis;
+
 using UnityEngine;
-using UnityEngine.SocialPlatforms.Impl;
 
 namespace FruitBlast
 {
@@ -11,6 +13,7 @@ namespace FruitBlast
         [SerializeField] private LevelInfo levelData = new();
         [SerializeField] private int _curr_score = 0;
         public GameState state = GameState.none;
+        public BoardInfo boardInfo;
 
         private float startTime, endTime;
         public Vector2Int size => new Vector2Int(levelData.boardInfo.x, levelData.boardInfo.y);
@@ -61,6 +64,7 @@ namespace FruitBlast
             endTime = startTime + levelData.maxTime;
             PoppedAmount = new();
             state = GameState.begin;
+            boardInfo = DeepCopyHelper.DeepCopy(levelData.boardInfo);
         }
         public void OnPop(Slot pop, int combo)
         {
@@ -74,9 +78,12 @@ namespace FruitBlast
                         PoppedAmount.Add(id, 0);
                     }
                     PoppedAmount[id] += 1;
-                    _curr_score += Mathf.RoundToInt(pop.details.reward * Mathf.Pow(combo, 2.5f));
+                    _curr_score += Mathf.RoundToInt(pop.details.reward * Mathf.Pow(combo, 0.85f));
                 }
-                _curr_score += Mathf.RoundToInt(pop.details.reward * Mathf.Pow(combo, 1.5f));
+                else
+                {
+                    _curr_score += Mathf.RoundToInt(pop.details.reward * Mathf.Pow(combo, 0.65f));
+                }
             }
         }
         public void UseMove()
@@ -86,7 +93,7 @@ namespace FruitBlast
 
         public float GetScoreProgress()
         {
-            return CurrentScore / data.targetScore;
+            return (CurrentScore * 1f) / data.targetScore;
         }
         public int Popped()
         {

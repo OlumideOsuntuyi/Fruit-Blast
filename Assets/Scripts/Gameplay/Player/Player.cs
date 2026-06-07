@@ -8,22 +8,21 @@ namespace FruitBlast.Player
     {
         [SerializeField] PlayerInfo data;
         public UIElements UI;
-        private void Awake()
+        private void Start()
         {
             data = PlayerInfo.Load();
             InvokeRepeating(nameof(Save), 2, 2);
         }
-        void Save()
+        public void Save()
         {
             data.Save();
         }
         private void Update()
         {
             UI.hearts.text = data.Hearts().ToString();
-            UI.coins.text = StaticShortcuts.AddCommasToNumber(data.Coins());
-            UI.maxScore.text = StaticShortcuts.AddCommasToNumber(data.MaxScore());
+            UI.coins.text = MegaUtils.AddCommasToNumber(data.Coins());
+            UI.maxScore.text = MegaUtils.AddCommasToNumber(data.MaxScore());
             data.Update();
-            //UI.timeTillNextHeart.text = data.Hearts() == PlayerInfo.MAX_HEARTS ? "Full" : $"{StaticShortcuts.ShortenTimeInSeconds(data.TimeTillNextHeart())}";
         }
         public bool CanStartGame()
         {
@@ -44,6 +43,14 @@ namespace FruitBlast.Player
         public void OnWonGame(int score)
         {
             data.WonGame(score);
+        }
+        public bool CanUseItem(EconomyManager.InventoryItem item)
+        {
+            return data.CanUse(item);
+        }
+        public void UseItem(EconomyManager.InventoryItem item)
+        {
+            data.UseItem(item);
         }
         [System.Serializable]
         public class UIElements

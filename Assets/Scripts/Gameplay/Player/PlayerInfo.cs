@@ -20,7 +20,7 @@ namespace FruitBlast.Player
         public string username;
         public int avatar;
 
-        private static string SAVEPATH => Path.Combine(Application.persistentDataPath, "Save", "Player.bin");
+        private static string SAVEPATH => Path.Combine(Application.persistentDataPath, "Save", "Player", "local_player.dat");
         public void Update()
         {
             lastLoginTime = System.DateTime.UtcNow.ConvertDatetimeToString();
@@ -70,7 +70,8 @@ namespace FruitBlast.Player
         }
         public void WonGame(int score)
         {
-            coins += (int)Mathf.LerpUnclamped(5, 15, (score * 1f) / LevelGroup.Instance.Levels[LevelSelector.Instance.currentLevel].targetScore);
+            coins += (int)Mathf.LerpUnclamped(3, 8, Mathf.Clamp((score * 1f) / LevelGroup.Instance.Levels[LevelSelector.Instance.currentLevel].targetScore, 0, 2));
+            Debug.Log($"set won game - {coins} coins");
             maxScore = Mathf.Max(maxScore, score);
             if(hearts < MAX_HEARTS)
             {
@@ -93,8 +94,9 @@ namespace FruitBlast.Player
             }
             else
             {
-                username = StaticShortcuts.GenerateRandomLetters(10);
+                username = MegaUtils.GenerateRandomLetters(10);
                 hearts = 5;
+                coins = 10;
                 generated = true;
             }
         }
@@ -108,13 +110,46 @@ namespace FruitBlast.Player
             }
             return false;
         }
+        public void UseItem(EconomyManager.InventoryItem item)
+        {
+            if(item.item.value > 0)
+            {
+                switch(item.id)
+                {
+                    case 0:
+                        {
+                            hearts++;
+                        }break;
+                    default: break;
+                }
+            }
+        }
+        public bool CanUse(EconomyManager.InventoryItem item)
+        {
+            if (item.item.value > 0)
+            {
+                switch (item.id)
+                {
+                    case 0:
+                        {
+                            return hearts < MAX_HEARTS;
+                        }
+                    default: break;
+                }
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
         public void Save()
         {
             FileHandler.SaveObject(this, SAVEPATH, false);
         }
         public static PlayerInfo Load()
         {
-            var data = FileHandler.LoadObject<PlayerInfo>(SAVEPATH, false);
+            var data = FileHandler.LoadObject<PlayerInfo>(SAVEPATH, true);
             data.OnLoad();
             return data;
         }

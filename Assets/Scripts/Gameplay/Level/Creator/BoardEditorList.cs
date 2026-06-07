@@ -15,7 +15,7 @@ namespace Level.Creator
         public static string SavePath => Path.Combine(Application.dataPath, "Save", "Boards");
         void List()
         {
-            StaticShortcuts.ClearChildren(content);
+            MegaUtils.ClearChildren(content);
             int index = 0;
             foreach(var board in BoardGroup.Instance.boards)
             {
@@ -34,7 +34,7 @@ namespace Level.Creator
         }
         private void OnDisable()
         {
-            StaticShortcuts.ClearChildren(content);
+            MegaUtils.ClearChildren(content);
         }
     }
 }
