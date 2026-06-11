@@ -1,6 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 
+using FruitBlast;
+using FruitBlast.Effects;
+
+using LostOasis;
+
 using TMPro;
 
 using UnityEngine;
@@ -9,22 +14,7 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(10)]
 public class LevelSelector : Singleton<LevelSelector>
 {
-    public int currentLevel
-    {
-        get
-        {
-            return LevelGroup.Instance.LevelsData.currentLevel;
-        }
-        set
-        {
-            if(value != LevelGroup.Instance.LevelsData.currentLevel)
-            {
-                LevelGroup.Instance.LevelsData.currentLevel = value;
-                Scroll();
-            }
-        }
-
-    }
+    public int currentLevel;
     public UIElements UI;
     public LevelPrefabState levelPrefabState;
     private void Start()
@@ -57,7 +47,7 @@ public class LevelSelector : Singleton<LevelSelector>
 
     public LevelSelectPrefab GetLevelPrefab(int level)
     {
-        return LevelSelectPrefab.levels.Find(l => l.levelIndex == level);
+        return LevelSelectPrefab.levelItemList.Find(l => l.levelIndex == level);
     }
 
     /// <summary>
@@ -71,14 +61,16 @@ public class LevelSelector : Singleton<LevelSelector>
 
         // retrieve level info
         var levelInfo = LevelGroup.Instance.Levels[currentLevel];
-        var result = LevelGroup.Instance.LevelsData[currentLevel];
-        UI.match_amount.text = $"X{levelInfo.targetTypeAmount}";
-        for (int star = 0; star < 3; star++)
+        var result = PlayerHistory.GetLevelResult(currentLevel);
+
+        UI.match_amount.text = $"X{levelInfo.targetTypeAmount}"; 
+        int starCount = LevelInfo.CalculateStars(result.maxScore, levelInfo.targetScore);
+
+        // due to coroutine-active incompatibility
+        ThreadsManager.QueueFutureAction(() =>
         {
-            int starCount = LevelInfo.CalculateStars(result.maxScore, levelInfo.targetScore);
-            bool awarded = starCount >= star + 1;
-            UI.stars[star].color = awarded ? Color.yellow : Color.clear;
-        }
+            UI.stars.Set(starCount);
+        }, .2f);
 
         UI.targetType.sprite = Gameplay.items[levelInfo.targetType].phases.Find(p => p.phase == MatchItem.Phase.target).icon;
         UI.level.text = $"LEVEL {MegaUtils.AddCommasToNumber(currentLevel + 1)}";
@@ -109,7 +101,7 @@ public class LevelSelector : Singleton<LevelSelector>
         public Image targetType;
         public TMP_Text level;
         public TMP_Text match_amount;
-        public Image[] stars;
+        public Stars stars;
         public Button playButton;
     }
 
@@ -119,13 +111,15 @@ public class LevelSelector : Singleton<LevelSelector>
         public Color lockedColor, unlockedColor, ultimateColor;
         public Sprite locked, unlocked, ultimate;
         public List<StarState> stars = new();
-        public void Set(LevelSelectPrefab prefab)
+        public void Set(LevelSelectPrefab levelItem)
         {
-            var result = LevelGroup.Instance.LevelsData[prefab.levelIndex];
-            int starCount = LevelInfo.CalculateStars(result.maxScore, LevelGroup.Instance.Levels[prefab.levelIndex].targetScore);
-            prefab.level.color = prefab.Unlocked ? starCount == 0 ? ultimateColor : unlockedColor : lockedColor;
-            prefab.bg[0].sprite = prefab.Unlocked ? starCount == 0 ? ultimate : unlocked : locked;
-            stars[starCount].Set(prefab.stars);
+            var result = PlayerHistory.GetLevelResult(levelItem.levelIndex);
+
+
+            int starCount = LevelInfo.CalculateStars(result.maxScore, LevelGroup.Instance.Levels[levelItem.levelIndex].targetScore);
+            levelItem.level.color = levelItem.Unlocked ? starCount == 0 ? ultimateColor : unlockedColor : lockedColor;
+            levelItem.bg[0].sprite = levelItem.Unlocked ? starCount == 0 ? ultimate : unlocked : locked;
+            stars[starCount].Set(levelItem.stars);
         }
 
         [System.Serializable]

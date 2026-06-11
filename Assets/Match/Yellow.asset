@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9eb5c6d663561794dae3b58787465ed5, type: 3}
   m_Name: Yellow
   m_EditorClassIdentifier: 
-  itemName: 
+  itemName: Pineapple
   itemID: 6
   phases:
-  - icon: {fileID: -1272426163, guid: 7f45c53adaae6284b8f4e04a6f7ae040, type: 3}
+  - icon: {fileID: 7357123456376359846, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
     phase: 0
     reward: 20
     sizeMultiplier: 0.6
@@ -52,7 +52,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: 2137318451, guid: 2be81614fb9390f498580c3084e7ebb0, type: 3}
+  - icon: {fileID: 7357123456376359846, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
     phase: 1
     reward: 200
     sizeMultiplier: 0.8
@@ -89,7 +89,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: 1116596315, guid: 2be81614fb9390f498580c3084e7ebb0, type: 3}
+  - icon: {fileID: 7357123456376359846, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
     phase: 2
     reward: 200
     sizeMultiplier: 0.8
@@ -126,7 +126,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: 144100557, guid: 2be81614fb9390f498580c3084e7ebb0, type: 3}
+  - icon: {fileID: -3531878321590394162, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
     phase: 3
     reward: 200
     sizeMultiplier: 0.8
@@ -163,7 +163,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: -1906254216, guid: 2be81614fb9390f498580c3084e7ebb0, type: 3}
+  - icon: {fileID: 7357123456376359846, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
     phase: 4
     reward: 100
     sizeMultiplier: 0.8
@@ -200,7 +200,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: 21300000, guid: 34d485599f3010e4b9cda8d56391bba4, type: 3}
+  - icon: {fileID: -7343860702648896561, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
     phase: 6
     reward: 20
     sizeMultiplier: 1.3
@@ -237,7 +237,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: -1528386328, guid: 2be81614fb9390f498580c3084e7ebb0, type: 3}
+  - icon: {fileID: 7357123456376359846, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
     phase: 7
     reward: 0
     sizeMultiplier: 0.8

@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6752585360838552438
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3083051370616068380}
+  - component: {fileID: 7243321350712272601}
+  - component: {fileID: 88873473947129660}
+  m_Layer: 6
+  m_Name: Cell Slot Item
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3083051370616068380
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6752585360838552438}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3798479290363021299}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7243321350712272601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6752585360838552438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 711d73200791b4e4d91190ec4471b9f9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveTime: 0.3
+  icon: {fileID: 4760032168985258767}
+  trail: {fileID: 3319669767596070391}
+  particle: {fileID: 5279270288889161219, guid: 3ea8e893a8fb859478aca2ff900ab984, type: 3}
+  defaultPopAnimation: 0
+  popDuration: 0.22
+  popCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  shakeStrength: 0.15
+  slot:
+    id: 0
+    phase: 0
+    pos: {x: 0, y: 0}
+    justMadeSpecial: 0
+    producedSpecial: 0
+    brokenTimes: 0
+    lastBrokenAtMove: 0
+    lockLevel: 0
+--- !u!114 &88873473947129660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6752585360838552438}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9b945be137bcf743b475368640c2bc2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FruitBlast.CellSlotItemStateController
+  icon: {fileID: 4760032168985258767}
+  outlineEnabled: 0
+  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineWidthPx: 3
+  stripeCount: 6
+  stripeWidth: 0.08
+  stripeAlpha: 0.75
+  swayAmount: 0.018
+  swaySpeed: 1.2
+  wiggleStrength: 0.045
+  wiggleSpeed: 3.5
+  glitterDensity: 45
+  pulseAmount: 0.09
+  pulseSpeed: 2.2
+  bombPopPeakScale: 2.1
+  bombPopDuration: 0.22
+  boundsExpansion: 1.1
+--- !u!1001 &4859924854939160456
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3083051370616068380}
+    m_Modifications:
+    - target: {fileID: 946218649687145442, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_Name
+      value: cell-icon
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+--- !u!96 &3319669767596070391 stripped
+TrailRenderer:
+  m_CorrespondingSourceObject: {fileID: 7881367485953825407, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+  m_PrefabInstance: {fileID: 4859924854939160456}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3798479290363021299 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8630870655467358331, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+  m_PrefabInstance: {fileID: 4859924854939160456}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &4760032168985258767 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 107773999335990407, guid: 73285ee379cd3c640a5e9cb88486fa53, type: 3}
+  m_PrefabInstance: {fileID: 4859924854939160456}
+  m_PrefabAsset: {fileID: 0}

@@ -20,7 +20,16 @@ namespace FruitBlast
         public bool canPop => (id > 0) || (id is -1 && brokenTimes == 2);
         public int brokenTimes = 0;
         public int lastBrokenAtMove;
-        public Match display => MatchBoard.Instance.board.boardItems[pos.x, pos.y];
+
+        /// <summary>
+        /// Freedom-mode lock level. While &gt; 0 and <see cref="phase"/> is
+        /// <see cref="MatchItem.Phase.locked"/>, the tile is a locked special; each adjacent
+        /// break drops this by 1, and at 0 it is released.
+        /// </summary>
+        public int lockLevel = 0;
+
+        public CellSlotItem display => MatchBoard.Instance.board.boardItems[pos.x, pos.y];
+
         public Slot(int id, MatchItem.Phase phase, Vector2Int pos)
         {
             this.id = id;
@@ -28,26 +37,24 @@ namespace FruitBlast
             this.pos = pos;
             justMadeSpecial = false;
             producedSpecial = -1;
-            if(id == -1)
+            if (id == -1)
             {
                 brokenTimes = Mathf.Abs(id) + 1;
             }
         }
-        public bool IsNormal()
-        {
-            return id > 0;
-        }
-        public bool IsObstacle()
-        {
-            return MatchBoard.breakablePhases.Contains(phase);
-        }
-        public bool IsBreakable()
-        {
-            return MatchBoard.breakablePhases.Contains(phase);
-        }
+
+        public bool IsNormal() => id > 0;
+
+        public bool IsObstacle() => MatchBoard.breakablePhases.Contains(phase);
+
+        public bool IsBreakable() => MatchBoard.breakablePhases.Contains(phase);
+
+        /// <summary>True when this tile is a freedom special that hasn't been released yet.</summary>
+        public bool IsFreedomLocked => phase is MatchItem.Phase.locked && lockLevel > 0;
+
         public void Break()
         {
-            if(IsBreakable() && lastBrokenAtMove != MatchBoard.Instance._info.MovesLeft)
+            if (IsBreakable() && lastBrokenAtMove != MatchBoard.Instance._info.MovesLeft)
             {
                 lastBrokenAtMove = MatchBoard.Instance._info.MovesLeft;
                 if (phase is MatchItem.Phase.breakable_1)
@@ -64,18 +71,18 @@ namespace FruitBlast
                 }
             }
         }
+
         public object Clone()
         {
             return new Slot(id, phase, pos)
             {
                 justMadeSpecial = justMadeSpecial,
                 producedSpecial = producedSpecial,
-                brokenTimes = brokenTimes
+                brokenTimes = brokenTimes,
+                lockLevel = lockLevel
             };
         }
-        public string Log()
-        {
-            return $"ID: {id} - Phase: {phase} - Position: {pos}";
-        }
+
+        public string Log() => $"ID: {id} - Phase: {phase} - Position: {pos} - Lock: {lockLevel}";
     }
 }

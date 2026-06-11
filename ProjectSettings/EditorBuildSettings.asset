@@ -8,4 +8,6 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Main.unity
     guid: 0fd8feadedac5ee4b941b14ce37886f3
-  m_configObjects: {}
+  m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: 869c07b9cb1e09e4f9298472b2b43004, type: 2}
+  m_UseUCBPForAssetBundles: 0

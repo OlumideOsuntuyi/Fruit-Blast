@@ -13,7 +13,7 @@ public class MatchItem : ScriptableObject
     {
         if(phase is Phase.colorbomb)
         {
-            return Gameplay.Instance.board.GetColorBombPhase();
+            return MatchBoard.Instance.GetColorBombPhase();
         }
         return phases.Find(p => p.phase == phase);
     }

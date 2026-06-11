@@ -28,6 +28,7 @@ public class BoardGroup : Singleton<BoardGroup>
         }
         GetDefaultBoards();
     }
+
     void GetDefaultBoards()
     {
         int[] sizes = { 9, 8, 7 };
@@ -36,6 +37,7 @@ public class BoardGroup : Singleton<BoardGroup>
             boards.Add(GetNormalBoard(s));
         }
     }
+
     private void Awake()
     {
         if(Application.isEditor)
@@ -43,6 +45,7 @@ public class BoardGroup : Singleton<BoardGroup>
             GetBoards();
         }
     }
+
     public bool IsValidName(string name)
     {
         foreach(var b in boards)

@@ -1,0 +1,211 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Cell Swipe Trail
+  m_Shader: {fileID: 4800000, guid: 0a50d436f1977894e8a4bd3f4c8fb64a, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses:
+  - MOTIONVECTORS
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BumpMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailAlbedoMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DetailNormalMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _EmissionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MetallicGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _OcclusionMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ParallaxMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecGlossMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AddPrecomputedVelocity: 0
+    - _AlphaClip: 0
+    - _AlphaMultiplier: 1
+    - _AlphaToMask: 0
+    - _Blend: 0
+    - _BlendModePreserveSpecular: 1
+    - _BrightnessWave: 0.12
+    - _BrightnessWaveSpeed: 3.5
+    - _BumpScale: 1
+    - _ClearCoatMask: 0
+    - _ClearCoatSmoothness: 0
+    - _CoreIntensity: 9
+    - _CoreSharpness: 6.3
+    - _CoreWidth: 0.077
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _DetailAlbedoMapScale: 1
+    - _DetailNormalMapScale: 1
+    - _DstBlend: 0
+    - _DstBlendAlpha: 0
+    - _EdgeFadePower: 1.5
+    - _EmberDensity: 30
+    - _EmberHeadWidth: 0.3
+    - _EmberIntensity: 6
+    - _EmberSpeed: 15
+    - _EmberThreshold: 0.85
+    - _EnvironmentReflections: 1
+    - _GlossMapScale: 0
+    - _Glossiness: 0
+    - _GlossyReflections: 0
+    - _GlowFalloff: 2.6
+    - _GlowIntensity: 2.2
+    - _GlowPulseAmount: 0.2
+    - _GlowPulseSpeed: 2.5
+    - _GlowWidth: 0.44
+    - _HueShiftAmount: 0.15
+    - _HueShiftSpeed: 0.92
+    - _LifetimeFadePower: 1.4
+    - _LifetimeFadeStart: 0
+    - _Metallic: 0
+    - _NebulaAgeFade: 0.7
+    - _NebulaContrast: 3
+    - _NebulaDomainWarp: 0.15
+    - _NebulaIntensity: 1.5
+    - _NebulaScale: 6.8
+    - _NebulaSpeed: 0.25
+    - _NoiseIntensity: 0.3
+    - _NoiseLacunarity: 2.1
+    - _NoiseOctaves: 4
+    - _NoisePersistence: 0.47
+    - _NoiseScale: 33.4
+    - _NoiseSpeed: 1.8
+    - _OcclusionStrength: 1
+    - _OverallBrightness: 1
+    - _Parallax: 0.005
+    - _QueueOffset: 0
+    - _ReceiveShadows: 1
+    - _SaturationMult: 1.25
+    - _SheenIntensity: 3
+    - _SheenOffset: 0.3
+    - _SheenOscillate: 0.1
+    - _SheenSharpness: 6
+    - _SheenSpeed: 1.5
+    - _SheenWidth: 0.12
+    - _ShimmerAmount: 0.025
+    - _ShimmerScale: 19.8
+    - _ShimmerSpeed: 3
+    - _Smoothness: 0.5
+    - _SmoothnessTextureChannel: 0
+    - _SparkDensity: 27.3
+    - _SparkFlickerSpeed: 10
+    - _SparkIntensity: 7
+    - _SparkSpeed: 22.5
+    - _SparkThreshold: 0.87
+    - _SpecularHighlights: 1
+    - _SrcBlend: 1
+    - _SrcBlendAlpha: 1
+    - _Surface: 0
+    - _TailColorShift: -0.1
+    - _TailNarrowPower: 1.2
+    - _TailSaturationFade: 0.4
+    - _TextureScrollSpeed: 1
+    - _TurbulenceFreq: 8
+    - _TurbulenceMaxAge: 1.59
+    - _TurbulenceOctaves: 3
+    - _TurbulenceSpeed: 2
+    - _WakeAgeFade: 0.8
+    - _WakeCount: 4
+    - _WakeIntensity: 2
+    - _WakeNoise: 0.5
+    - _WakeSpeed: -0.5
+    - _WakeWidth: 0.04
+    - _WarpIntensity: 0.12
+    - _WarpIterations: 2
+    - _WarpScale: 11.1
+    - _WarpSpeed: 0.4
+    - _WorkflowMode: 1
+    - _XRMotionVectorsPass: 1
+    - _ZWrite: 1
+    m_Colors:
+    - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _CoreColor: {r: 1, g: 1, b: 1, a: 1}
+    - _EmberColor: {r: 1, g: 0.6, b: 0.1, a: 1}
+    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _GlowInner: {r: 0.2, g: 0.8, b: 1, a: 1}
+    - _GlowOuter: {r: 0, g: 0.2, b: 0.7, a: 1}
+    - _NebulaColor: {r: 0.2, g: 0.1, b: 0.8, a: 1}
+    - _SheenColor: {r: 1, g: 1, b: 0.9, a: 1}
+    - _SparkColor: {r: 1, g: 0.9, b: 0.7, a: 1}
+    - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _WakeColor: {r: 0.4, g: 0.7, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
+--- !u!114 &5292830422935240915
+MonoBehaviour:
+  m_ObjectHideFlags: 11
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0353a89b1f911e48b9e16bdc9f2e058, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Editor::UnityEditor.Rendering.Universal.AssetVersion
+  version: 10

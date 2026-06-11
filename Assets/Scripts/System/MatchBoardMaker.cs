@@ -43,7 +43,6 @@ public class MatchBoardMaker : Singleton<MatchBoardMaker>
     }
 
     // ── Board creation ────────────────────────────────────────────────────────
-
     void CreateBoard()
     {
         if (size.x > 0 && size.y > 0)
@@ -63,7 +62,6 @@ public class MatchBoardMaker : Singleton<MatchBoardMaker>
     }
 
     // ── Lifecycle ─────────────────────────────────────────────────────────────
-
     void Clear()
     {
         _size = Vector2.zero;
@@ -191,6 +189,11 @@ public class MatchBoardMaker : Singleton<MatchBoardMaker>
     {
         selected = slot.pos;
         UI.currentlySelected.transform.position = slot.transform.position;
+    }
+
+    public void Select(Vector2Int cell)
+    {
+        Select(slots[cell]);
     }
 
     public void ChangeSelected(int type)

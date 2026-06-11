@@ -4,12 +4,16 @@ using System.Threading.Tasks;
 
 using FruitBlast;
 using FruitBlast.Background;
+using FruitBlast.Effects;
 using FruitBlast.Player;
 using FruitBlast.Prefab;
+
+using LostOasis;
 
 using TMPro;
 
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 using UnityEngine.UI;
 
 public class MatchBoard : Singleton<MatchBoard>
@@ -17,9 +21,8 @@ public class MatchBoard : Singleton<MatchBoard>
     [SerializeField] private MatchAudio audioControl;
     [SerializeField] private MatchItem.PhaseDetails colorBombPhase;
     [SerializeField] private GameData info;
-    public BoardContent board;
+    public GameBoard board;
     public UIElements UI;
-    [SerializeField] private BoardUI boardUI;
 
     public bool popping, matchFound, forceShuffle;
     public Vector2Int selected;
@@ -35,6 +38,14 @@ public class MatchBoard : Singleton<MatchBoard>
 
     public async void StartMatchBoard(GameData info)
     {
+        LoadingScreen.Instance.OpenThenCloseAfter(4f, () =>
+        {
+            ScreenManager.Set("Game", "unpaused");
+        }, () =>
+        {
+            ScreenManager.Set("Main", "Game");
+        });
+
         popping = false;
         this.info = info;
         this.info.state = GameData.GameState.beginning;
@@ -46,7 +57,6 @@ public class MatchBoard : Singleton<MatchBoard>
         CreateBoard();
         int changedAmount = await board.ChangeTarget(info.data.targetType,
                                                       info.data.targetTypeAmount);
-        UI.loadingScreen.OnClose();
     }
 
     public Slot GetRandomMatch(Vector2Int pos_)
@@ -119,7 +129,9 @@ public class MatchBoard : Singleton<MatchBoard>
             MakeRandomSpecial(slots);
             await Task.Delay(delay);
         }
+
         for (int x = 0; x < board.board.GetLength(0); x++)
+        {
             for (int y = 0; y < board.board.GetLength(1); y++)
             {
                 var pos = new Vector2Int(x, y);
@@ -135,6 +147,8 @@ public class MatchBoard : Singleton<MatchBoard>
                     }
                 }
             }
+        }
+            
         if (info.state == GameData.GameState.using_last_moves)
         {
             info.state = GameData.GameState.quit;
@@ -157,7 +171,7 @@ public class MatchBoard : Singleton<MatchBoard>
                     Mathf.Infinity, UI.layerMask);
                 if (hit.collider)
                 {
-                    Match match = hit.collider.gameObject.GetComponentInParent<Match>();
+                    CellSlotItem match = hit.collider.gameObject.GetComponentInParent<CellSlotItem>();
                     if (match) { selected = match.Position; startPos = touch.position; }
                 }
             }
@@ -178,7 +192,7 @@ public class MatchBoard : Singleton<MatchBoard>
                     Mathf.Infinity, UI.layerMask);
                 if (hit.collider)
                 {
-                    Match match = hit.collider.gameObject.GetComponentInParent<Match>();
+                    CellSlotItem match = hit.collider.gameObject.GetComponentInParent<CellSlotItem>();
                     if (match) { selected = match.Position; startPos = Input.mousePosition; }
                 }
             }
@@ -196,14 +210,19 @@ public class MatchBoard : Singleton<MatchBoard>
         if (info.state is GameData.GameState.running && !popping)
         {
             HandleInput();
-            if (info.Popped() >= info.data.targetTypeAmount)
+            if (info.ObjectiveProgress() >= info.ObjectiveGoal())
+            {
                 info.state = GameData.GameState.target_reached;
+            }
             else if (info.MovesLeft <= 0)
+            {
                 info.state = GameData.GameState.target_failed;
+            }
 
-            if (info.state is GameData.GameState.target_reached
-                           or GameData.GameState.target_failed)
+            if (info.state is GameData.GameState.target_reached or GameData.GameState.target_failed)
+            {
                 await HandleEndGame();
+            }
         }
         else if (info.state is GameData.GameState.quit)
             info.state = GameData.GameState.none;
@@ -476,7 +495,7 @@ public class MatchBoard : Singleton<MatchBoard>
             if (instant)
             {
                 if (slot.IsNormal())
-                    foreach (var adj in BoardContent.adjacent)
+                    foreach (var adj in GameBoard.adjacent)
                     {
                         var pos = slot.pos + adj;
                         if (board.IsInBoard(pos) && board.Get(pos).IsBreakable())
@@ -599,6 +618,8 @@ public class MatchBoard : Singleton<MatchBoard>
         info.state = info.state == GameData.GameState.running
             ? GameData.GameState.paused
             : GameData.GameState.running;
+
+        ScreenManager.Set("Game", info.state is GameData.GameState.paused ? "paused" : "unpaused");
     }
 
     public void OnGoToMainMenu()
@@ -606,25 +627,24 @@ public class MatchBoard : Singleton<MatchBoard>
         StopAllCoroutines();
         ForceClearBoard();
         info.state = GameData.GameState.none;
-        UI.gameover.SetActive(false);
-        UI.mainControl.SetActiveBox(0);
+        // open main menu8
+        ScreenManager.Set("Game", "unpaused");
+        ScreenManager.Set("Main", 0);
     }
 
     public void Quit()
     {
-        while (info.MovesLeft > 0) info.UseMove();
+        ScreenManager.Set("Game", "unpaused");
+        while (info.MovesLeft > 0)
+        {
+            info.UseMove();
+        }
     }
 
-    // ── Nested types ──────────────────────────────────────────────────────────
-
-    [System.Serializable]
-    private class BoardUI { public Color[] colors; }
 
     [System.Serializable]
     public class UIElements
     {
-        public ScreenControl mainControl;
-        public PhasingScreen loadingScreen;
         public TMP_Text currentScore, moves;
         public ProgressBar progress;
         public Image targetItem;
@@ -634,7 +654,7 @@ public class MatchBoard : Singleton<MatchBoard>
         public Transform content;
         public BoardGraphic boardBG;       // was SpriteRenderer — BoardGraphic wraps one
         public SpriteMask boardMask;     // receives the same Sprite from boardBG.SetBoard()
-        public Match prefab;
+        public CellSlotItem prefab;
         public LayerMask layerMask;
         public float itemDistance = 1f;
 
@@ -645,7 +665,7 @@ public class MatchBoard : Singleton<MatchBoard>
                 currentScore.text = MegaUtils.AddCommasToNumber(info.CurrentScore);
                 progress.currentValue = info.GetScoreProgress();
                 moves.text = $"{info.MovesLeft}";
-                targetAmount.text = $"{info.Popped()} / {info.data.targetTypeAmount}";
+                targetAmount.text = info.ObjectiveText();
                 for (int i = 0; i < 3; i++)
                 {
                     bool star = LevelInfo.CalculateStars(info.CurrentScore,
@@ -655,9 +675,8 @@ public class MatchBoard : Singleton<MatchBoard>
             }
         }
 
-        public GameObject gameover;
         public TMP_Text finalScore;
-        public Image[] resultStars;
+        public Stars resultPanelStars;
         [Header("Win")] public GameObject winParent;
         [Header("Lose")] public GameObject loseParent;
 
@@ -666,30 +685,37 @@ public class MatchBoard : Singleton<MatchBoard>
             if (Instance.info.state != GameData.GameState.quit) return;
 
             Instance.info.state = GameData.GameState.none;
-            gameover.SetActive(true);
-            bool won = Instance.info.Popped() >= Instance.info.data.targetTypeAmount;
+
+            // open gameover screen
+            ScreenManager.Set("Game", "results");
+
+
+            bool won = Instance.info.IsObjectiveComplete();
             winParent.SetActive(won);
             loseParent.SetActive(!won);
             Debug.Log("game finish");
 
             if (won)
             {
-                LevelGroup.Instance.LevelsData.OnWon();
+                PlayerHistory.SubmitLevelResult(new GameOverResult()
+                {
+                    level = Instance.info.level,
+                    score = Instance.info.CurrentScore
+                });
+
                 Player.Instance.OnWonGame(Instance.info.CurrentScore);
             }
 
-            for (int i = 0; i < 3; i++) resultStars[i].color = Color.clear;
+            float targetScore = Instance.info.data.targetScore;
+            resultPanelStars.Set(LevelInfo.CalculateStars(Instance.info.CurrentScore, targetScore));
 
             float time = 0f, length = 1f;
-            float targetScore = Instance.info.data.targetScore;
             while (time < length)
             {
                 time += Time.deltaTime;
                 float score = Mathf.Lerp(0, Instance.info.CurrentScore, time / length);
                 int stars = LevelInfo.CalculateStars(score, targetScore);
                 finalScore.text = MegaUtils.AddCommasToNumber((int)score);
-                for (int i = 0; i < 3; i++)
-                    resultStars[i].color = stars >= i + 1 ? Color.yellow : Color.clear;
                 await Task.Delay(Mathf.RoundToInt(Time.deltaTime * 1000));
             }
         }

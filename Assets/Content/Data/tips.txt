@@ -1,0 +1,36 @@
+Match near the bottom to create bigger cascades.
+Four-in-a-row creates a powerful striped fruit.
+Square matches create bombs that clear nearby tiles.
+Five in a row creates a colour bomb.
+Save specials for difficult board situations.
+Combos score more than simple matches.
+Watch for automatic cascades after every move.
+Sometimes the best move isn't the obvious one.
+Plan ahead before using your last few moves.
+Clear obstacles to open new matching opportunities.
+Special fruits are strongest when combined together.
+A colour bomb can clear every fruit of one colour.
+Try to create matches that trigger chain reactions.
+Focus on the level objective, not just the score.
+Big matches often appear after a board reshuffle.
+Keep an eye on locked special pieces.
+Breaking tiles near a lock helps release it.
+Work around the edges to free trapped specials.
+Guide the liquid by clearing connected paths.
+Open new routes to help the liquid spread.
+Gravity shifts can create unexpected matches.
+When gravity changes, rethink your strategy.
+A well-placed bomb can save several moves.
+Every move counts when you're running low.
+Higher stars require scores far beyond the target.
+Replaying levels is a great way to earn more stars.
+Look for moves that create multiple matches at once.
+Creating specials is often better than making small matches.
+Patience leads to stronger combinations.
+The board is always changing—adapt your plan.
+Big combos can turn a losing board into a winning one.
+Think two moves ahead whenever possible.
+Colour bombs become even stronger when combined.
+Don't waste specials on easy matches.
+The best cascades usually start from the bottom.
+Every level has more than one path to victory.

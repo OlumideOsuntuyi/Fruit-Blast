@@ -3,10 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
-using FruitBlast;
-
-using LostOasis;
-
 using UnityEngine;
 
 [System.Serializable]
@@ -23,13 +19,13 @@ public class LevelGroup : Singleton<LevelGroup>
     public int levelCount;
     public int groupSize;
     public List<LevelInfo> Levels = new();
-    public LevelResults LevelsData = new();
     public static string SavePath => Path.Combine(Application.dataPath, "Save", "Levels");
     public static string LevelsSave => Path.Combine(SavePath, $"levels.bin");
     public static readonly List<int> scoreMultipliers = new List<int>()
     {
         11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59
     };
+
     public static float InverseLerpPrime(int number)
     {
         int[] primeList = { 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59};
@@ -58,6 +54,7 @@ public class LevelGroup : Singleton<LevelGroup>
 
         return closest;
     }
+
     public async Task<List<LevelInfo>> SetLevels()
     {
         List<LevelInfo> levels = new();
@@ -74,6 +71,7 @@ public class LevelGroup : Singleton<LevelGroup>
         levelCount = levels.Count;
         return levels;
     }
+
     public int GetRandomMove(int min, int max, int reduction, int increment)
     {
         int move = Random.Range(min, max + 1);
@@ -87,6 +85,7 @@ public class LevelGroup : Singleton<LevelGroup>
         }
         return move + offset;
     }
+
     public LevelInfo GetLevel()
     {
         LevelInfo level = new();
@@ -102,6 +101,7 @@ public class LevelGroup : Singleton<LevelGroup>
 
         return level;
     }
+
     List<int> GetAcceptableTypes(int count)
     {
         List<int> acceptableTypes = new();
@@ -115,6 +115,7 @@ public class LevelGroup : Singleton<LevelGroup>
         }
         return acceptableTypes;
     }
+
     int GetTargetTypeAmount(SlotType heaviest, int moves)
     {
         const int MIN = 6;
@@ -150,6 +151,7 @@ public class LevelGroup : Singleton<LevelGroup>
         }
         return Mathf.Clamp(Mathf.RoundToInt(amount * multiplier), 4, 25);
     }
+
     (List<int> acceptableCountRatio, List<int> GravityRatio, int targetTypeAmount, int moves) GetData(BoardInfo board)
     {
         SlotType heaviest = board.Heaviest();
@@ -186,15 +188,15 @@ public class LevelGroup : Singleton<LevelGroup>
         
         return result;
     }
+
     private void Awake()
     {
         if(Application.isEditor)
         {
             Levels = FileHandler.LoadObject<List<LevelInfo>>(LevelsSave, false);
         }
-        LevelsData = LevelResults.Load();
-        LevelsData.Set(Levels);
     }
+
     private async void Update()
     {
         if(!Application.isPlaying)
@@ -212,102 +214,9 @@ public class LevelGroup : Singleton<LevelGroup>
             }
         }
     }
+
     void SaveLevels()
     {
         FileHandler.SaveObject(Levels, LevelsSave, false);
-    }
-    public void OnSave()
-    {
-        LevelsData.Save();
-    }
-    [System.Serializable]
-    public class LevelResult
-    {
-        public int level;
-        public int maxScore = 0;
-        public int lastScore = 0;
-        public bool Unlocked()
-        {
-            if(level == 0)
-            {
-                return true;
-            }else if(maxScore > 0)
-            {
-                return true;
-            }
-            else
-            {
-                return Instance.LevelsData[level - 1].maxScore > 0;
-            }
-        }
-    }
-    [System.Serializable]
-    public class LevelResults
-    {
-        public int currentLevel;
-        private List<LevelResult> results = new();
-        static string LevelInfoSavePath => Path.Combine(Application.persistentDataPath, "Save", "Levels", "levels_db.bin");
-        public LevelResult this[int level]
-        {
-            get
-            {
-                return DeepCopyHelper.DeepCopy(results[level]);
-            }
-        }
-        void Clear(int count)
-        {
-            for (int i = 0; i < count; i++)
-            {
-                results.Add(new LevelResult()
-                {
-                    level = i,
-                    lastScore = 0,
-                    maxScore = 0
-                });
-            }
-            Save();
-        }
-        public void OnWon()
-        {
-            int level = LevelSelector.Instance.currentLevel;
-            var result = results[level];
-            int score = MatchBoard.Instance._info.CurrentScore;
-            result.lastScore = score;
-            result.maxScore = Mathf.Max(score, result.maxScore);
-            Save();
-        }
-        public void Set(List<LevelInfo> levels)
-        {
-            if(results.Count == 0)
-            {
-                Clear(levels.Count);
-            }else if(results.Count < levels.Count)
-            {
-                for (int level = results.Count; level < levels.Count; level++)
-                {
-                    results.Add(new LevelResult()
-                    {
-                        level = level,
-                        lastScore = 0,
-                        maxScore = 0
-                    });
-                }
-            }else if(results.Count > levels.Count)
-            {
-                for (int level = results.Count - 1; level >= levels.Count; level--)
-                {
-                    results.RemoveAt(level);
-                }
-            }
-
-        }
-        public void Save()
-        {
-            FileHandler.SaveObject(this, LevelInfoSavePath, true);
-        }
-        public static LevelResults Load()
-        {
-            return FileHandler.LoadObject<LevelResults>(LevelInfoSavePath, true);
-        }
     }
 }
