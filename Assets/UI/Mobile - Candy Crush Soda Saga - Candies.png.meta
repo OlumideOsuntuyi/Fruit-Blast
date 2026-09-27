@@ -1,0 +1,1425 @@
+fileFormatVersion: 2
+guid: 4d75804be73111946a4b1ab7a53ec748
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 968
+        width: 620
+        height: 871
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55ae3a2de8585e7479091cccb4a38328
+      internalID: 642616511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_1
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1687
+        width: 168
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0b861a8ee83abf47b37343011ddfe8b
+      internalID: -1671914621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_2
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1685
+        width: 148
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4e575a17a33b1e4885181f02f929b96
+      internalID: 572050535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_3
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 1710
+        width: 117
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b48bc0dbfcbba2841820c7ec270a99d8
+      internalID: 2001017087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_4
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 1683
+        width: 158
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c75c762c4e51e564db217ef87a0af793
+      internalID: -392477546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_5
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1692
+        width: 168
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e1218b29bd0a7e478cb775c1754c9e5
+      internalID: 1627364941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_6
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 1690
+        width: 122
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 036260ca9816be64eb8b0d1162da72a5
+      internalID: 1314425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_7
+      rect:
+        serializedVersion: 2
+        x: 1622
+        y: 1690
+        width: 122
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e8a359de08a75f41883a85006bc2a1e
+      internalID: 438421678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_8
+      rect:
+        serializedVersion: 2
+        x: 1766
+        y: 1690
+        width: 150
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ecbc07802aa9c541ad303826ecf2491
+      internalID: 695897974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_9
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1519
+        width: 168
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fea9ebf0aa46024a8c9477452ef2ad9
+      internalID: 547036558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_10
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 1517
+        width: 146
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df53f45bd1ec936468c5a92106ce0898
+      internalID: 1272058666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_11
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 1574
+        width: 85
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbc19758e10b0bf4eb5249038f5417c7
+      internalID: -79659716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_12
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 1519
+        width: 158
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d268d91afbcbd443960fe2830f7cc9f
+      internalID: -244245873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_13
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1529
+        width: 160
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cea75ab4d1b10fd4896441de3eb65d26
+      internalID: 1886550162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_14
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1351
+        width: 168
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e909387cf794ace4d9a5925c5b0e364b
+      internalID: 1090953069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_15
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1349
+        width: 148
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 727ff23fbc870c84c81666e9cdfd0924
+      internalID: 943531408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_16
+      rect:
+        serializedVersion: 2
+        x: 971
+        y: 1438
+        width: 112
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff57ad70a93a33348911aaca23572311
+      internalID: -1769933861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_18
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1183
+        width: 168
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 572e3abaf8c17114eb78a3409ed9323d
+      internalID: -940859759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_19
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 1181
+        width: 146
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1baec37bf15ab0c4995d4016d76a5732
+      internalID: 1671831802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_20
+      rect:
+        serializedVersion: 2
+        x: 961
+        y: 1275
+        width: 158
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b71d20babfa57d4fb23d6fe75a93c58
+      internalID: -129838423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_21
+      rect:
+        serializedVersion: 2
+        x: 620
+        y: 1015
+        width: 168
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f89e1abe96be0da478a045097cd86ddb
+      internalID: -1560376666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_22
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 1118
+        width: 122
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dcb0edb1f4c2584bb2287dc0846fe30
+      internalID: 2115393886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 813
+        width: 135
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17e61e5c467c20245ae980d0e0d392d5
+      internalID: -1718855890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_24
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 628
+        width: 640
+        height: 378
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1570800c85d8044e9bb9dfdf84769b8
+      internalID: -812588262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_25
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 847
+        width: 168
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfded22971dfc1d4ab3a5815daf0db0b
+      internalID: -735552089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_26
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 898
+        width: 148
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f707b70301d39304a86c3a586f770f1d
+      internalID: 283305567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_27
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 620
+        width: 164
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa2d3f5eb99f2ae47892bc8730176d15
+      internalID: 1287910416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_28
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 679
+        width: 168
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3258d94b309dc049b38ad4c6a44ff3c
+      internalID: -1013209521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_29
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 755
+        width: 105
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d067b6ece6b877743b288c6cb1f465c9
+      internalID: -76460397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_30
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 721
+        width: 168
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab22cd42effef34458ae640ec8e35f24
+      internalID: 291140553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_31
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 719
+        width: 146
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc8cfca726bbd7a49b577dfb59640a7c
+      internalID: -637025786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_32
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 433
+        width: 240
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7aa51b4c75e9624db6357eb81e684b3
+      internalID: 767899914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_33
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 456
+        width: 171
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0df38b817c9503646a88eae63f3a6a2c
+      internalID: 1554389658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_34
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 475
+        width: 102
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69ac0f733c0411a4ab17cb1cacd8f0a8
+      internalID: -795770899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_35
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 511
+        width: 168
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1567d946b7a5bb4dab04f7f56e5e2c2
+      internalID: 375043158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_36
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 511
+        width: 168
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc9da2b25f6ba684c97c815327c07f5b
+      internalID: 1230213186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_37
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 268
+        width: 148
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfc01b0df7caa3b48b09e9506ba0d5ab
+      internalID: -807342763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_38
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 295
+        width: 165
+        height: 137
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03580e4c3b6df1f4c9612a623cedb18c
+      internalID: 569842940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_39
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 343
+        width: 336
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14e7de50b4bacc542a2f062f76358f8b
+      internalID: 104025627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_40
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 270
+        width: 156
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30ea31b8ec3a72f40904a438506e1453
+      internalID: -1367236604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_41
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 158
+        width: 113
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71cf7441aa860c541b7352d9cb7f8cbb
+      internalID: -380781648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_42
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 113
+        width: 170
+        height: 168
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d280f7ecc4f0da844895f1f14b8a5e12
+      internalID: 134637109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_44
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 175
+        width: 171
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86f8f3809b904c14f9f6be1c755a80b9
+      internalID: 308425965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_45
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 173
+        width: 146
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f7266a7b54740047b949c8bb45d1e0c
+      internalID: 1746359423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_46
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 182
+        width: 142
+        height: 134
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00a33b30a733c9e47b05801795c86433
+      internalID: 753593368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_47
+      rect:
+        serializedVersion: 2
+        x: 1176
+        y: 114
+        width: 156
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61ad9ae5e834ef3419dfcccce703d3b8
+      internalID: 2051565107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_50
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 7
+        width: 168
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 023f6d824841907458ab641d28271661
+      internalID: -1416417249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_51
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 5
+        width: 148
+        height: 151
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1e26d802443319448ec819f3c773d36
+      internalID: 335408252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_52
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 1065
+        width: 157
+        height: 156
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeb56431fccc68b418bba5b4f38575be
+      internalID: -876971765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_53
+      rect:
+        serializedVersion: 2
+        x: 1437
+        y: 1067
+        width: 153
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a21714384539e9e4980efb123ea4eb29
+      internalID: 798343528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_54
+      rect:
+        serializedVersion: 2
+        x: 1589
+        y: 1222
+        width: 160
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 075d61a6b5b1029459c5fee10ebe11be
+      internalID: 1935493970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_55
+      rect:
+        serializedVersion: 2
+        x: 1750
+        y: 1221
+        width: 160
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a39439f114d84f4c99fc9d45aafeb3c
+      internalID: 192490374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_56
+      rect:
+        serializedVersion: 2
+        x: 1744
+        y: 908
+        width: 160
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8166324e08a77b34e9d9c2f855dd4663
+      internalID: 498912091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_57
+      rect:
+        serializedVersion: 2
+        x: 1587
+        y: 904
+        width: 160
+        height: 153
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f8e732bd2ab7414fb838f09e0d3e75b
+      internalID: -166531572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_17
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 896
+        width: 148
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d32c20ec448f2c44938dba31679088e
+      internalID: -768439151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_43
+      rect:
+        serializedVersion: 2
+        x: 1107
+        y: 741
+        width: 148
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a3e92d924de498489e1ab96476d0c9a
+      internalID: -1458340876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_48
+      rect:
+        serializedVersion: 2
+        x: 1109
+        y: 582
+        width: 148
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22d147deef37d6c4cba7286b06a4699c
+      internalID: 396840264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_49
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 425
+        width: 155
+        height: 157
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f26f661f93bc07543a10260438905464
+      internalID: -2099687938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Soda Saga - Candies_58
+      rect:
+        serializedVersion: 2
+        x: 1745
+        y: 1374
+        width: 160
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21e0fa3af19d41d44a4bfc06fccc7bab
+      internalID: 564306462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Mobile - Candy Crush Soda Saga - Candies_0: 642616511
+      Mobile - Candy Crush Soda Saga - Candies_1: -1671914621
+      Mobile - Candy Crush Soda Saga - Candies_10: 1272058666
+      Mobile - Candy Crush Soda Saga - Candies_11: -79659716
+      Mobile - Candy Crush Soda Saga - Candies_12: -244245873
+      Mobile - Candy Crush Soda Saga - Candies_13: 1886550162
+      Mobile - Candy Crush Soda Saga - Candies_14: 1090953069
+      Mobile - Candy Crush Soda Saga - Candies_15: 943531408
+      Mobile - Candy Crush Soda Saga - Candies_16: -1769933861
+      Mobile - Candy Crush Soda Saga - Candies_17: -768439151
+      Mobile - Candy Crush Soda Saga - Candies_18: -940859759
+      Mobile - Candy Crush Soda Saga - Candies_19: 1671831802
+      Mobile - Candy Crush Soda Saga - Candies_2: 572050535
+      Mobile - Candy Crush Soda Saga - Candies_20: -129838423
+      Mobile - Candy Crush Soda Saga - Candies_21: -1560376666
+      Mobile - Candy Crush Soda Saga - Candies_22: 2115393886
+      Mobile - Candy Crush Soda Saga - Candies_23: -1718855890
+      Mobile - Candy Crush Soda Saga - Candies_24: -812588262
+      Mobile - Candy Crush Soda Saga - Candies_25: -735552089
+      Mobile - Candy Crush Soda Saga - Candies_26: 283305567
+      Mobile - Candy Crush Soda Saga - Candies_27: 1287910416
+      Mobile - Candy Crush Soda Saga - Candies_28: -1013209521
+      Mobile - Candy Crush Soda Saga - Candies_29: -76460397
+      Mobile - Candy Crush Soda Saga - Candies_3: 2001017087
+      Mobile - Candy Crush Soda Saga - Candies_30: 291140553
+      Mobile - Candy Crush Soda Saga - Candies_31: -637025786
+      Mobile - Candy Crush Soda Saga - Candies_32: 767899914
+      Mobile - Candy Crush Soda Saga - Candies_33: 1554389658
+      Mobile - Candy Crush Soda Saga - Candies_34: -795770899
+      Mobile - Candy Crush Soda Saga - Candies_35: 375043158
+      Mobile - Candy Crush Soda Saga - Candies_36: 1230213186
+      Mobile - Candy Crush Soda Saga - Candies_37: -807342763
+      Mobile - Candy Crush Soda Saga - Candies_38: 569842940
+      Mobile - Candy Crush Soda Saga - Candies_39: 104025627
+      Mobile - Candy Crush Soda Saga - Candies_4: -392477546
+      Mobile - Candy Crush Soda Saga - Candies_40: -1367236604
+      Mobile - Candy Crush Soda Saga - Candies_41: -380781648
+      Mobile - Candy Crush Soda Saga - Candies_42: 134637109
+      Mobile - Candy Crush Soda Saga - Candies_43: -1458340876
+      Mobile - Candy Crush Soda Saga - Candies_44: 308425965
+      Mobile - Candy Crush Soda Saga - Candies_45: 1746359423
+      Mobile - Candy Crush Soda Saga - Candies_46: 753593368
+      Mobile - Candy Crush Soda Saga - Candies_47: 2051565107
+      Mobile - Candy Crush Soda Saga - Candies_48: 396840264
+      Mobile - Candy Crush Soda Saga - Candies_49: -2099687938
+      Mobile - Candy Crush Soda Saga - Candies_5: 1627364941
+      Mobile - Candy Crush Soda Saga - Candies_50: -1416417249
+      Mobile - Candy Crush Soda Saga - Candies_51: 335408252
+      Mobile - Candy Crush Soda Saga - Candies_52: -876971765
+      Mobile - Candy Crush Soda Saga - Candies_53: 798343528
+      Mobile - Candy Crush Soda Saga - Candies_54: 1935493970
+      Mobile - Candy Crush Soda Saga - Candies_55: 192490374
+      Mobile - Candy Crush Soda Saga - Candies_56: 498912091
+      Mobile - Candy Crush Soda Saga - Candies_57: -166531572
+      Mobile - Candy Crush Soda Saga - Candies_58: 564306462
+      Mobile - Candy Crush Soda Saga - Candies_6: 1314425
+      Mobile - Candy Crush Soda Saga - Candies_7: 438421678
+      Mobile - Candy Crush Soda Saga - Candies_8: 695897974
+      Mobile - Candy Crush Soda Saga - Candies_9: 547036558
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

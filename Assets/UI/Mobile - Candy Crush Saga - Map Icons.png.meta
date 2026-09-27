@@ -1,0 +1,1183 @@
+fileFormatVersion: 2
+guid: edec46b94e4c1b7499875457d3559ad5
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Server
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 451
+        width: 490
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d6023156822ea049a17dade2ceeaacc
+      internalID: 462174675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_1
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 571
+        width: 373
+        height: 132
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 741cc6dfdbf007b4498ff1efbe2aa76e
+      internalID: -281108903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_2
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 597
+        width: 142
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01137e497172d5f43b4a7cc4a09f4d00
+      internalID: -151557886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_3
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 509
+        width: 227
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 566eb64ee3e48fd43886306a2ee6d1ea
+      internalID: -1371857870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_4
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 480
+        width: 125
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aa7d88757f395c45b9d007b516041e0
+      internalID: 788776900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_5
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 504
+        width: 127
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0465ba057e4d9d46a72123b58659ae0
+      internalID: -950662467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 360
+        width: 125
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c1ff18ef2871b6438ae35afaa173923
+      internalID: 1021029431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_7
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 325
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6728b59a00273024dafdd8e0085ec246
+      internalID: 221218255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_8
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 343
+        width: 121
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05fcc07835497114bb2988d5ca12f34a
+      internalID: -546888960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_9
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 380
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aa8d284e175a7247ba0aa6962233ca2
+      internalID: 572711585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_10
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 416
+        width: 188
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b138df507af33844b91d68c189e202ed
+      internalID: -899659329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_11
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 389
+        width: 125
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 390bc6ecb27a2e34aa2b05b4ea3c22a1
+      internalID: -1276994208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_12
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 442
+        width: 171
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c756f785820459b42a8c4734750af5b1
+      internalID: 1339996777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_13
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 309
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c94838afa6723e34eac739bfc3ea54b7
+      internalID: -1702196260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_14
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 341
+        width: 117
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b45c77dc3b52b04f9dbdcd6bd8360df
+      internalID: -365154116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_15
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 362
+        width: 74
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef4bba8f2ff492f4db57bbd4e3dd08ab
+      internalID: -1703753765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_16
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 314
+        width: 116
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5a0c1a59c3be9d42a1f1ce09e4ed401
+      internalID: -1329378651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_17
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 326
+        width: 187
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cde81f9de2993be4da055a1d8a8a305d
+      internalID: -1682662301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 234
+        width: 124
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5793ccc19d4f2974995f2f1740a2fc22
+      internalID: 743085913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_19
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 207
+        width: 115
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a228b8f78674e8b4e93799ab27aedba2
+      internalID: 1170652638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_20
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 225
+        width: 115
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2519a523b8914d9488038a674abe636b
+      internalID: 1452904645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_21
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 238
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01c53b4739121254687ea07a187645d9
+      internalID: -260972820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_22
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 270
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52927b4acd9208a4791863c68a3bc029
+      internalID: -407078242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_23
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 305
+        width: 62
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1d0d2a81c87f6a4a9e3da6c23c65854
+      internalID: 1726499394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_24
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 243
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b5ce699717223f4c9ff1c21c7b3cf86
+      internalID: -1842058385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_25
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 255
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e76b2eb8073dec3449c3f1a80a755d79
+      internalID: 1860260258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_26
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 281
+        width: 95
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c20a41ecb0a19a34c8a6b235d25a1f58
+      internalID: -1551240010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_27
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 199
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b3aaa8660c80546a2836fe5c594a69
+      internalID: 1191723253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_28
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 253
+        width: 58
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31d07e805d2a43e4a832a8e7c0abd220
+      internalID: 840398588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_29
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 236
+        width: 95
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a016ed3a7fe7b5d44a9c102b36f53f7f
+      internalID: 1068418866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 159
+        width: 116
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6573637791c93a34b80a322ac1ff924b
+      internalID: 189087308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_31
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 136
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1278edfefba03d84ca74983ccc81901d
+      internalID: 1256474818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_32
+      rect:
+        serializedVersion: 2
+        x: 246
+        y: 154
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94f9f9739ff32e74d9d53f51fcac3850
+      internalID: 382931842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_33
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 167
+        width: 110
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3abf6e0f1b615ab44ae1069a339bbaf2
+      internalID: 1356218785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_34
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 203
+        width: 53
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23918af20055a0c449d776d2de0c0133
+      internalID: 1811072115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_35
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 154
+        width: 109
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e31ffc3e202a4ec439419eb26cb25bb6
+      internalID: 501153757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_36
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 185
+        width: 110
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36b542de4843d854595883a359e5427b
+      internalID: 531460127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_37
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 147
+        width: 109
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e4af92b81ae9c5479b3e00aa979924f
+      internalID: 638850325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_38
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 89
+        width: 110
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d200cc88ad3ae943abee206ccf36195
+      internalID: 653246502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_39
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 97
+        width: 109
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6093a76dc85cefd41a2be295d5a633a4
+      internalID: -1340507678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_40
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 110
+        width: 109
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d5340407de66cf46a165dd066eb9f11
+      internalID: 596764539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_41
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 154
+        width: 51
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a50b201cbaf929a40a086597f924d974
+      internalID: -1595543778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_42
+      rect:
+        serializedVersion: 2
+        x: 763
+        y: 96
+        width: 108
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2e238bab47cc2144ac6bf4090ed7fb8
+      internalID: 389801008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_43
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 66
+        width: 109
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b98fef73d154842bfc28f59601b842
+      internalID: 1027740113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_44
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 84
+        width: 109
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6a1ee71d15604b40a50927fa55d3241
+      internalID: 442575800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_45
+      rect:
+        serializedVersion: 2
+        x: 873
+        y: 100
+        width: 47
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa598118da8681d4b94071ba868d990f
+      internalID: 1110290145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_46
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 89
+        width: 46
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21dcb868b1f84c74daeefef323689070
+      internalID: 798915810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Mobile - Candy Crush Saga - Map Icons_47
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 0
+        width: 108
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ca331d923f31e84eaff3cf7f5d7e680
+      internalID: 1812250515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Mobile - Candy Crush Saga - Map Icons_0: 462174675
+      Mobile - Candy Crush Saga - Map Icons_1: -281108903
+      Mobile - Candy Crush Saga - Map Icons_10: -899659329
+      Mobile - Candy Crush Saga - Map Icons_11: -1276994208
+      Mobile - Candy Crush Saga - Map Icons_12: 1339996777
+      Mobile - Candy Crush Saga - Map Icons_13: -1702196260
+      Mobile - Candy Crush Saga - Map Icons_14: -365154116
+      Mobile - Candy Crush Saga - Map Icons_15: -1703753765
+      Mobile - Candy Crush Saga - Map Icons_16: -1329378651
+      Mobile - Candy Crush Saga - Map Icons_17: -1682662301
+      Mobile - Candy Crush Saga - Map Icons_18: 743085913
+      Mobile - Candy Crush Saga - Map Icons_19: 1170652638
+      Mobile - Candy Crush Saga - Map Icons_2: -151557886
+      Mobile - Candy Crush Saga - Map Icons_20: 1452904645
+      Mobile - Candy Crush Saga - Map Icons_21: -260972820
+      Mobile - Candy Crush Saga - Map Icons_22: -407078242
+      Mobile - Candy Crush Saga - Map Icons_23: 1726499394
+      Mobile - Candy Crush Saga - Map Icons_24: -1842058385
+      Mobile - Candy Crush Saga - Map Icons_25: 1860260258
+      Mobile - Candy Crush Saga - Map Icons_26: -1551240010
+      Mobile - Candy Crush Saga - Map Icons_27: 1191723253
+      Mobile - Candy Crush Saga - Map Icons_28: 840398588
+      Mobile - Candy Crush Saga - Map Icons_29: 1068418866
+      Mobile - Candy Crush Saga - Map Icons_3: -1371857870
+      Mobile - Candy Crush Saga - Map Icons_30: 189087308
+      Mobile - Candy Crush Saga - Map Icons_31: 1256474818
+      Mobile - Candy Crush Saga - Map Icons_32: 382931842
+      Mobile - Candy Crush Saga - Map Icons_33: 1356218785
+      Mobile - Candy Crush Saga - Map Icons_34: 1811072115
+      Mobile - Candy Crush Saga - Map Icons_35: 501153757
+      Mobile - Candy Crush Saga - Map Icons_36: 531460127
+      Mobile - Candy Crush Saga - Map Icons_37: 638850325
+      Mobile - Candy Crush Saga - Map Icons_38: 653246502
+      Mobile - Candy Crush Saga - Map Icons_39: -1340507678
+      Mobile - Candy Crush Saga - Map Icons_4: 788776900
+      Mobile - Candy Crush Saga - Map Icons_40: 596764539
+      Mobile - Candy Crush Saga - Map Icons_41: -1595543778
+      Mobile - Candy Crush Saga - Map Icons_42: 389801008
+      Mobile - Candy Crush Saga - Map Icons_43: 1027740113
+      Mobile - Candy Crush Saga - Map Icons_44: 442575800
+      Mobile - Candy Crush Saga - Map Icons_45: 1110290145
+      Mobile - Candy Crush Saga - Map Icons_46: 798915810
+      Mobile - Candy Crush Saga - Map Icons_47: 1812250515
+      Mobile - Candy Crush Saga - Map Icons_5: -950662467
+      Mobile - Candy Crush Saga - Map Icons_6: 1021029431
+      Mobile - Candy Crush Saga - Map Icons_7: 221218255
+      Mobile - Candy Crush Saga - Map Icons_8: -546888960
+      Mobile - Candy Crush Saga - Map Icons_9: 572711585
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
