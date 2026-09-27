@@ -15,6 +15,19 @@ namespace LostOasis
     {
         public bool IsOpen => _opened;
 
+        /// <summary>The live loading screen, or null (unlike <c>Instance</c>, never creates one).</summary>
+        public static LoadingScreen Current { get; private set; }
+
+        /// <summary>The screen starts covering the game (argument: seconds it takes).</summary>
+        public static event Action<float> Opening;
+        /// <summary>The screen starts revealing the game (argument: seconds it takes).</summary>
+        public static event Action<float> Closing;
+        /// <summary>Parameterless form of <see cref="Closing"/>, for listeners that only need the moment.</summary>
+        public static event Action ClosingStarted;
+
+        /// <summary>The tip currently shown (for skins that draw their own tip text).</summary>
+        public string CurrentTip => label != null ? label.text : string.Empty;
+
         [Header("Panel")]
         [Tooltip("Child GameObject holding all UI. This is what gets enabled/disabled. " +
                  "The LoadingScreen root stays perpetually active.")]
@@ -43,6 +56,7 @@ namespace LostOasis
         // ─────────────────────────────────────────────────────────────
         void Awake()
         {
+            Current = this;
             // Root stays alive forever; only the panel toggles.
             if (panel == null)
                 Debug.LogError("[LoadingScreen] 'panel' is not assigned. " +
@@ -54,6 +68,7 @@ namespace LostOasis
         void OnDestroy()
         {
             if (_active != null) StopCoroutine(_active);
+            if (Current == this) Current = null;
         }
 
         // ── Public API ────────────────────────────────────────────────
@@ -93,6 +108,7 @@ namespace LostOasis
         IEnumerator OpenRoutine()
         {
             panel.SetActive(true);
+            Opening?.Invoke(openTime);
             yield return TimedRoutine(openTime);
             _opened = true;
             onOpen?.Invoke();
@@ -116,6 +132,8 @@ namespace LostOasis
         {
             if (panel == null || !panel.activeSelf) yield break;
 
+            Closing?.Invoke(closeTime);
+            ClosingStarted?.Invoke();
             yield return TimedRoutine(closeTime);
             _opened = false;
             panel.SetActive(false);

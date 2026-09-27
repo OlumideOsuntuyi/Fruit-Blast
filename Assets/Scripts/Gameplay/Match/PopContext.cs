@@ -25,7 +25,9 @@ namespace FruitBlast
         /// <summary>Cleared during the end-of-level "use remaining moves" sequence.</summary>
         EndGame,
         /// <summary>Programmatically force-cleared (e.g. board reset).</summary>
-        Forced
+        Forced,
+        /// <summary>Carried off the board by a stream.</summary>
+        Washed
     }
 
     /// <summary>

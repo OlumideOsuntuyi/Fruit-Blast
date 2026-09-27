@@ -107,12 +107,13 @@ namespace FruitBlast.Effects
         private readonly List<int> _perimBuffer = new List<int>(64);
 
         // ── Editor ───────────────────────────────────────────────────────────────────────────
-
+#if UNITY_EDITOR
         protected override void OnValidate()
         {
             base.OnValidate();
             SetVerticesDirty();
         }
+#endif
 
         // ── Mesh generation ──────────────────────────────────────────────────────────────────
 

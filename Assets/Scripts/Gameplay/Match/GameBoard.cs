@@ -79,21 +79,33 @@ namespace FruitBlast
             }
             return clone;
         }
+        /// <summary>True while the opening board is being filled (presets, overlays, no free matches).</summary>
+        bool initialFill;
+
         public void Start()
         {
+            TileArt.EnsureItemsRegistered();
             boardItems = new CellSlotItem[x, y];
-            for (int i = 0; i < x; i++)
+            initialFill = true;
+            try
             {
-                for (int j = 0; j < y; j++)
+                for (int i = 0; i < x; i++)
                 {
-                    var type = MatchBoard.Instance._info.boardInfo[i, j].Type;
-                    if (!boardItems[i, j])
+                    for (int j = 0; j < y; j++)
                     {
-                        var pos = new Vector2Int(i, j);
-                        Insert(type, pos);
-                        MakeAt(pos);
+                        var type = MatchBoard.Instance._info.boardInfo[i, j].Type;
+                        if (!boardItems[i, j])
+                        {
+                            var pos = new Vector2Int(i, j);
+                            CreateNewMatchItems(type, pos);
+                            MakeAt(pos);
+                        }
                     }
                 }
+            }
+            finally
+            {
+                initialFill = false;
             }
         }
         public async Task<int> ChangeTarget(int target, int amount)
@@ -107,7 +119,9 @@ namespace FruitBlast
             int cb = Random.Range(-20, 0 + 1);
             float chance = (amount / size) * 100f;
             int checkCount = 0;
-            while (changeCount < amount)
+            // guard: a board crowded with ice / blockers may not have enough plain fruit
+            int passes = 0;
+            while (changeCount < amount && passes++ < 400)
             {
                 foreach(var slot in board)
                 {
@@ -116,7 +130,7 @@ namespace FruitBlast
                     {
                         if (slot.id > 0)
                         {
-                            bool can = slot.phase is MatchItem.Phase.normal;
+                            bool can = slot.phase is MatchItem.Phase.normal && !slot.HasOverlay;
                             foreach (var adj in adjacent)
                             {
                                 var pos_ = pos + adj;
@@ -140,7 +154,8 @@ namespace FruitBlast
                                     slot.phase = MatchItem.Phase.target;
                                     boardItems[pos.x, pos.y]?.Set(slot);
                                     changeCount++;
-                                    await Task.Delay(250);
+                                    // big collect goals reveal faster so the intro stays ~3 s
+                                    await Task.Delay(amount > 12 ? Mathf.Max(60, 3000 / amount) : 250);
                                 }
                                 else
                                 {
@@ -185,25 +200,86 @@ namespace FruitBlast
             }
             return changeCount;
         }
+
         bool Chance(float percentage)
         {
             percentage *= 100;
             return Random.Range(0, 10000) <= percentage;
         }
-        public void Insert(SlotType type, Vector2Int position)
+
+        public void CreateNewMatchItems(SlotType type, Vector2Int position)
         {
             int id = ids[type].Randomise();
             MatchItem.Phase phase = MatchItem.Phase.normal;
             if(type == SlotType.normal)
             {
+                int target = -1;
+                // if gamemode is to pop n amount of pieces
+                if(MatchBoard.Instance._info.data.mode == GameMode.Pieces)
+                {
+                    // ensure target always exists in board, 
+                    // don't spawn all targets on board at once
+                    int targetTypeAmount = MatchBoard.Instance._info.data.targetTypeAmount;
+                    int targetTypeGotten = MatchBoard.Instance._info.Popped();
+                    target = MatchBoard.Instance._info.data.targetType;
+                }
+
                 id = MatchBoard.Instance._info.data.acceptableTypes.Randomise();
                 phase = MatchItem.Phase.normal;
             }else if(type == SlotType.twoBreak)
             {
-                phase = MatchItem.Phase.breakable_3;
+                var obstacle = MatchBoard.Instance._info.boardInfo[position.x, position.y].Obstacle;
+                id = ObstacleRules.ItemId(obstacle);
+                phase = ObstacleRules.PhaseForHp(ObstacleRules.ClampHp(obstacle,
+                            MatchBoard.Instance._info.boardInfo[position.x, position.y].obstacleHp));
             }
-            board[position.x, position.y] = new Slot(id, phase, position);
+            else if (type == SlotType.permanent)
+            {
+                id = 0;   // walls have no item (there is no id -10 MatchItem)
+            }
+            var created = new Slot(id, phase, position);
+            if (initialFill && type == SlotType.normal) SetupOpeningPiece(created);
+            board[position.x, position.y] = created;
         }
+
+        /// <summary>Opening board: designer presets, overlays, and no ready-made matches.</summary>
+        void SetupOpeningPiece(Slot slot)
+        {
+            var info = MatchBoard.Instance._info;
+            var cell = info.boardInfo[slot.pos.x, slot.pos.y];
+            if (cell.piece > 0) slot.id = cell.piece;
+            else slot.id = PickWithoutMatch(slot.pos, info.data.acceptableTypes, slot.id);
+
+            if (cell.Overlay != OverlayKind.None)
+            {
+                slot.overlay = cell.overlay;
+                int max = ObstacleRules.MaxOverlayHp(cell.Overlay);
+                slot.overlayHp = Mathf.Clamp(cell.overlayHp == 0 ? max : cell.overlayHp, 1, max);
+            }
+        }
+
+        int PickWithoutMatch(Vector2Int p, List<int> types, int fallback)
+        {
+            if (types == null || types.Count == 0) return fallback;
+            int start = Random.Range(0, types.Count);
+            for (int k = 0; k < types.Count; k++)
+            {
+                int id = types[(start + k) % types.Count];
+                if (!MakesOpeningMatch(p, id)) return id;
+            }
+            return fallback;
+        }
+
+        bool MakesOpeningMatch(Vector2Int p, int id)
+        {
+            bool Same(int ax, int ay) =>
+                ax >= 0 && ay >= 0 && ax < x && ay < y && board[ax, ay] != null && board[ax, ay].id == id;
+            if (Same(p.x - 1, p.y) && Same(p.x - 2, p.y)) return true;
+            if (Same(p.x, p.y - 1) && Same(p.x, p.y - 2)) return true;
+            if (Same(p.x - 1, p.y) && Same(p.x, p.y - 1) && Same(p.x - 1, p.y - 1)) return true;
+            return false;
+        }
+
         public List<Vector2Int> Check()
         {
             List<Vector2Int> result = new();
@@ -428,7 +504,8 @@ namespace FruitBlast
             {
                 var a_ = Get(a);
                 var b_ = Get(b);
-                if (a_.id <= 0 || b_.id <= 0)
+                // frozen fruit sits out of every match until the ice is gone
+                if (!a_.CanMatch || !b_.CanMatch)
                 {
                     return false;
                 }
@@ -516,71 +593,101 @@ namespace FruitBlast
             }
         }
 
-        public void MakeAt(Vector2Int pos)
+        public void MakeAt(Vector2Int pos) => MakeAt(pos, pos);
+
+        /// <summary>
+        /// Creates the view for the slot at <paramref name="pos"/>, starting it at board position
+        /// <paramref name="from"/> so it visibly slides in (spawners drop fruit in from upstream).
+        /// </summary>
+        public void MakeAt(Vector2Int pos, Vector2 from)
         {
             int i = pos.x;
             int j = pos.y;
             boardItems[i, j] = UnityEngine.Object.Instantiate(MatchBoard.Instance.UI.prefab, MatchBoard.Instance.UI.content);
-            boardItems[i, j].transform.localPosition = MatchBoard.Instance.GetPosition(new(i, j));
+            boardItems[i, j].transform.localPosition = MatchBoard.Instance.GetPosition(from);
             boardItems[i, j].Set(board[i, j]);
             boardItems[i, j].Move();
         }
-        public bool CheckMatchAvaliable()
+
+        public bool CheckMatchAvaliable() => FindMove(out _, out _);
+
+        /// <summary>
+        /// Finds a swap that makes a match (or fires a colour bomb), without touching the live
+        /// board or its views. Used for hints and the no-moves shuffle.
+        /// </summary>
+        public bool FindMove(out Vector2Int from, out Vector2Int to)
         {
-            var board = Clone();
-            return board.IsMatchAvaliable();
-        }
-        
-        bool IsMatchAvaliable()
-        {
-            foreach(var slot in board)
-            {
-                if(slot.id > 0 && slot.phase is not (MatchItem.Phase.locked or MatchItem.Phase.colorbomb))
+            from = to = default;
+            var probe = Clone();
+            var dirs = new[] { new Vector2Int(1, 0), new Vector2Int(0, 1) };
+            for (int i = 0; i < x; i++)
+                for (int j = 0; j < y; j++)
                 {
-                    foreach (var adj in adjacent)
+                    var a = new Vector2Int(i, j);
+                    if (!probe.CanSwapCell(a)) continue;
+                    foreach (var d in dirs)
                     {
-                        var endPos = adj + slot.pos;
-                        bool adjFound = false;
-                        if (IsInBoard(endPos))
+                        var b = a + d;
+                        if (!probe.CanSwapCell(b)) continue;
+                        var sa = probe.Get(a);
+                        var sb = probe.Get(b);
+                        if (sa.phase is MatchItem.Phase.colorbomb || sb.phase is MatchItem.Phase.colorbomb
+                            || (MatchBoard.swapPopPhases.Contains(sa.phase) && MatchBoard.swapPopPhases.Contains(sb.phase)))
                         {
-                            var target = Get(endPos);
-                            if (target.id != slot.id && target.id > 0 && target.phase is not (MatchItem.Phase.locked or MatchItem.Phase.colorbomb))
-                            {
-                                foreach (var adj_ in adjacent)
-                                {
-                                    var endPosAdj = endPos + adj;
-                                    if(IsInBoard(endPosAdj) && Get(endPosAdj).id == slot.id)
-                                    {
-                                        adjFound = true;
-                                        break;
-                                    }
-                                }
-                                if(adjFound)
-                                {
-                                    Swap(slot.pos, endPos);
-                                    if (Check().Count > 0)
-                                    {
-                                        return true;
-                                    }
-                                    else
-                                    {
-                                        Swap(slot.pos, endPos);
-                                    }
-                                }
-                            }
+                            from = a; to = b;
+                            return true;
+                        }
+                        if (sa.id == sb.id) continue;
+                        probe.SwapVirtual(a, b);
+                        bool match = probe.HasMatchAt(a) || probe.HasMatchAt(b);
+                        probe.SwapVirtual(a, b);
+                        if (match)
+                        {
+                            from = a; to = b;
+                            return true;
                         }
                     }
                 }
-            }
             return false;
         }
+
+        /// <summary>Can the piece in this cell be swapped by the player?</summary>
+        public bool CanSwapCell(Vector2Int p) => IsSlot(p) && Get(p) != null && Get(p).IsMovable;
+
+        /// <summary>Is <paramref name="p"/> part of a line of 3 or a 2x2 square?</summary>
+        public bool HasMatchAt(Vector2Int p)
+        {
+            if (!IsSlot(p) || !Get(p).CanMatch) return false;
+            int h = 1 + Run(p, new Vector2Int(1, 0)) + Run(p, new Vector2Int(-1, 0));
+            int v = 1 + Run(p, new Vector2Int(0, 1)) + Run(p, new Vector2Int(0, -1));
+            if (h >= 3 || v >= 3) return true;
+            for (int dx = -1; dx <= 0; dx++)
+                for (int dy = -1; dy <= 0; dy++)
+                {
+                    var o = p + new Vector2Int(dx, dy);
+                    if (IsSameItemID(o, o + new Vector2Int(1, 0)) && IsSameItemID(o, o + new Vector2Int(0, 1))
+                        && IsSameItemID(o, o + new Vector2Int(1, 1)))
+                        return true;
+                }
+            return false;
+        }
+
+        int Run(Vector2Int p, Vector2Int d)
+        {
+            int n = 0;
+            var q = p + d;
+            while (IsSameItemID(p, q)) { n++; q += d; }
+            return n;
+        }
+
         public void Shuffle()
         {
             var clone = Clone();
             List<Vector2Int>[] positions = {new(), new() };
             foreach(var slot in board)
             {
-                if(slot.id > 0 && MatchBoard.Instance._info.boardInfo[slot.pos.x, slot.pos.y].type is SlotType.normal)
+                // frozen / chained fruit and obstacles stay where they are
+                if(slot.IsMovable && MatchBoard.Instance._info.boardInfo[slot.pos.x, slot.pos.y].type is SlotType.normal)
                 {
                     for (int i = 0; i < 2; i++)
                     {

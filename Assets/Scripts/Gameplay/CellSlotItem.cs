@@ -50,6 +50,10 @@ public class CellSlotItem : MonoBehaviour
     public event Action<PopContext> Popped;
     /// <summary>Raised for every tile that pops, board-wide. Handy for scoring, objectives, audio, FX.</summary>
     public static event Action<PopContext> AnyPopped;
+    /// <summary>Raised when a tile appears as, or turns into, a special (striped, bomb, fish, colour bomb).</summary>
+    public static event Action<CellSlotItem> SpecialFormed;
+    /// <summary>Raised when a fish (search special) sets off; the vector is its target in world space.</summary>
+    public static event Action<CellSlotItem, Vector3> SearchLaunched;
 
     // ── Sizing ────────────────────────────────────────────────────────────────────
     static readonly HashSet<CellSlotItem> Active = new();
@@ -60,10 +64,28 @@ public class CellSlotItem : MonoBehaviour
     Coroutine motion;                // movement / swap-fail (non-terminal)
     MatchItem.Phase lastPhase = MatchItem.Phase.normal;
     bool spawned;
+    CellSlotItemStateController stateController;
+
+    // Animation node between the root and the icon: squash, hops and wiggles play here so
+    // they never fight the root's movement / scale or the state controller's icon scale.
+    Transform juice;
+    SpriteRenderer overlayView;
+    Coroutine juiceRoutine;
+    bool selectedLoop;
+    bool swapArc;
+    float arcSign;
+
+    /// <summary>The animation node the icon hangs from (for effects that want to move the art).</summary>
+    public Transform Juice => juice;
 
     // ── Lifecycle ──────────────────────────────────────────────────────────────────
     void Awake()
     {
+        juice = new GameObject("juice").transform;
+        juice.SetParent(transform, false);
+        if (icon != null) icon.transform.SetParent(juice, false);
+
+        stateController = GetComponent<CellSlotItemStateController>();
         create = gameObject.AddComponent<AudioSource>();
         destroy = gameObject.AddComponent<AudioSource>();
         use = gameObject.AddComponent<AudioSource>();
@@ -90,6 +112,7 @@ public class CellSlotItem : MonoBehaviour
         var details = slot.details;
 
         bool becameSpecial = spawned && slot.phase != lastPhase && MatchBoard.specials.Contains(slot.phase);
+        bool formedSpecial = slot.id > 0 && IsSpecialPiece(slot.phase) && (!spawned || slot.phase != lastPhase);
 
         if (slot.id > 0 && details != null)
         {
@@ -114,11 +137,14 @@ public class CellSlotItem : MonoBehaviour
             icon.color = Color.clear;
         }
 
-        // Particles
-        if (slot.phase is MatchItem.Phase.colorbomb)
-            ParticleManager.Spawn(ParticleManager.BUBBLES, transform);
-        else if (slot.phase is not MatchItem.Phase.normal)
-            ParticleManager.Spawn(ParticleManager.STARS, transform);
+        // Particles (FruitFX pools its own effects; the legacy prefabs are instantiated per call)
+        if (!FruitBlast.FX.FruitFX.ReplacesLegacyEffects)
+        {
+            if (slot.phase is MatchItem.Phase.colorbomb)
+                ParticleManager.Spawn(ParticleManager.BUBBLES, transform);
+            else if (slot.phase is not MatchItem.Phase.normal)
+                ParticleManager.Spawn(ParticleManager.STARS, transform);
+        }
 
         if (slot.phase is not MatchItem.Phase.normal) particle.Play();
         else particle.Stop();
@@ -139,7 +165,40 @@ public class CellSlotItem : MonoBehaviour
 
         lastPhase = slot.phase;
         Move();
+
+        if (stateController != null) stateController.Refresh();
+        RefreshOverlay();
+        if (formedSpecial) SpecialFormed?.Invoke(this);
     }
+
+    /// <summary>Shows the ice / chain layer for the slot's current overlay (or hides it).</summary>
+    public void RefreshOverlay()
+    {
+        var sprite = slot != null && slot.HasOverlay
+            ? TileArt.OverlaySprite((OverlayKind)slot.overlay, slot.overlayHp)
+            : null;
+        if (sprite == null)
+        {
+            if (overlayView != null) overlayView.enabled = false;
+            return;
+        }
+        if (overlayView == null)
+        {
+            var go = new GameObject("overlay") { layer = gameObject.layer };
+            go.transform.SetParent(juice, false);
+            overlayView = go.AddComponent<SpriteRenderer>();
+            overlayView.maskInteraction = icon.maskInteraction;
+            overlayView.sortingLayerID = icon.sortingLayerID;
+        }
+        overlayView.sortingOrder = icon.sortingOrder + 2;
+        overlayView.sprite = sprite;
+        overlayView.transform.localScale = icon.transform.localScale;
+        overlayView.enabled = true;
+    }
+
+    static bool IsSpecialPiece(MatchItem.Phase phase) =>
+        phase is MatchItem.Phase.horizontalStriped or MatchItem.Phase.verticalStriped
+              or MatchItem.Phase.bomb or MatchItem.Phase.search or MatchItem.Phase.colorbomb;
 
     void ApplyIcon(MatchItem.PhaseDetails details)
     {
@@ -208,22 +267,55 @@ public class CellSlotItem : MonoBehaviour
         motion = StartCoroutine(routine);
     }
 
+    /// <summary>The next move is a player swap: travel on an arc (sign picks the side).</summary>
+    internal void PrepareSwap(float sign)
+    {
+        swapArc = true;
+        arcSign = sign;
+    }
+
     IEnumerator MoveRoutine()
     {
         Vector3 pos = MatchBoard.Instance.GetPosition(slot.pos);
         trail.enabled = slot.id > 0;
         if (slot.id > 0) trail.colorGradient = slot.details.trailGradient;
 
-        if (pos != transform.localPosition)
+        Vector3 start = transform.localPosition;
+        float cell = Mathf.Max(0.0001f, MatchBoard.Instance.UI.itemDistance);
+        float cells = Vector3.Distance(start, pos) / cell;
+        bool arc = swapArc;
+        float sign = arcSign;
+        swapArc = false;
+
+        if (cells > 0.001f)
         {
+            // swaps glide on a small arc; everything else accelerates like a fall
+            float speed = moveTime / 0.3f;
+            float duration = arc ? 0.22f * speed : Mathf.Clamp(0.09f + 0.07f * cells, 0.12f, 0.5f) * speed;
+            Vector3 dir = (pos - start) / (cells * cell);
+            Vector3 perp = new Vector3(-dir.y, dir.x, 0f);
             float time = 0f;
-            while (time < moveTime)
+            while (time < duration)
             {
                 time += Time.deltaTime;
-                transform.localPosition = Vector3.Lerp(transform.localPosition, pos, time / moveTime);
+                float k = Mathf.Clamp01(time / duration);
+                if (arc)
+                {
+                    float e = k * k * (3f - 2f * k);
+                    float lift = Mathf.Sin(k * Mathf.PI);
+                    transform.localPosition = Vector3.LerpUnclamped(start, pos, e) + perp * (lift * 0.2f * cell * sign);
+                    if (juiceRoutine == null && juice != null)
+                        juice.localScale = Vector3.one * (1f + lift * (sign > 0 ? 0.14f : -0.06f));
+                }
+                else
+                {
+                    transform.localPosition = Vector3.LerpUnclamped(start, pos, k * k);
+                }
                 yield return null;
             }
             transform.localPosition = pos;
+            if (arc && juiceRoutine == null && juice != null) juice.localScale = Vector3.one;
+            if (!arc && cells > 0.6f) PlayJuice(Land(Mathf.Clamp01(cells / 4f)));
         }
         motion = null;
     }
@@ -231,6 +323,9 @@ public class CellSlotItem : MonoBehaviour
     IEnumerator FailSwapRoutine(Vector3 target)
     {
         Vector3 original = MatchBoard.Instance.GetPosition(slot.pos);
+        // only go 40% of the way, then wobble back: reads as "that doesn't fit"
+        target = Vector3.Lerp(original, target, 0.4f);
+        PlayJuice(Wobble(0.35f, 14f));
         float half = moveTime * 0.5f;
 
         float time = 0f;
@@ -322,6 +417,16 @@ public class CellSlotItem : MonoBehaviour
         Vector3 start = board.GetPosition(slot.pos);
         Vector3 end = board.GetPosition(targetSlot.pos);
 
+        // The fish art faces right: mirror it when it swims left. (Scale, not flipX: the
+        // custom item shader does not receive the sprite flip under URP.)
+        if (FruitBlast.FX.FruitFX.AnimatesFish && icon != null && end.x < start.x)
+        {
+            var s = icon.transform.localScale;
+            s.x = -Mathf.Abs(s.x);
+            icon.transform.localScale = s;
+        }
+        SearchLaunched?.Invoke(this, transform.parent != null ? transform.parent.TransformPoint(end) : end);
+
         use.volume = 1f;
         use.loop = true;
         use.Play();
@@ -349,6 +454,235 @@ public class CellSlotItem : MonoBehaviour
                           MatchItem.Phase.search, PopMethod.Search, ItemPopAnimation.Shrink, 1));
 
         Destroy(gameObject, 0.5f);
+    }
+
+    // ── Streams ────────────────────────────────────────────────────────────────────
+    /// <summary>
+    /// A stream carries this fruit off the board: it leaves the grid now (like a pop, but it
+    /// scores nothing) and drifts toward <paramref name="exitLocal"/> as it shrinks away.
+    /// </summary>
+    internal void WashAway(Vector3 exitLocal)
+    {
+        if (popped) return;
+        popped = true;
+        var ctx = new PopContext(transform.position, slot.pos, slot.id, slot.phase,
+                                 PopMethod.Washed, ItemPopAnimation.Shrink, combo: 1);
+        slot.id = 0;
+        slot.phase = MatchItem.Phase.normal;
+        MatchBoard.Instance.board.boardItems[slot.pos.x, slot.pos.y] = null;
+        Popped?.Invoke(ctx);
+        AnyPopped?.Invoke(ctx);
+        if (motion != null) StopCoroutine(motion);
+        StartCoroutine(WashRoutine(exitLocal));
+    }
+
+    IEnumerator WashRoutine(Vector3 exitLocal)
+    {
+        trail.enabled = false;
+        Vector3 start = transform.localPosition;
+        Vector3 startScale = transform.localScale;
+        const float duration = 0.5f;
+        float time = 0f;
+        while (time < duration)
+        {
+            time += Time.deltaTime;
+            float k = Mathf.Clamp01(time / duration);
+            transform.localPosition = Vector3.Lerp(start, exitLocal, k);
+            transform.localScale = startScale * (1f - k * k);
+            if (juice != null) juice.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(k * 18f) * 20f);
+            yield return null;
+        }
+        Destroy(gameObject);
+    }
+
+    // ── Juice: small feedback animations on the art ──────────────────────────────
+    /// <summary>Plays a feedback animation on the art, replacing any that is running.</summary>
+    public void PlayJuice(IEnumerator routine)
+    {
+        if (juice == null || !isActiveAndEnabled) return;
+        if (juiceRoutine != null) StopCoroutine(juiceRoutine);
+        ResetJuice();
+        juiceRoutine = StartCoroutine(RunJuice(routine));
+    }
+
+    IEnumerator RunJuice(IEnumerator routine)
+    {
+        yield return routine;
+        ResetJuice();
+        juiceRoutine = null;
+        if (selectedLoop) juiceRoutine = StartCoroutine(SelectedPulse());
+    }
+
+    void ResetJuice()
+    {
+        if (juice == null) return;
+        juice.localPosition = Vector3.zero;
+        juice.localRotation = Quaternion.identity;
+        juice.localScale = Vector3.one;
+    }
+
+    /// <summary>One board cell in the art's local units (the root sits in the board content, scaled).</summary>
+    float Cell => MatchBoard.Instance != null ? MatchBoard.Instance.UI.itemDistance / Mathf.Max(0.0001f, transform.localScale.x) : 1f;
+
+    /// <summary>Squash on landing, then a springy settle.</summary>
+    public IEnumerator Land(float strength)
+    {
+        float a = Mathf.Lerp(0.08f, 0.2f, strength);
+        const float duration = 0.26f;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = t / duration;
+            float s = a * Mathf.Sin(k * Mathf.PI * 2.2f) * (1f - k) * (1f - k);
+            juice.localScale = new Vector3(1f + s, 1f - s, 1f);
+            juice.localPosition = new Vector3(0f, -s * 0.5f * Cell * 0.35f, 0f);
+            yield return null;
+        }
+    }
+
+    /// <summary>Side-to-side rotation wobble.</summary>
+    public IEnumerator Wobble(float duration, float degrees)
+    {
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = t / duration;
+            juice.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(k * Mathf.PI * 5f) * degrees * (1f - k));
+            yield return null;
+        }
+    }
+
+    /// <summary>Held down under a finger: squished until released.</summary>
+    public void SetPressed(bool pressed)
+    {
+        if (popped) return;
+        PlayJuice(pressed ? Press() : Release());
+    }
+
+    IEnumerator Press()
+    {
+        for (float t = 0f; t < 0.08f; t += Time.deltaTime)
+        {
+            float s = Mathf.Lerp(1f, 0.86f, t / 0.08f);
+            juice.localScale = new Vector3(1f / s * 0.98f, s, 1f);
+            yield return null;
+        }
+        juice.localScale = new Vector3(1.12f, 0.86f, 1f);
+        while (true) yield return null;   // held until the next animation replaces it
+    }
+
+    IEnumerator Release()
+    {
+        const float duration = 0.22f;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = t / duration;
+            float s = 0.14f * Mathf.Cos(k * Mathf.PI * 1.5f) * (1f - k);
+            juice.localScale = new Vector3(1f + s, 1f - s, 1f);
+            yield return null;
+        }
+    }
+
+    /// <summary>Tap-selected: a gentle pulse until deselected.</summary>
+    public void SetSelected(bool selected)
+    {
+        selectedLoop = selected;
+        if (popped) return;
+        if (selected) PlayJuice(SelectedPulse());
+        else if (juiceRoutine != null) { StopCoroutine(juiceRoutine); juiceRoutine = null; ResetJuice(); }
+    }
+
+    IEnumerator SelectedPulse()
+    {
+        float t = 0f;
+        while (selectedLoop)
+        {
+            t += Time.deltaTime;
+            float s = 1.08f + 0.06f * Mathf.Sin(t * 9f);
+            juice.localScale = new Vector3(s, s, 1f);
+            juice.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(t * 4.5f) * 5f);
+            yield return null;
+        }
+    }
+
+    /// <summary>Hint: lean toward the neighbour it should swap with, twice.</summary>
+    public IEnumerator Hint(Vector2 toward)
+    {
+        Vector3 d = new Vector3(toward.x, toward.y, 0f).normalized * (0.16f * Cell);
+        for (int rep = 0; rep < 2; rep++)
+        {
+            const float duration = 0.42f;
+            for (float t = 0f; t < duration; t += Time.deltaTime)
+            {
+                float k = Mathf.Sin(t / duration * Mathf.PI);
+                juice.localPosition = d * k;
+                juice.localScale = Vector3.one * (1f + 0.1f * k);
+                yield return null;
+            }
+        }
+    }
+
+    /// <summary>"Can't move that": a quick horizontal shake.</summary>
+    public IEnumerator Denied()
+    {
+        const float duration = 0.3f;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = t / duration;
+            juice.localPosition = new Vector3(Mathf.Sin(k * Mathf.PI * 6f) * 0.08f * Cell * (1f - k), 0f, 0f);
+            yield return null;
+        }
+    }
+
+    /// <summary>Level intro: hidden, then pops in after <paramref name="delay"/>.</summary>
+    public IEnumerator Intro(float delay)
+    {
+        juice.localScale = Vector3.zero;
+        for (float t = 0f; t < delay; t += Time.deltaTime) yield return null;
+        const float duration = 0.34f;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = t / duration;
+            const float c = 2.4f;
+            float u = k - 1f;
+            float s = 1f + (c + 1f) * u * u * u + c * u * u;
+            juice.localScale = new Vector3(s, s, 1f);
+            yield return null;
+        }
+    }
+
+    /// <summary>Hide the art until an intro plays (used while the loading screen is up).</summary>
+    public void HideForIntro()
+    {
+        if (juiceRoutine != null) { StopCoroutine(juiceRoutine); juiceRoutine = null; }
+        if (juice != null) juice.localScale = Vector3.zero;
+    }
+
+    /// <summary>Pushed by a nearby pop: lean away, then spring back.</summary>
+    public IEnumerator Nudge(Vector2 away, float strength)
+    {
+        Vector3 d = new Vector3(away.x, away.y, 0f).normalized * (0.12f * strength * Cell);
+        const float duration = 0.3f;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = t / duration;
+            float s = Mathf.Sin(k * Mathf.PI * 1.6f) * (1f - k);
+            juice.localPosition = d * s;
+            yield return null;
+        }
+    }
+
+    /// <summary>Idle life: a little hop with a squash.</summary>
+    public IEnumerator IdleHop()
+    {
+        const float duration = 0.45f;
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float k = t / duration;
+            float h = Mathf.Sin(k * Mathf.PI);
+            float squash = k < 0.15f ? Mathf.Sin(k / 0.15f * Mathf.PI) * 0.1f : 0f;
+            juice.localPosition = new Vector3(0f, h * 0.14f * Cell, 0f);
+            juice.localScale = new Vector3(1f + squash, 1f - squash, 1f);
+            yield return null;
+        }
     }
 
     // ── End-of-board sweep (behaviour preserved) ────────────────────────────────

@@ -30,6 +30,11 @@ namespace FruitBlast
         public List<int> phases = new();
         public List<int> lockLevels = new();
 
+        // Tile state (v2). Empty lists on older saves mean "board as designed".
+        public List<int> overlays = new();     // overlay | hp << 4
+        public List<int> cells = new();        // slot type | obstacle << 4 | floor << 8 | floorHp << 12
+        public int iceCleared, chainsCleared, stainsCleared, blockersCleared, extraGoal;
+
         int Index(int x, int y) => x * height + y;
 
         /// <summary>Captures the current game and board into a fresh snapshot.</summary>
@@ -61,8 +66,20 @@ namespace FruitBlast
                     s.ids.Add(slot.id);
                     s.phases.Add((int)slot.phase);
                     s.lockLevels.Add(slot.lockLevel);
+                    s.overlays.Add(slot.overlay | (slot.overlayHp << 4));
+                    var c = game.boardInfo[x, y];
+                    s.cells.Add((int)c.type | (c.obstacle << 4) | (c.floor << 8) | (c.floorHp << 12));
                 }
 
+            var o = game.objective;
+            if (o != null)
+            {
+                s.iceCleared = o.IceCleared;
+                s.chainsCleared = o.ChainsCleared;
+                s.stainsCleared = o.StainsCleared;
+                s.blockersCleared = o.BlockersCleared;
+                s.extraGoal = o.ExtraGoal;
+            }
             return s;
         }
 
@@ -77,6 +94,8 @@ namespace FruitBlast
                 return;
             }
 
+            bool tiles = overlays.Count == expected && cells.Count == expected;
+            var game = MatchBoard.Instance._info;
             for (int x = 0; x < width; x++)
                 for (int y = 0; y < height; y++)
                 {
@@ -86,8 +105,24 @@ namespace FruitBlast
                     slot.phase = (MatchItem.Phase)phases[i];
                     slot.lockLevel = lockLevels[i];
                     slot.pos = new Vector2Int(x, y);
+                    if (tiles)
+                    {
+                        slot.overlay = overlays[i] & 15;
+                        slot.overlayHp = (overlays[i] >> 4) & 15;
+                        var c = game.boardInfo[x, y];
+                        c.type = (SlotType)(cells[i] & 15);
+                        c.obstacle = (byte)((cells[i] >> 4) & 15);
+                        c.floor = (byte)((cells[i] >> 8) & 15);
+                        c.floorHp = (byte)((cells[i] >> 12) & 15);
+                    }
                     board.boardItems[x, y]?.Set(slot);
                 }
+            if (tiles && game.objective != null)
+            {
+                game.objective.RestoreTiles(iceCleared, chainsCleared, stainsCleared, blockersCleared);
+                game.objective.ExtraGoal = extraGoal;
+            }
+            GameEvents.RaiseBoardRestored();
         }
     }
 }

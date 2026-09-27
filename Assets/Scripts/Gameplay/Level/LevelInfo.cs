@@ -9,7 +9,30 @@ public class LevelInfo
 {
     public int level;
     public int board;
-    public BoardInfo boardInfo => BoardGroup.Instance.boards[board];
+
+    /// <summary>
+    /// The level's own board, when it has one (Board Creator / Level Agent levels). Legacy
+    /// levels leave this null and use the shared <see cref="BoardGroup"/> board at <see cref="board"/>.
+    /// </summary>
+    [System.Runtime.Serialization.OptionalField] public BoardInfo layout;
+
+    public BoardInfo boardInfo =>
+        layout != null && layout.rows != null && layout.rows.Count > 0 ? layout : BoardGroup.Instance.boards[board];
+
+    /// <summary>Backdrop theme index (0 = automatic by chapter).</summary>
+    [System.Runtime.Serialization.OptionalField] public int backdrop;
+
+    /// <summary>
+    /// Goal for the tile objectives (Thaw / Unchain / Clean / Demolish). 0 = everything of that
+    /// kind on the board.
+    /// </summary>
+    [System.Runtime.Serialization.OptionalField] public int tileGoal;
+
+    /// <summary>Win rate the Level Agent's bot achieved with <see cref="maxMoves"/> (0 = not simulated).</summary>
+    [System.Runtime.Serialization.OptionalField] public float agentWinRate;
+
+    /// <summary>Short label for the tools ("agent", "hand", …).</summary>
+    [System.Runtime.Serialization.OptionalField] public string designer;
     public int maxMoves;
     public int maxTime;
     public int targetScore;
@@ -71,6 +94,7 @@ public class LevelInfo
         GameMode.Pieces => targetTypeAmount,
         GameMode.Freedom => freedomReleaseAmount,
         GameMode.Liquid => liquidFillAmount,
+        GameMode.Thaw or GameMode.Unchain or GameMode.Clean or GameMode.Demolish => TileGoal(),
         _ => targetTypeAmount
     };
 
@@ -81,8 +105,33 @@ public class LevelInfo
         GameMode.Pieces => $"Collect {targetTypeAmount}",
         GameMode.Freedom => $"Free {freedomReleaseAmount}",
         GameMode.Liquid => $"Fill {liquidFillAmount}",
+        GameMode.Thaw => $"Thaw {TileGoal()}",
+        GameMode.Unchain => $"Unchain {TileGoal()}",
+        GameMode.Clean => $"Clean {TileGoal()}",
+        GameMode.Demolish => $"Clear {TileGoal()}",
         _ => $"Collect {targetTypeAmount}"
     };
+
+    /// <summary>The tile-objective goal: <see cref="tileGoal"/>, or every matching tile on the board.</summary>
+    public int TileGoal()
+    {
+        if (tileGoal > 0) return tileGoal;
+        var b = boardInfo;
+        if (b == null || b.rows == null) return 0;
+        int n = 0;
+        foreach (var r in b.rows)
+            foreach (var c in r.columns)
+            {
+                switch (mode)
+                {
+                    case GameMode.Thaw: if (c.Overlay == OverlayKind.Ice) n++; break;
+                    case GameMode.Unchain: if (c.Overlay == OverlayKind.Chain) n++; break;
+                    case GameMode.Clean: if (c.Floor != FloorKind.None) n++; break;
+                    case GameMode.Demolish: if (c.Obstacle != ObstacleKind.None) n++; break;
+                }
+            }
+        return n;
+    }
 
     public float GetDifficulty()
     {

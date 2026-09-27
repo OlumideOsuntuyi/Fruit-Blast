@@ -2,23 +2,23 @@
 //  FruitBlast/CellSlotItem
 //  Phase-driven sprite shader for match-3 board tiles.
 //
-//  Phase codes (set via MaterialPropertyBlock from CellSlotItemStateController):
-//    0 = normal          → gentle breathing brightness
-//    1 = horizontalStriped → scrolling white horizontal lines
-//    2 = verticalStriped   → scrolling white vertical lines
-//    3 = bomb            → pulsing warm radial glow
-//    4 = search          → rotating scan sweep + ring
-//    5 = colorbomb       → UV wiggle, zoom pulse, hue shift, glitter
-//    6+ = (target/locked/breakable) → treated as normal, no special FX
+//  The special looks (stripes, wrapper, fish, sprinkles) are baked into the FruitPieces
+//  art; this shader adds the life on top of it:
 //
-//  All animation is driven by _Time (GPU-side). CPU only writes properties once
-//  per phase change via MaterialPropertyBlock — no per-frame C# updates needed.
+//    0 = normal          → gentle breathing + a rare idle glint
+//    1 = horizontalStriped → shine sweeping along the stripes
+//    2 = verticalStriped   → shine sweeping along the stripes
+//    3 = bomb (wrapped)  → throbbing scale + warm pulsing glow
+//    4 = search (fish)   → tail wag + body bob + scale shimmer
+//    5 = colorbomb       → wobble + glitter + rainbow rim
+//    6 = target          → float + golden glint
+//    7 = locked          → frosty sparkles
 //
-//  Sway is applied in the vertex shader with a per-tile random offset (_SwayOffset)
-//  so every tile on the board moves independently and asynchronously.
-//
-//  NOTE: Add [PerRendererData] properties are set per-instance; assign the shader
-//  to a material and then drive each renderer via MaterialPropertyBlock.
+//  All animation is driven by _Time (GPU-side). CPU only writes properties when the
+//  phase or sprite changes, via MaterialPropertyBlock (CellSlotItemStateController).
+//  _SpriteUV maps atlas UVs back to 0..1 inside the tile's own sprite, so every effect
+//  is centred on the piece no matter where it lives in the atlas.
+//  No clip()/discard: alpha test is expensive on mobile tile-based GPUs.
 // ─────────────────────────────────────────────────────────────────────────────
 
 Shader "FruitBlast/CellSlotItem"
@@ -30,8 +30,9 @@ Shader "FruitBlast/CellSlotItem"
         _Color                           ("Tint",              Color)  = (1,1,1,1)
 
         // ── Phase ─────────────────────────────────────────────────────────────
-        // 0=normal 1=hStripe 2=vStripe 3=bomb 4=search 5=colorbomb  6+=normal
         [PerRendererData] _Phase         ("Phase",             Float)  = 0
+        // xy = sprite UV min, zw = 1 / sprite UV size (0 = use raw UVs)
+        [PerRendererData] _SpriteUV      ("Sprite UV Rect",    Vector) = (0,0,0,0)
 
         // ── Stripes (phases 1 & 2) ────────────────────────────────────────────
         [PerRendererData] _StripeCount   ("Stripe Count",      Float)  = 6
@@ -48,13 +49,11 @@ Shader "FruitBlast/CellSlotItem"
         // ── Outline (all phases) ──────────────────────────────────────────────
         [PerRendererData] _OutlineEnabled("Outline Enabled",   Float)  = 0
         [PerRendererData] _OutlineColor  ("Outline Color",     Color)  = (1,1,1,1)
-        // Width in *pixels* — shader multiplies by _MainTex_TexelSize for UV offset
         [PerRendererData] _OutlineWidth  ("Outline Width (px)",Float)  = 3
 
         // ── Sway (all phases) ─────────────────────────────────────────────────
         [PerRendererData] _SwayAmount    ("Sway Amount",       Float)  = 0.018
         [PerRendererData] _SwaySpeed     ("Sway Speed",        Float)  = 1.2
-        // Per-tile random seed — drives independent phase offset per item
         [PerRendererData] _SwayOffset    ("Sway Offset",       Float)  = 0
 
         // ── Unity internal (do not touch) ─────────────────────────────────────
@@ -91,15 +90,15 @@ Shader "FruitBlast/CellSlotItem"
             #pragma multi_compile _ ETC1_EXTERNAL_ALPHA
             #include "UnityCG.cginc"
 
-            // ── Uniforms ─────────────────────────────────────────────────────
             sampler2D _MainTex;
             float4    _MainTex_ST;
-            float4    _MainTex_TexelSize;    // (1/W, 1/H, W, H)
+            float4    _MainTex_TexelSize;
             fixed4    _Color;
             fixed4    _RendererColor;
             float4    _Flip;
 
             float     _Phase;
+            float4    _SpriteUV;
 
             float     _StripeCount;
             float     _StripeWidth;
@@ -122,7 +121,6 @@ Shader "FruitBlast/CellSlotItem"
             sampler2D _AlphaTex;
             float     _EnableExternalAlpha;
 
-            // ── Structs ──────────────────────────────────────────────────────
             struct appdata_t
             {
                 float4 vertex   : POSITION;
@@ -136,69 +134,98 @@ Shader "FruitBlast/CellSlotItem"
                 float4 vertex  : SV_POSITION;
                 fixed4 color   : COLOR;
                 float2 uv      : TEXCOORD0;
+                float2 local   : TEXCOORD1;   // 0..1 inside this tile's sprite
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            // ─────────────────────────────────────────────────────────────────
-            //  UTILITY FUNCTIONS
-            // ─────────────────────────────────────────────────────────────────
+            // ─────────────────────────────────────────────────── utilities
 
-            // Deterministic 2-D → 1-D hash
             float Hash21(float2 p)
             {
                 return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453);
             }
 
-            // Smooth value noise (2-D)
             float VNoise(float2 p)
             {
                 float2 i = floor(p);
                 float2 f = frac(p);
                 float2 u = f * f * (3.0 - 2.0 * f);
-                return lerp(
-                    lerp(Hash21(i),               Hash21(i + float2(1,0)), u.x),
-                    lerp(Hash21(i + float2(0,1)), Hash21(i + float2(1,1)), u.x),
-                    u.y);
+                return lerp(lerp(Hash21(i), Hash21(i + float2(1,0)), u.x),
+                            lerp(Hash21(i + float2(0,1)), Hash21(i + float2(1,1)), u.x), u.y);
             }
 
-            // Rodrigues rotation — rotates RGB through hue space by angle 'a'
-            float3 RotHue(float3 c, float a)
+            float2 Rot(float2 p, float a)
             {
-                float3 k = float3(0.57735, 0.57735, 0.57735);
-                return c * cos(a) + cross(k, c) * sin(a) + k * dot(k, c) * (1.0 - cos(a));
+                float s = sin(a), c = cos(a);
+                return float2(p.x * c - p.y * s, p.x * s + p.y * c);
             }
 
-            // Anti-aliased stripe mask: 1 inside a stripe, 0 outside
-            float StripeMask(float coord, float count, float width)
+            // soft band of half-width w around 0
+            float Band(float x, float w)
             {
-                float f = frac(coord * count);
-                return smoothstep(0.0, 0.018, f) * smoothstep(width + 0.018, width, f);
+                return saturate(1.0 - abs(x) / w);
             }
 
-            // ─────────────────────────────────────────────────────────────────
-            //  VERTEX
-            // ─────────────────────────────────────────────────────────────────
+            float2 LocalUV(float2 uv)
+            {
+                return _SpriteUV.z > 0.0 ? (uv - _SpriteUV.xy) * _SpriteUV.zw : uv;
+            }
+
+            float3 Hue(float h)
+            {
+                return saturate(float3(abs(h * 6.0 - 3.0) - 1.0,
+                                       2.0 - abs(h * 6.0 - 2.0),
+                                       2.0 - abs(h * 6.0 - 4.0)));
+            }
+
+            // ─────────────────────────────────────────────────── vertex
+
             v2f vert(appdata_t v)
             {
                 v2f o;
                 UNITY_SETUP_INSTANCE_ID(v);
                 UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(o);
 
-                float4 pos = v.vertex;
-                pos.xy    *= _Flip.xy;
+                float4 pos   = v.vertex;
+                pos.xy      *= _Flip.xy;
+                float2 local = LocalUV(v.texcoord);
+                int    phase = (int)round(_Phase);
+                float  t     = _Time.y;
+                float  seed  = _SwayOffset;
 
-                // ── Sway: noise-seeded pendulum, root-anchored ───────────────
-                // Each tile has a unique _SwayOffset so they move asynchronously.
-                // Sway is strongest at the top of the sprite (wY → 1 at y=+0.5).
-                float  tSway  = _Time.y * _SwaySpeed + _SwayOffset;
-                float  nz     = VNoise(float2(tSway * 0.29, _SwayOffset * 0.063));
-                float  angle  = tSway + nz * 6.28318;          // noise-modulated phase
-                float  swing  = sin(angle) * _SwayAmount;
-                float  wY     = saturate(pos.y + 0.5);          // 0 at bottom, 1 at top
-                pos.x        += swing * wY;
+                // Sway: noise-seeded pendulum, strongest at the top of the sprite.
+                float tSway = t * _SwaySpeed + seed;
+                float nz    = VNoise(float2(tSway * 0.29, seed * 0.063));
+                pos.x      += sin(tSway + nz * 6.28318) * _SwayAmount * saturate(local.y);
+
+                if (phase == 3)
+                {
+                    // wrapped bomb: nervous throb
+                    float throb = 0.5 + 0.5 * sin(t * 6.5 + seed);
+                    pos.xy *= 1.0 + throb * throb * 0.045;
+                }
+                else if (phase == 4)
+                {
+                    // fish: tail (left third of the art) wags, whole body bobs
+                    float tail = saturate((0.42 - local.x) / 0.42);
+                    pos.y += pos.x * sin(t * 9.0 + seed) * 0.22 * tail * tail;
+                    pos.xy = Rot(pos.xy, sin(t * 2.6 + seed) * 0.06);
+                }
+                else if (phase == 5)
+                {
+                    // colour bomb: wobble and breathe
+                    pos.xy  = Rot(pos.xy, sin(t * _WiggleSpeed * 0.6 + seed) * 0.1);
+                    pos.xy *= 1.0 + sin(t * _PulseSpeed) * _PulseAmount * 0.45;
+                }
+                else if (phase == 6)
+                {
+                    // target: gentle float
+                    pos.xy *= 1.0 + sin(t * 2.2 + seed) * 0.025;
+                }
 
                 o.vertex = UnityObjectToClipPos(pos);
                 o.uv     = TRANSFORM_TEX(v.texcoord, _MainTex);
+                o.local  = local;
                 o.color  = v.color * _Color * _RendererColor;
 
                 #ifdef PIXELSNAP_ON
@@ -207,184 +234,120 @@ Shader "FruitBlast/CellSlotItem"
                 return o;
             }
 
-            // ─────────────────────────────────────────────────────────────────
-            //  FRAGMENT
-            // ─────────────────────────────────────────────────────────────────
+            // ─────────────────────────────────────────────────── fragment
+
             fixed4 frag(v2f i) : SV_Target
             {
                 float2 uv    = i.uv;
+                float2 lc    = i.local;
                 float  t     = _Time.y;
-                int    phase = (int)round(_Phase);   // 0–5 (6+ → treated as 0)
+                float  seed  = _SwayOffset;
+                int    phase = (int)round(_Phase);
 
-                // ── STEP 1: ColorBomb UV warp ────────────────────────────────
-                // Applied before sampling so the distortion affects the actual pixels.
-                UNITY_BRANCH
-                if (phase == 5)
-                {
-                    float2 c  = float2(0.5, 0.5);
-                    float2 d  = uv - c;
-                    float  wt = t * _WiggleSpeed;
-                    float  ws = _WiggleStrength;
-
-                    // Multi-frequency wiggle (primary + harmonic for organic chaos)
-                    float wx = (sin(d.y * 18.0 + wt)         +
-                                sin(d.y *  7.0 + wt * 2.1)   * 0.35) * ws;
-                    float wy = (cos(d.x * 16.0 + wt * 1.25)  +
-                                cos(d.x *  5.0 + wt * 1.9)   * 0.35) * ws;
-
-                    // Asymmetric squirm (X and Y stretch independently)
-                    d.x *= 1.0 + sin(wt * 0.71) * ws * 0.9;
-                    d.y *= 1.0 + cos(wt * 0.93) * ws * 0.9;
-
-                    // Zoom pulse: reciprocal so UV compresses → visual scale grows
-                    float zoom = 1.0 / (1.0 + sin(t * _PulseSpeed) * _PulseAmount);
-                    d         *= zoom;
-
-                    uv = c + d + float2(wx, wy);
-                }
-
-                // ── STEP 2: Base sample ──────────────────────────────────────
                 fixed4 col = tex2D(_MainTex, uv) * i.color;
 
                 #if ETC1_EXTERNAL_ALPHA
                 col.a = lerp(col.a, tex2D(_AlphaTex, uv).r, _EnableExternalAlpha);
                 #endif
 
-                // ── STEP 3: Outline ──────────────────────────────────────────
-                // 8-tap neighbourhood sample (4 cardinal + 4 diagonal).
-                // Outline pixels are those with near-zero alpha whose neighbours
-                // are opaque. Width in pixels → converted to UV via TexelSize.
+                // Optional outline (8 taps). Off by default; uniform branch.
                 UNITY_BRANCH
                 if (_OutlineEnabled > 0.5)
                 {
                     float2 ow = _OutlineWidth * _MainTex_TexelSize.xy;
                     float  nA = 0.0;
-                    // Cardinal (weight 1.0)
                     nA += tex2D(_MainTex, uv + float2( ow.x,  0.0 )).a;
                     nA += tex2D(_MainTex, uv + float2(-ow.x,  0.0 )).a;
                     nA += tex2D(_MainTex, uv + float2( 0.0,   ow.y)).a;
                     nA += tex2D(_MainTex, uv + float2( 0.0,  -ow.y)).a;
-                    // Diagonal (weight 0.707 for isotropic coverage)
                     nA += tex2D(_MainTex, uv + float2( ow.x,  ow.y)).a * 0.707;
                     nA += tex2D(_MainTex, uv + float2(-ow.x,  ow.y)).a * 0.707;
                     nA += tex2D(_MainTex, uv + float2( ow.x, -ow.y)).a * 0.707;
                     nA += tex2D(_MainTex, uv + float2(-ow.x, -ow.y)).a * 0.707;
-
-                    float om = saturate(nA) * (1.0 - col.a);   // only transparent pixels
+                    float om = saturate(nA) * (1.0 - col.a);
                     col.rgb  = lerp(col.rgb, _OutlineColor.rgb, om * _OutlineColor.a);
                     col.a    = saturate(col.a + om * _OutlineColor.a);
                 }
 
-                // Discard fully transparent pixels before expensive phase work
-                clip(col.a - 0.01);
-
-                float a = col.a;   // shorthand — used in phase blend weights
-
-                // ── STEP 4: Phase-specific colour / lighting effects ──────────
-                // Operate in non-premultiplied space; premultiply at the very end.
+                float a = col.a;
+                // only light up the opaque body, not the soft drop shadow
+                float body = smoothstep(0.55, 0.95, a);
 
                 UNITY_BRANCH
-                if (phase == 1)
+                if (phase == 1 || phase == 2)
                 {
-                    // ── Horizontal stripes ─────────────────────────────────
-                    // Scrolling white lines; shimmer oscillates along the stripe.
-                    float scrollY = uv.y + t * 0.22;
-                    float sm      = StripeMask(scrollY, _StripeCount, _StripeWidth);
-                    float shimmer = 0.72 + 0.28 * sin(t * 7.0 + uv.y * 22.0);
-                    // Additive brightness toward white inside stripe bands
-                    col.rgb = lerp(col.rgb, saturate(col.rgb + shimmer), sm * _StripeAlpha * a);
+                    // shine that runs along the stripes, twice a second-ish
+                    float along = phase == 1 ? lc.x : lc.y;
+                    float cross = phase == 1 ? lc.y : lc.x;
+                    float sweep = frac(t * 0.62 + seed * 0.37) * 1.8 - 0.4;
+                    float s = Band(along + cross * 0.25 - sweep, 0.12);
+                    col.rgb += s * s * 0.55 * body;
+                    col.rgb *= 1.0 + 0.05 * sin(t * 4.0 + seed);
                 }
-                else UNITY_BRANCH
-                if (phase == 2)
+                else if (phase == 3)
                 {
-                    // ── Vertical stripes ───────────────────────────────────
-                    float scrollX = uv.x + t * 0.22;
-                    float sm      = StripeMask(scrollX, _StripeCount, _StripeWidth);
-                    float shimmer = 0.72 + 0.28 * sin(t * 7.0 + uv.x * 22.0);
-                    col.rgb = lerp(col.rgb, saturate(col.rgb + shimmer), sm * _StripeAlpha * a);
+                    float2 d     = lc - 0.5;
+                    float  r     = length(d) * 2.0;
+                    float  throb = 0.5 + 0.5 * sin(t * 6.5 + seed);
+                    float  glow  = (1.0 - smoothstep(0.1, 0.9, r)) * throb;
+                    col.rgb += float3(1.0, 0.72, 0.3) * glow * 0.28 * body;
                 }
-                else UNITY_BRANCH
-                if (phase == 3)
+                else if (phase == 4)
                 {
-                    // ── Bomb ───────────────────────────────────────────────
-                    // Pulsing warm-orange radial core with a darkening outer rim
-                    // for a "ready to explode" look.
-                    float2 c      = float2(0.5, 0.5);
-                    float  r      = length(uv - c) * 2.0;
-                    float  throb  = 0.5 + 0.5 * sin(t * 5.8);
-                    float  glow   = (1.0 - smoothstep(0.15, 0.85, r)) * throb;
-                    // Warm orange tint in the core
-                    col.rgb = lerp(col.rgb,
-                                   saturate(col.rgb + float3(0.9, 0.4, 0.05) * 0.55 * glow),
-                                   a);
-                    // Subtle outer darkening for contrast / tension
-                    float rim = smoothstep(0.55, 1.0, r) * (1.0 - throb) * 0.35;
-                    col.rgb  *= (1.0 - rim);
+                    // scales shimmer running from tail to head
+                    float sweep = frac(t * 0.9 + seed * 0.21) * 1.6 - 0.3;
+                    float s = Band(lc.x - lc.y * 0.3 - sweep, 0.1);
+                    col.rgb += s * 0.35 * body;
                 }
-                else UNITY_BRANCH
-                if (phase == 4)
+                else if (phase == 5)
                 {
-                    // ── Search ─────────────────────────────────────────────
-                    // Rotating highlight sweep (target-lock aesthetic) + pulsing
-                    // outer ring to suggest scanning.
-                    float2 c      = uv - float2(0.5, 0.5);
-                    float  ang    = atan2(c.y, c.x);
-                    float  sweep  = 0.4 + 0.6 * saturate(sin(ang * 2.0 + t * 3.2) * 0.5 + 0.5);
-                    float  dist   = length(c);
-                    // Outer ring that pulses
-                    float  ring   = smoothstep(0.06, 0.0, abs(dist - 0.36))
-                                  * (0.5 + 0.5 * sin(t * 6.0));
-                    float  pulse  = 0.87 + 0.13 * sin(t * 5.0);
-                    float3 scanCol = float3(0.25, 0.75, 1.0);
-                    col.rgb = saturate(col.rgb * pulse
-                            + scanCol * (sweep * 0.2 + ring * 0.5) * a);
+                    float2 d = lc - 0.5;
+                    float  r = length(d) * 2.0;
+                    // rainbow rim that chases around the ball
+                    float  ang = atan2(d.y, d.x) / 6.28318 + 0.5;
+                    float  rim = smoothstep(0.6, 0.8, r) * (1.0 - smoothstep(0.8, 0.92, r));
+                    col.rgb += Hue(frac(ang + t * 0.35)) * rim * 0.55 * body;
+                    // glitter: random cells blink
+                    float2 gUV  = lc * _GlitterDensity * 0.6;
+                    float2 cell = floor(gUV);
+                    float  rng  = Hash21(cell);
+                    float  gT   = frac(rng * 7.31 + t * (1.4 + rng * 2.0));
+                    float  flash = smoothstep(0.82, 0.92, gT) * smoothstep(1.0, 0.92, gT);
+                    float  shape = 1.0 - smoothstep(0.04, 0.2, length(frac(gUV) - 0.5));
+                    col.rgb = lerp(col.rgb, float3(1,1,1), saturate(shape * flash * 3.0) * body * step(r, 0.85));
                 }
-                else UNITY_BRANCH
-                if (phase == 5)
+                else if (phase == 6)
                 {
-                    // ── Color Bomb ─────────────────────────────────────────
-                    // 1. Rainbow hue rotation
-                    col.rgb = saturate(RotHue(col.rgb, t * 1.6));
-
-                    // 2. Saturation pop — makes the hues vivid
-                    float lum = dot(col.rgb, float3(0.2126, 0.7152, 0.0722));
-                    col.rgb   = saturate(lerp(float3(lum,lum,lum), col.rgb, 1.35));
-
-                    // 3. Glitter — random cells blink bright white
-                    float2 gUV    = uv * _GlitterDensity;
-                    float2 cell   = floor(gUV);
-                    float  rng    = Hash21(cell);
-                    // Each cell blinks at a unique speed driven by rng
-                    float  gT     = frac(rng * 7.31 + t * (1.8 + rng * 2.4));
-                    float  flash  = smoothstep(0.80, 0.91, gT)     // rise
-                                  * smoothstep(1.00, 0.91, gT);     // fall
-                    float2 fp     = frac(gUV) - 0.5;
-                    float  shape  = 1.0 - smoothstep(0.05, 0.22, length(fp));
-                    float  glitter = saturate(shape * flash * 3.2);
-                    col.rgb = lerp(col.rgb, float3(1,1,1), glitter * a);
+                    float sweep = frac(t * 0.45 + seed * 0.13) * 2.2 - 0.6;
+                    float s = Band(lc.x + lc.y - sweep * 2.0, 0.16);
+                    col.rgb += float3(1.0, 0.9, 0.55) * s * s * 0.6 * body;
+                }
+                else if (phase == 7)
+                {
+                    float2 gUV  = lc * 9.0;
+                    float2 cell = floor(gUV);
+                    float  rng  = Hash21(cell + 3.1);
+                    float  gT   = frac(rng * 5.7 + t * (0.5 + rng));
+                    float  flash = smoothstep(0.9, 0.96, gT) * smoothstep(1.0, 0.96, gT);
+                    float  shape = 1.0 - smoothstep(0.02, 0.14, length(frac(gUV) - 0.5));
+                    col.rgb += shape * flash * 1.5 * body;
                 }
                 else
                 {
-                    // ── Normal: gentle breathing brightness ────────────────
-                    // Very slow and subtle so it reads as "alive" rather than animated.
-                    float breathe = 0.96 + 0.04 * sin(t * 0.85 + _SwayOffset);
-                    col.rgb *= breathe;
+                    // normal: slow breathing plus a quick glint once every ~7 s per tile
+                    // (the band spends ~0.45 s of each 7 s cycle crossing the piece)
+                    col.rgb *= 0.97 + 0.03 * sin(t * 0.85 + seed);
+                    float sweep = frac((t + seed * 7.3) / 7.0) * 30.0 - 0.8;
+                    float s = Band(lc.x * 0.8 + lc.y - sweep, 0.1);
+                    col.rgb += s * s * 0.3 * body;
                 }
 
-                // ── STEP 5: Premultiply alpha (required for Blend One OneMinusSrcAlpha) ──
-                col.rgb *= col.a;
+                col.rgb *= col.a;   // premultiply for Blend One OneMinusSrcAlpha
                 return col;
             }
             ENDCG
         }
     }
-
-    // ── URP upgrade path ──────────────────────────────────────────────────────
-    // If using Universal Render Pipeline, replace the Pass above with a
-    // Universal2D pass (add #include "Packages/com.unity.render-pipelines.universal/
-    // Shaders/2D/Include/SpritesSelf-Lit.hlsl") and update the Tags block to include
-    // "LightMode" = "Universal2D". All uniform names and semantics remain identical.
-    // ─────────────────────────────────────────────────────────────────────────
 
     Fallback "Sprites/Default"
 }

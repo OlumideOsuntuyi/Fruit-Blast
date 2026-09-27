@@ -25,12 +25,72 @@ namespace FruitBlast
         public static event Action<IReadOnlyList<Vector2Int>> BeforeGravity;
         /// <summary>The level ended. Show the result panel from this.</summary>
         public static event Action<GameOverInfo> GameOver;
+        /// <summary>
+        /// A cascade pass resolved: how many pieces popped, the score it earned and where.
+        /// Drives combo words and score popups.
+        /// </summary>
+        public static event Action<CascadeInfo> Cascade;
+        /// <summary>The level was won and the leftover moves are being spent as specials.</summary>
+        public static event Action BonusRound;
+        /// <summary>Two specials were swapped into each other (board positions of both).</summary>
+        public static event Action<Vector2Int, Vector2Int> SpecialsCombined;
+        /// <summary>Ice or a chain around a fruit took a hit (position, kind, layers left).</summary>
+        public static event Action<Vector2Int, OverlayKind, int> OverlayHit;
+        /// <summary>A juice stain lost a layer (position, layers left).</summary>
+        public static event Action<Vector2Int, int> FloorCleaned;
+        /// <summary>Jam spread from one cell onto the fruit in another.</summary>
+        public static event Action<Vector2Int, Vector2Int> JamSpread;
+        /// <summary>Streams carried fruit along this turn.</summary>
+        public static event Action StreamsFlowed;
+        /// <summary>A stream washed a fruit off the board (from cell, towards cell).</summary>
+        public static event Action<Vector2Int, Vector2Int> PieceWashed;
+        /// <summary>A player swap was accepted (from, to).</summary>
+        public static event Action<Vector2Int, Vector2Int> SwapAccepted;
+        /// <summary>A player swap was rejected (from, to).</summary>
+        public static event Action<Vector2Int, Vector2Int> SwapRejected;
+        /// <summary>A saved game was stamped back onto the board: rebuild anything drawn from tile state.</summary>
+        public static event Action BoardRestored;
+        public static void RaiseBoardRestored() => BoardRestored?.Invoke();
 
         public static void RaiseLevelStarted(GameData g) => LevelStarted?.Invoke(g);
         public static void RaiseTick(GameData g) => Tick?.Invoke(g);
         public static void RaiseStateChanged(GameData.GameState s) => StateChanged?.Invoke(s);
         public static void RaiseBeforeGravity(IReadOnlyList<Vector2Int> popped) => BeforeGravity?.Invoke(popped);
         public static void RaiseGameOver(GameOverInfo info) => GameOver?.Invoke(info);
+        public static void RaiseCascade(CascadeInfo info) => Cascade?.Invoke(info);
+        public static void RaiseBonusRound() => BonusRound?.Invoke();
+        public static void RaiseSpecialsCombined(Vector2Int a, Vector2Int b) => SpecialsCombined?.Invoke(a, b);
+        public static void RaiseOverlayHit(Vector2Int p, OverlayKind kind, int left) => OverlayHit?.Invoke(p, kind, left);
+        public static void RaiseFloorCleaned(Vector2Int p, int left) => FloorCleaned?.Invoke(p, left);
+        public static void RaiseJamSpread(Vector2Int from, Vector2Int to) => JamSpread?.Invoke(from, to);
+        public static void RaiseStreamsFlowed() => StreamsFlowed?.Invoke();
+        public static void RaisePieceWashed(Vector2Int from, Vector2Int to) => PieceWashed?.Invoke(from, to);
+        public static void RaiseSwapAccepted(Vector2Int a, Vector2Int b) => SwapAccepted?.Invoke(a, b);
+        public static void RaiseSwapRejected(Vector2Int a, Vector2Int b) => SwapRejected?.Invoke(a, b);
+    }
+
+    /// <summary>One resolved cascade pass.</summary>
+    public readonly struct CascadeInfo
+    {
+        /// <summary>1 for the player's own match, 2+ for chain reactions.</summary>
+        public readonly int combo;
+        /// <summary>Pieces popped in this pass.</summary>
+        public readonly int popped;
+        /// <summary>Score gained in this pass.</summary>
+        public readonly int scoreGained;
+        /// <summary>Mean board position (grid units) of the popped pieces.</summary>
+        public readonly Vector2 centroid;
+        /// <summary>Most common item id among the popped pieces (0 if none).</summary>
+        public readonly int dominantId;
+
+        public CascadeInfo(int combo, int popped, int scoreGained, Vector2 centroid, int dominantId)
+        {
+            this.combo = combo;
+            this.popped = popped;
+            this.scoreGained = scoreGained;
+            this.centroid = centroid;
+            this.dominantId = dominantId;
+        }
     }
 
     /// <summary>Immutable result of a finished level.</summary>

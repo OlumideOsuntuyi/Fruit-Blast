@@ -14,14 +14,18 @@ namespace FruitBlast.Data
 
         public (float curveWidth, float duration, Gradient colorGradient) GetTrailInfo(Slot slot)
         {
-            var phaseInfo = phaseTrainInfo.Find(p => p.phase == slot.phase);
+            // phases without their own trail (e.g. Freedom's locked pieces) use the normal one
+            var phaseInfo = phaseTrainInfo.Find(p => p.phase == slot.phase)
+                         ?? phaseTrainInfo.Find(p => p.phase == MatchItem.Phase.normal);
             var idInfo = iDTrailInfos.Find(i => i.id == slot.id);
             Gradient gradient = new Gradient();
+            if (phaseInfo == null || phaseInfo.gradient == null) return (0.5f, 0.2f, gradient);
             var keys = phaseInfo.gradient.colorKeys.Clone() as GradientColorKey[];
             var alphas = phaseInfo.gradient.alphaKeys.Clone() as GradientAlphaKey[];
+            var tint = idInfo != null ? idInfo.color : Color.white;
             for (int i = 0; i < keys.Length; i++)
             {
-                keys[i].color *= idInfo.color;
+                keys[i].color *= tint;
             }
             gradient.SetKeys(keys, alphas);
             return (phaseInfo.curveWidth, phaseInfo.duration, gradient);

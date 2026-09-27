@@ -637,20 +637,14 @@ namespace FruitBlast
                                 px[b * tw + a] = col;
                 }
 
-            // ── Pass 2b : Convex/concave rounding on hole interior corners ────
+            // ── Pass 2b : Rounded hole corners ─────────────────────────────────
             //
-            // For each inactive (hole) cell, check all four diagonal directions.
-            // When exactly two orthogonal neighbours of the hole are active (the
-            // "inner corner" case), we paint a concave quarter-disc (filled with
-            // the outline colour when showOutline is on, else transparent) and a
-            // small convex arc on the adjacent active cells to produce a smooth
-            // join rather than a hard notch.
-            //
-            // Concave corner  = the quarter-disc that fills the notch inside the
-            //                   hole so the boundary curves inward.
-            // Convex corner   = already handled by CornerFlags / Inside for the
-            //                   active cell itself; here we round the active cell's
-            //                   corner that pokes into the hole so it is smoothed.
+            // A hole corner where both orthogonal neighbours are active is a concave
+            // corner of the board. It gets a fillet: the part of an r x r square in the
+            // hole's corner that lies outside the circle of radius r centred r inside
+            // the hole, painted with the neighbours' colours, so the hole reads as a
+            // rounded rectangle. (Each corner is judged from the hole cell that owns it,
+            // so the inside of a 2x2 or larger hole stays empty.)
 
             if (r > 0f)
             {
@@ -664,37 +658,18 @@ namespace FruitBlast
                         bool ad = IsActive(hx, hy - 1);
                         bool au = IsActive(hx, hy + 1);
 
-                        // Bottom-left inner corner of hole: right neighbour and top neighbour active.
-                        if (ar && au)
-                            PaintConcaveCorner(px, tw, th,
-                                hx * slotSize, hy * slotSize,           // corner pixel origin (BL of hole)
-                                hx * slotSize, hy * slotSize,           // disc centre = same corner
-                                +1, +1, r,                              // direction into active area
-                                SlotColor(hx + 1, hy), SlotColor(hx, hy + 1));
-
-                        // Bottom-right inner corner: left neighbour and top neighbour active.
-                        if (al && au)
-                            PaintConcaveCorner(px, tw, th,
-                                (hx + 1) * slotSize, hy * slotSize,
-                                (hx + 1) * slotSize, hy * slotSize,
-                                -1, +1, r,
-                                SlotColor(hx - 1, hy), SlotColor(hx, hy + 1));
-
-                        // Top-left inner corner: right neighbour and bottom neighbour active.
-                        if (ar && ad)
-                            PaintConcaveCorner(px, tw, th,
-                                hx * slotSize, (hy + 1) * slotSize,
-                                hx * slotSize, (hy + 1) * slotSize,
-                                +1, -1, r,
-                                SlotColor(hx + 1, hy), SlotColor(hx, hy - 1));
-
-                        // Top-right inner corner: left neighbour and bottom neighbour active.
                         if (al && ad)
-                            PaintConcaveCorner(px, tw, th,
-                                (hx + 1) * slotSize, (hy + 1) * slotSize,
-                                (hx + 1) * slotSize, (hy + 1) * slotSize,
-                                -1, -1, r,
-                                SlotColor(hx - 1, hy), SlotColor(hx, hy - 1));
+                            PaintHoleFillet(px, tw, th, hx * slotSize, hy * slotSize, +1, +1, r,
+                                            SlotColor(hx - 1, hy), SlotColor(hx, hy - 1));
+                        if (ar && ad)
+                            PaintHoleFillet(px, tw, th, (hx + 1) * slotSize, hy * slotSize, -1, +1, r,
+                                            SlotColor(hx + 1, hy), SlotColor(hx, hy - 1));
+                        if (al && au)
+                            PaintHoleFillet(px, tw, th, hx * slotSize, (hy + 1) * slotSize, +1, -1, r,
+                                            SlotColor(hx - 1, hy), SlotColor(hx, hy + 1));
+                        if (ar && au)
+                            PaintHoleFillet(px, tw, th, (hx + 1) * slotSize, (hy + 1) * slotSize, -1, -1, r,
+                                            SlotColor(hx + 1, hy), SlotColor(hx, hy + 1));
                     }
             }
 
@@ -773,82 +748,32 @@ namespace FruitBlast
         Color SlotColor(int x, int y) => ((x + y) & 1) == 0 ? slotColorA : slotColorB;
 
         /// <summary>
-        /// Paints a concave (inward-curving) quarter-disc at an inner corner of a hole.
-        /// <para>
-        /// The disc centre is at (<paramref name="acx"/>, <paramref name="acy"/>).
-        /// <paramref name="dx"/> / <paramref name="dy"/> point from the hole corner
-        /// into the active region (+1 or -1 per axis).
-        /// Pixels within radius <paramref name="r"/> of the centre that lie in the
-        /// quadrant opposite to (dx, dy) — i.e., inside the hole — are filled with
-        /// a blend of the two adjacent active cell colours, creating a smooth concave arc.
-        /// </para>
+        /// Rounds a hole's corner at (<paramref name="cx"/>, <paramref name="cy"/>).
+        /// <paramref name="dx"/> / <paramref name="dy"/> point from that corner into the hole.
+        /// Pixels of the r x r corner square that lie outside the circle of radius
+        /// <paramref name="r"/> centred r inside the hole are filled with the two neighbouring
+        /// slot colours; with the outside outline on, the arc itself is outlined.
         /// </summary>
-        void PaintConcaveCorner(Color[] px, int tw, int th,
-                                float originX, float originY,
-                                float acx, float acy,
-                                int dx, int dy, float r,
-                                Color colorH, Color colorV)
+        void PaintHoleFillet(Color[] px, int tw, int th, float cx, float cy, int dx, int dy, float r,
+                             Color colorH, Color colorV)
         {
             if (r <= 0f) return;
-
-            // Scan the square bounding the quarter-disc on the hole side.
-            int aMin = dx > 0
-                ? Mathf.Max(0, Mathf.FloorToInt(acx - r))
-                : Mathf.Max(0, Mathf.FloorToInt(acx));
-            int aMax = dx > 0
-                ? Mathf.Min(tw, Mathf.CeilToInt(acx))
-                : Mathf.Min(tw, Mathf.CeilToInt(acx + r));
-            int bMin = dy > 0
-                ? Mathf.Max(0, Mathf.FloorToInt(acy - r))
-                : Mathf.Max(0, Mathf.FloorToInt(acy));
-            int bMax = dy > 0
-                ? Mathf.Min(th, Mathf.CeilToInt(acy))
-                : Mathf.Min(th, Mathf.CeilToInt(acy + r));
-
-            // Mixed colour for the concave fill: average of the two adjacent slot colours.
-            Color fillColor = new Color(
-                (colorH.r + colorV.r) * 0.5f,
-                (colorH.g + colorV.g) * 0.5f,
-                (colorH.b + colorV.b) * 0.5f,
-                (colorH.a + colorV.a) * 0.5f);
-
+            Color fill = (colorH + colorV) * 0.5f;
+            float ocx = cx + dx * r, ocy = cy + dy * r;          // centre of the rounding circle
+            bool outline = showOutline && outlineWidth > 0 && outlineMode == OutlineMode.Outside;
+            float ri = outline ? Mathf.Max(0f, r - outlineWidth) : r;
+            int aMin = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(cx, ocx)));
+            int aMax = Mathf.Min(tw, Mathf.CeilToInt(Mathf.Max(cx, ocx)));
+            int bMin = Mathf.Max(0, Mathf.FloorToInt(Mathf.Min(cy, ocy)));
+            int bMax = Mathf.Min(th, Mathf.CeilToInt(Mathf.Max(cy, ocy)));
             for (int a = aMin; a < aMax; a++)
                 for (int b = bMin; b < bMax; b++)
                 {
-                    float ddx = a + .5f - acx;
-                    float ddy = b + .5f - acy;
-                    // Paint pixels within the arc radius (circular inward curve).
-                    if (ddx * ddx + ddy * ddy <= r * r)
-                        px[b * tw + a] = fillColor;
+                    float ddx = a + .5f - ocx, ddy = b + .5f - ocy;
+                    float d2 = ddx * ddx + ddy * ddy;
+                    if (d2 > r * r) px[b * tw + a] = fill;
+                    else if (outline && d2 >= ri * ri) px[b * tw + a] = outlineColor;
                 }
-
-            // If the outside outline is enabled, also draw the outline arc
-            // along the curved boundary so the outline follows the concave curve.
-            if (showOutline && outlineWidth > 0 && outlineMode == OutlineMode.Outside)
-            {
-                float ro = r; // outer edge of outline arc
-                float ri = Mathf.Max(0f, r - outlineWidth); // inner edge
-
-                // Expand scan slightly for the outline band.
-                int oaMin = Mathf.Max(0, Mathf.FloorToInt(acx - ro - 1));
-                int oaMax = Mathf.Min(tw, Mathf.CeilToInt(acx + ro + 1));
-                int obMin = Mathf.Max(0, Mathf.FloorToInt(acy - ro - 1));
-                int obMax = Mathf.Min(th, Mathf.CeilToInt(acy + ro + 1));
-
-                for (int a = oaMin; a < oaMax; a++)
-                    for (int b = obMin; b < obMax; b++)
-                    {
-                        float ddx = a + .5f - acx;
-                        float ddy = b + .5f - acy;
-                        float dist2 = ddx * ddx + ddy * ddy;
-                        // Pixel is in the outline band of the concave arc,
-                        // on the hole side of the corner.
-                        bool inHoleSide = (dx > 0 ? ddx <= 0f : ddx >= 0f)
-                                       && (dy > 0 ? ddy <= 0f : ddy >= 0f);
-                        if (inHoleSide && dist2 >= ri * ri && dist2 <= ro * ro)
-                            px[b * tw + a] = outlineColor;
-                    }
-            }
         }
 
         void ClearCornerArc(Color[] px, int tw, int th,

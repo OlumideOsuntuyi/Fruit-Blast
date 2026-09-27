@@ -28,6 +28,21 @@ namespace FruitBlast
         /// </summary>
         public int lockLevel = 0;
 
+        /// <summary><see cref="OverlayKind"/> wrapped around this fruit (ice / chain).</summary>
+        public int overlay;
+        /// <summary>Layers of <see cref="overlay"/> left. 0 = free.</summary>
+        public int overlayHp;
+
+        /// <summary>Frozen in ice: can't move or match until the ice is gone.</summary>
+        public bool IsFrozen => overlay == (int)OverlayKind.Ice && overlayHp > 0;
+        /// <summary>Held by chains: can't move, but can still match.</summary>
+        public bool IsChained => overlay == (int)OverlayKind.Chain && overlayHp > 0;
+        public bool HasOverlay => overlay != 0 && overlayHp > 0;
+        /// <summary>Can this fruit be swapped, fall, shuffle or ride a stream?</summary>
+        public bool IsMovable => id > 0 && !HasOverlay;
+        /// <summary>Can this fruit take part in a colour match? (Not while frozen, or locked in Freedom mode.)</summary>
+        public bool CanMatch => id > 0 && !IsFrozen && !IsFreedomLocked;
+
         public CellSlotItem display => MatchBoard.Instance.board.boardItems[pos.x, pos.y];
 
         public Slot(int id, MatchItem.Phase phase, Vector2Int pos)
@@ -52,8 +67,13 @@ namespace FruitBlast
         /// <summary>True when this tile is a freedom special that hasn't been released yet.</summary>
         public bool IsFreedomLocked => phase is MatchItem.Phase.locked && lockLevel > 0;
 
-        public void Break()
+        /// <summary>
+        /// Chips one layer off an obstacle. <paramref name="fromSpecial"/> marks hits from striped,
+        /// bomb or fish specials — the only thing that can crack stone.
+        /// </summary>
+        public void Break(bool fromSpecial = false)
         {
+            if (!fromSpecial && ObstacleRules.NeedsSpecial(id)) return;
             if (IsBreakable() && lastBrokenAtMove != MatchBoard.Instance._info.MovesLeft)
             {
                 lastBrokenAtMove = MatchBoard.Instance._info.MovesLeft;
@@ -79,10 +99,13 @@ namespace FruitBlast
                 justMadeSpecial = justMadeSpecial,
                 producedSpecial = producedSpecial,
                 brokenTimes = brokenTimes,
-                lockLevel = lockLevel
+                lockLevel = lockLevel,
+                lastBrokenAtMove = lastBrokenAtMove,
+                overlay = overlay,
+                overlayHp = overlayHp
             };
         }
 
-        public string Log() => $"ID: {id} - Phase: {phase} - Position: {pos} - Lock: {lockLevel}";
+        public string Log() => $"ID: {id} - Phase: {phase} - Position: {pos} - Lock: {lockLevel} - Overlay: {(OverlayKind)overlay}x{overlayHp}";
     }
 }

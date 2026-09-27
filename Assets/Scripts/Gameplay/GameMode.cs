@@ -18,6 +18,14 @@ namespace FruitBlast
         /// <summary>Release X locked special tiles by breaking pieces next to them.</summary>
         Freedom,
         /// <summary>Fill X slots with flowing liquid (non-item target).</summary>
-        Liquid
+        Liquid,
+        /// <summary>Thaw every frozen fruit (break all the ice).</summary>
+        Thaw,
+        /// <summary>Break every chain.</summary>
+        Unchain,
+        /// <summary>Wash away every juice stain by matching on top of it.</summary>
+        Clean,
+        /// <summary>Clear every blocker (honey, crates, stone, jam).</summary>
+        Demolish
     }
 }

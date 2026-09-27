@@ -8,17 +8,15 @@
 //  2. Assign the icon SpriteRenderer in the Inspector (or leave null — it will be
 //     found automatically from children on Awake).
 //  3. Assign the FruitBlast/CellSlotItem shader material to the icon.
-//  4. Add ONE line at the very end of CellSlotItem.Set(Slot):
-//
-//       GetComponent<CellSlotItemStateController>()?.Refresh();
-//
-//     That's the only required change to CellSlotItem.
+//  4. CellSlotItem.Set(Slot) calls Refresh() at its end, so phase and sprite
+//     changes (specials forming, targets, shuffles) always reach the shader.
 //
 //  DESIGN NOTES
 //  ────────────
 //  • All animation runs on the GPU via _Time — no per-frame CPU uploads.
-//  • Properties are written once per phase change using MaterialPropertyBlock,
-//    so tiles share the same Material instance (zero extra draw calls / batching).
+//  • Properties are written once per phase/sprite change using MaterialPropertyBlock,
+//    so tiles share the same Material instance. (A property block does stop Unity
+//    batching the tiles together; see the FruitArt README for the batching notes.)
 //  • The sway offset is randomised per-tile on Awake, making every tile on the
 //    board sway independently (no synchronised "wave" effect).
 //  • Bounds are expanded slightly for phases that use outline or UV-warp effects
@@ -96,13 +94,15 @@ namespace FruitBlast
         static readonly int SID_SwayAmount     = Shader.PropertyToID("_SwayAmount");
         static readonly int SID_SwaySpeed      = Shader.PropertyToID("_SwaySpeed");
         static readonly int SID_SwayOffset     = Shader.PropertyToID("_SwayOffset");
+        static readonly int SID_SpriteUV       = Shader.PropertyToID("_SpriteUV");
 
         // ── Runtime ──────────────────────────────────────────────────────────────
         CellSlotItem         item;
         MaterialPropertyBlock mpb;
 
-        // Tracks last-pushed phase so we only re-upload when something changes
+        // Tracks last-pushed phase / sprite so we only re-upload when something changes
         MatchItem.Phase       lastPhase = (MatchItem.Phase)(-1);
+        Sprite                lastSprite;
 
         // The scale CellSlotItem set on the icon BEFORE we apply our expansion
         Vector3               iconBaseLocalScale = Vector3.one;
@@ -159,10 +159,12 @@ namespace FruitBlast
             // so our bounds expansion is layered on top of it, not instead of it.
             iconBaseLocalScale = icon.transform.localScale;
 
-            // Only re-push if something actually changed
+            // Only re-push if something actually changed (a shuffle can swap the sprite
+            // without changing the phase, so the sprite is tracked too)
             bool outlineChanged = false;    // set to true if you cache outline state too
-            if (phase == lastPhase && !outlineChanged) return;
+            if (phase == lastPhase && icon.sprite == lastSprite && !outlineChanged) return;
             lastPhase = phase;
+            lastSprite = icon.sprite;
 
             PushShaderProperties(phase);
             UpdateBounds(phase);
@@ -202,14 +204,35 @@ namespace FruitBlast
             mpb.SetFloat(SID_SwayAmount,     swayAmount);
             mpb.SetFloat(SID_SwaySpeed,      swaySpeed);
             mpb.SetFloat(SID_SwayOffset,     swayOffset);
+            mpb.SetVector(SID_SpriteUV,      SpriteUVRect(icon.sprite));
 
             icon.SetPropertyBlock(mpb);
         }
 
         /// <summary>
+        /// (uvMin.x, uvMin.y, 1/uvSize.x, 1/uvSize.y) of the sprite inside its texture, so the
+        /// shader can work in 0..1 coordinates local to this tile's art.
+        /// </summary>
+        static Vector4 SpriteUVRect(Sprite sp)
+        {
+            if (sp == null || sp.texture == null) return Vector4.zero;
+            if (!sp.packed || sp.packingMode == SpritePackingMode.Rectangle)
+            {
+                Rect r = sp.textureRect;
+                float w = sp.texture.width, h = sp.texture.height;
+                return new Vector4(r.x / w, r.y / h, w / Mathf.Max(1f, r.width), h / Mathf.Max(1f, r.height));
+            }
+            // tightly packed atlas sprite: fall back to the bounds of its mesh UVs
+            var uv = sp.uv;
+            Vector2 min = uv[0], max = uv[0];
+            for (int i = 1; i < uv.Length; i++) { min = Vector2.Min(min, uv[i]); max = Vector2.Max(max, uv[i]); }
+            Vector2 size = Vector2.Max(max - min, new Vector2(1e-5f, 1e-5f));
+            return new Vector4(min.x, min.y, 1f / size.x, 1f / size.y);
+        }
+
+        /// <summary>
         /// Maps <see cref="MatchItem.Phase"/> to the integer the shader expects.
-        /// Phases after <c>colorbomb</c> (target, locked, breakable_*) map to 0
-        /// (normal) — the shader ignores them as requested.
+        /// Target and locked get their own looks (6, 7); breakable_* map to 0 (normal).
         /// </summary>
         static float PhaseIndex(MatchItem.Phase p) => p switch
         {
@@ -219,7 +242,9 @@ namespace FruitBlast
             MatchItem.Phase.bomb              => 3f,
             MatchItem.Phase.search            => 4f,
             MatchItem.Phase.colorbomb         => 5f,
-            _                                 => 0f   // target / locked / breakable_x
+            MatchItem.Phase.target            => 6f,
+            MatchItem.Phase.locked            => 7f,
+            _                                 => 0f   // breakable_x
         };
 
         // ── Bounds expansion ──────────────────────────────────────────────────────
@@ -260,65 +285,58 @@ namespace FruitBlast
             // Hand off the animation to BombIconPop — it lives on the icon GameObject
             // and is fully self-contained, so it keeps running after this component
             // (and its parent) are destroyed.
-            // var anim = icon.gameObject.AddComponent<BombIconPop>();
-            //anim.Play(bombPopPeakScale, bombPopDuration);
-            Destroy(gameObject, .5f);
+            var anim = icon.gameObject.AddComponent<BombIconPop>();
+            anim.Play(bombPopPeakScale, bombPopDuration);
+            //Destroy(icon, .5f);
 
             // Null the reference so UpdateBounds / Refresh don't touch the detached icon.
             icon = null;
         }
     }
 
-    // ─────────────────────────────────────────────────────────────────────────────
-    //  BombIconPop  (internal — lives in the same file / assembly)
-    //
-    //  Self-contained explosion animation for a detached icon sprite.
-    //  Added dynamically by CellSlotItemStateController; destroys the entire
-    //  icon GameObject when the animation completes.
-    // ─────────────────────────────────────────────────────────────────────────────
-
     [DisallowMultipleComponent]
     internal sealed class BombIconPop : MonoBehaviour
     {
-        /// <summary>Start the explosion. Call once immediately after AddComponent.</summary>
-        /// <param name="peakScale">Scale multiplier at the apex (e.g. 2.1).</param>
-        /// <param name="duration">Total animation duration in seconds.</param>
         public void Play(float peakScale, float duration)
             => StartCoroutine(Animate(peakScale, duration));
 
         IEnumerator Animate(float peakScale, float duration)
         {
-            Vector3 startScale = Vector3.ClampMagnitude(transform.localScale, 1);
+            // Read scale directly — ClampMagnitude treats scale as a vector magnitude
+            // which is semantically wrong and can silently squash non-uniform scales.
+            Vector3 startScale = transform.localScale;
 
-            // ── Phase 1: Explode outward (30 % of duration) ─────────────────
+            // ── Phase 1: Explode outward (30 % of duration) ──────────────────────
             float expandDur = duration * 0.30f;
             float t = 0f;
             while (t < expandDur)
             {
                 t += Time.deltaTime;
-                float n = t / Mathf.Max(expandDur, float.Epsilon);
-                // Fast ease-out: punchy start, settles at peak
+                // Clamp01 prevents n > 1 on the overshoot frame.
+                // Without this, (1 - n) goes negative and Mathf.Pow returns NaN
+                // for fractional exponents, poisoning the scale vector.
+                float n = Mathf.Clamp01(t / Mathf.Max(expandDur, float.Epsilon));
                 float s = 1f + (peakScale - 1f) * (1f - Mathf.Pow(1f - n, 2.2f));
                 transform.localScale = startScale * s;
                 yield return null;
             }
 
-            // ── Phase 2: Collapse inward (70 % of duration) ──────────────────
+            // ── Phase 2: Collapse inward (70 % of duration) ──────────────────────
             float collapseDur = duration * 0.70f;
             Vector3 peakScaleVec = startScale * peakScale;
             t = 0f;
             while (t < collapseDur)
             {
                 t += Time.deltaTime;
-                float n = t / collapseDur;
-                // Power-law decay — quick initial shrink, brief linger near zero
+                // Same Clamp01 fix — fractional Pow of a negative base is NaN in C#.
+                float n = Mathf.Clamp01(t / Mathf.Max(collapseDur, float.Epsilon));
                 float s = Mathf.Pow(1f - n, 0.65f);
-                transform.localScale = peakScaleVec * Mathf.Max(s, 0f);
+                transform.localScale = peakScaleVec * s;
                 yield return null;
             }
 
-            // Destroy the icon's entire GameObject (SpriteRenderer + this component)
             Destroy(gameObject);
         }
     }
+
 }

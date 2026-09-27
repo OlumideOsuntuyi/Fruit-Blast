@@ -128,7 +128,39 @@ public class BoardInfo
             public SlotType Type => type;
             public SlotType type = SlotType.normal;
 
+            // ── Tile features (v2). Zero means "nothing", so every older board behaves as before. ──
+            /// <summary><see cref="FruitBlast.ObstacleKind"/> for twoBreak cells (0 = legacy honey).</summary>
+            [System.Runtime.Serialization.OptionalField] public byte obstacle;
+            /// <summary>Obstacle hit points, 1..3 (0 = kind default).</summary>
+            [System.Runtime.Serialization.OptionalField] public byte obstacleHp;
+            /// <summary><see cref="FruitBlast.OverlayKind"/> wrapped around the opening fruit.</summary>
+            [System.Runtime.Serialization.OptionalField] public byte overlay;
+            [System.Runtime.Serialization.OptionalField] public byte overlayHp;
+            /// <summary><see cref="FruitBlast.FloorKind"/> stain under the fruit.</summary>
+            [System.Runtime.Serialization.OptionalField] public byte floor;
+            [System.Runtime.Serialization.OptionalField] public byte floorHp;
+            /// <summary><see cref="FruitBlast.TileDir"/> gravity for this cell (None = level gravity).</summary>
+            [System.Runtime.Serialization.OptionalField] public byte gravity;
+            /// <summary><see cref="FruitBlast.TileDir"/> of the stream flowing through this cell (None = dry).</summary>
+            [System.Runtime.Serialization.OptionalField] public byte current;
+            /// <summary>New fruit enters the board here.</summary>
+            [System.Runtime.Serialization.OptionalField] public bool spawner;
+            /// <summary>Preset fruit id for the opening board (0 = random).</summary>
+            [System.Runtime.Serialization.OptionalField] public sbyte piece;
+
             public Column(SlotType type) => this.type = type;
+
+            public FruitBlast.ObstacleKind Obstacle =>
+                type == SlotType.twoBreak
+                    ? (obstacle == 0 ? FruitBlast.ObstacleKind.Honey : (FruitBlast.ObstacleKind)obstacle)
+                    : FruitBlast.ObstacleKind.None;
+
+            public FruitBlast.TileDir Gravity => (FruitBlast.TileDir)gravity;
+            public FruitBlast.TileDir Current => (FruitBlast.TileDir)current;
+            public FruitBlast.OverlayKind Overlay => (FruitBlast.OverlayKind)overlay;
+            public FruitBlast.FloorKind Floor => (FruitBlast.FloorKind)floor;
+
+            public bool IsHole => type == SlotType.empty || type == SlotType.permanent;
         }
     }
 }

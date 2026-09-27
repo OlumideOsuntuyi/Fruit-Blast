@@ -90,7 +90,7 @@ namespace FruitBlast
                         liquid = new LiquidSystem(info);
                         liquid.Initialize();
                         ActiveLiquid = liquid;
-                        LiquidReady?.Invoke(liquid, BoardGroup.Instance.boards[info.data.board].Size, info.data.gravity);
+                        LiquidReady?.Invoke(liquid, info.data.boardInfo.Size, info.data.gravity);
                         break;
                     }
             }

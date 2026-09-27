@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using FruitBlast;
 using FruitBlast.Background;
 using FruitBlast.Effects;
+using FruitBlast.FX;
 using FruitBlast.Player;
 using FruitBlast.Prefab;
 
@@ -33,6 +34,29 @@ public class MatchBoard : Singleton<MatchBoard>
     public static readonly List<MatchItem.Phase> breakablePhases = new() { MatchItem.Phase.breakable_1, MatchItem.Phase.breakable_2, MatchItem.Phase.breakable_3 };
     public static readonly List<MatchItem.Phase> specials = new() { MatchItem.Phase.verticalStriped, MatchItem.Phase.horizontalStriped, MatchItem.Phase.bomb, MatchItem.Phase.colorbomb, MatchItem.Phase.breakable_2, MatchItem.Phase.breakable_1 };
     public GameData _info => info;
+    public enum BombShape { Square, Cross, Diamond }
+
+    // Per-level tile systems: gravity with spawners, and the end-of-turn streams / jam.
+    GravityResolver gravity;
+    TurnEffects turn;
+    bool turnPending;
+    readonly HashSet<Vector2Int> iceChippedThisPass = new();
+
+    /// <summary>End-of-turn effects for the running level (streams, jam).</summary>
+    public TurnEffects Turn => turn;
+
+    /// <summary>HUD icon for the level objective: the target fruit, or the tile the mode is about.</summary>
+    public static Sprite ObjectiveIcon(LevelInfo level)
+    {
+        var tile = TileArt.ObjectiveIcon(level.mode);
+        if (tile != null) return tile;
+        if (Gameplay.items.TryGetValue(level.targetType, out var item))
+        {
+            var target = item.phases.Find(p => p.phase == MatchItem.Phase.target);
+            if (target != null) return target.icon;
+        }
+        return null;
+    }
 
     // ── Startup ───────────────────────────────────────────────────────────────
 
@@ -49,11 +73,18 @@ public class MatchBoard : Singleton<MatchBoard>
         popping = false;
         this.info = info;
         this.info.state = GameData.GameState.beginning;
+        gravity = new GravityResolver(this);
+        turn = new TurnEffects(this);
+        turnPending = false;
+        // runtime-only helpers (never serialized into the scene)
+        if (GetComponent<BoardFeedback>() == null) gameObject.AddComponent<BoardFeedback>().hideFlags = HideFlags.DontSave;
+        if (GetComponent<BoardTilesView>() == null) gameObject.AddComponent<BoardTilesView>().hideFlags = HideFlags.DontSave;
+        tapSelected = NoCell;
+        pressedCell = NoCell;
         board = new(info);
         board.Start();
         await CheckMatches();
-        UI.targetItem.sprite = Gameplay.items[info.data.targetType]
-            .phases.Find(p => p.phase == MatchItem.Phase.target).icon;
+        UI.targetItem.sprite = ObjectiveIcon(info.data);
         CreateBoard();
         int changedAmount = await board.ChangeTarget(info.data.targetType,
                                                       info.data.targetTypeAmount);
@@ -118,6 +149,7 @@ public class MatchBoard : Singleton<MatchBoard>
     {
         const int delay = 300;
         info.state = GameData.GameState.using_last_moves;
+        GameEvents.RaiseBonusRound();
         List<Slot> slots = new();
         foreach (var slo in board.board)
             if (slo.phase == MatchItem.Phase.normal && slo.id > 0)
@@ -158,51 +190,132 @@ public class MatchBoard : Singleton<MatchBoard>
 
     // ── Input ─────────────────────────────────────────────────────────────────
 
+    static readonly Vector2Int NoCell = Vector2Int.one * -100;
+    Vector2Int pressedCell = NoCell;
+    Vector2Int tapSelected = NoCell;
+    bool pressSwiped;
+
+    /// <summary>The fruit picked by a tap, waiting for a tap on a neighbour (NoCell when none).</summary>
+    public Vector2Int TapSelection => tapSelected;
+
+    /// <summary>
+    /// Unified touch / mouse input. Swipe a fruit to swap it, or tap one and then tap a
+    /// neighbour. A swipe only counts once the pointer travels ~30% of a cell, so taps no
+    /// longer turn into accidental swaps.
+    /// </summary>
     void HandleInput()
     {
-        if (Input.touchCount == 1)
+        Vector2 pos;
+        bool down, up, held;
+        if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
-            if (touch.phase is TouchPhase.Began)
-            {
-                selected = Vector2Int.one * -100;
-                Ray ray = Camera.main.ScreenPointToRay(touch.position);
-                RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction,
-                    Mathf.Infinity, UI.layerMask);
-                if (hit.collider)
-                {
-                    CellSlotItem match = hit.collider.gameObject.GetComponentInParent<CellSlotItem>();
-                    if (match) { selected = match.Position; startPos = touch.position; }
-                }
-            }
-            else if (board.IsSlot(selected))
-            {
-                var endPos = selected + GetDirection();
-                if (selected != endPos && board.IsSlot(endPos))
-                { Swipe(); selected = Vector2Int.one * -100; }
-            }
+            pos = touch.position;
+            down = touch.phase is TouchPhase.Began;
+            up = touch.phase is TouchPhase.Ended or TouchPhase.Canceled;
+            held = !down && !up;
         }
         else if (Input.mousePresent)
         {
-            if (Input.GetMouseButtonDown(0))
+            pos = Input.mousePosition;
+            down = Input.GetMouseButtonDown(0);
+            up = Input.GetMouseButtonUp(0);
+            held = !down && Input.GetMouseButton(0);
+        }
+        else return;
+
+        if (down)
+        {
+            pressedCell = PickCell(pos);
+            selected = pressedCell;
+            startPos = pos;
+            pressSwiped = false;
+            if (pressedCell != NoCell) BoardInput.RaisePressed(pressedCell);
+        }
+        else if (held && pressedCell != NoCell && !pressSwiped)
+        {
+            var dir = SwipeDirection(pos - startPos);
+            if (dir != Vector2Int.zero)
             {
-                selected = Vector2Int.one * -100;
-                Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-                RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction,
-                    Mathf.Infinity, UI.layerMask);
-                if (hit.collider)
-                {
-                    CellSlotItem match = hit.collider.gameObject.GetComponentInParent<CellSlotItem>();
-                    if (match) { selected = match.Position; startPos = Input.mousePosition; }
-                }
-            }
-            else if (board.IsSlot(selected))
-            {
-                var endPos = selected + GetDirection();
-                if (selected != endPos && board.IsSlot(endPos))
-                { Swipe(); selected = Vector2Int.one * -100; }
+                pressSwiped = true;
+                BoardInput.RaiseReleased(pressedCell);
+                SetTapSelection(NoCell);
+                var target = pressedCell + dir;
+                if (board.IsInBoard(target)) _ = TrySwap(pressedCell, target);
             }
         }
+        else if (up)
+        {
+            if (pressedCell != NoCell)
+            {
+                BoardInput.RaiseReleased(pressedCell);
+                if (!pressSwiped) OnTap(pressedCell);
+            }
+            pressedCell = NoCell;
+            selected = NoCell;
+        }
+    }
+
+    Vector2Int PickCell(Vector2 screen)
+    {
+        var cam = Camera.main;
+        if (cam == null) return NoCell;
+        Ray ray = cam.ScreenPointToRay(screen);
+        RaycastHit2D hit = Physics2D.Raycast(ray.origin, ray.direction, Mathf.Infinity, UI.layerMask);
+        if (!hit.collider) return NoCell;
+        var t = hit.collider.transform.parent != null ? hit.collider.transform.parent : hit.collider.transform;
+        CellSlotItem match = t.GetComponentInParent<CellSlotItem>();
+        return match && !match.popped ? match.Position : NoCell;
+    }
+
+    Vector2Int SwipeDirection(Vector2 delta)
+    {
+        if (delta.magnitude < SwipeThresholdPixels()) return Vector2Int.zero;
+        return Mathf.Abs(delta.x) > Mathf.Abs(delta.y)
+            ? (delta.x > 0 ? Vector2Int.right : Vector2Int.left)
+            : (delta.y > 0 ? Vector2Int.up : Vector2Int.down);
+    }
+
+    float SwipeThresholdPixels()
+    {
+        var cam = Camera.main;
+        if (cam == null || UI.content == null) return 20f;
+        Vector3 a = cam.WorldToScreenPoint(UI.content.TransformPoint(GetPosition(Vector2.zero)));
+        Vector3 b = cam.WorldToScreenPoint(UI.content.TransformPoint(GetPosition(Vector2.right)));
+        return Mathf.Clamp(Vector2.Distance(a, b) * 0.3f, 14f, 90f);
+    }
+
+    void OnTap(Vector2Int cell)
+    {
+        if (tapSelected == NoCell)
+        {
+            if (board.CanSwapCell(cell)) SetTapSelection(cell);
+            else BoardInput.RaiseDenied(cell);
+            return;
+        }
+        if (cell == tapSelected)
+        {
+            SetTapSelection(NoCell);
+            return;
+        }
+        var d = cell - tapSelected;
+        if (Mathf.Abs(d.x) + Mathf.Abs(d.y) == 1)
+        {
+            var from = tapSelected;
+            SetTapSelection(NoCell);
+            _ = TrySwap(from, cell);
+        }
+        else
+        {
+            SetTapSelection(board.CanSwapCell(cell) ? cell : NoCell);
+        }
+    }
+
+    void SetTapSelection(Vector2Int cell)
+    {
+        if (tapSelected == cell) return;
+        tapSelected = cell;
+        BoardInput.RaiseSelectionChanged(cell);
     }
 
     private async void Update()
@@ -210,7 +323,7 @@ public class MatchBoard : Singleton<MatchBoard>
         if (info.state is GameData.GameState.running && !popping)
         {
             HandleInput();
-            if (info.ObjectiveProgress() >= info.ObjectiveGoal())
+            if (info.ObjectiveProgress() >= 1)
             {
                 info.state = GameData.GameState.target_reached;
             }
@@ -235,6 +348,8 @@ public class MatchBoard : Singleton<MatchBoard>
     bool CanSwitch(Vector2Int selected, Vector2Int target)
     {
         if (!IsBoardSwitch(selected, target)) return false;
+        // blockers, empty cells, frozen and chained fruit can't be swapped
+        if (!board.CanSwapCell(selected) || !board.CanSwapCell(target)) return false;
         if (board.Get(selected).phase is not (MatchItem.Phase.normal or MatchItem.Phase.target)
          || board.Get(target).phase is not (MatchItem.Phase.normal or MatchItem.Phase.target))
         {
@@ -249,12 +364,14 @@ public class MatchBoard : Singleton<MatchBoard>
 
     bool IsBoardSwitch(Vector2Int a, Vector2Int b) => IsInBoard(b) && IsInBoard(a);
 
-    async void Swipe()
+    /// <summary>Legacy entry point: swap the pressed fruit in the pointer's drag direction.</summary>
+    async void Swipe() => await TrySwap(selected, selected + GetDirection());
+
+    /// <summary>Attempts a player swap between two neighbouring cells.</summary>
+    async Task TrySwap(Vector2Int selected, Vector2Int endPos)
     {
         if (info.state is not GameData.GameState.running) return;
 
-        var direction = GetDirection();
-        var endPos = selected + direction;
         bool canSwitch = CanSwitch(selected, endPos);
         bool isInBoard = IsBoardSwitch(selected, endPos);
         List<MatchItem.Phase> combinePhases = new()
@@ -263,6 +380,8 @@ public class MatchBoard : Singleton<MatchBoard>
         if (canSwitch)
         {
             info.UseMove();
+            turnPending = true;
+            GameEvents.RaiseSwapAccepted(selected, endPos);
             var sel = board.Get(selected);
             var tar = board.Get(endPos);
 
@@ -270,11 +389,13 @@ public class MatchBoard : Singleton<MatchBoard>
             {
                 queuedPops.Add(selected);
                 queuedPops.Add(endPos);
+                GameEvents.RaiseSpecialsCombined(selected, endPos);
             }
             else if (sel.phase is MatchItem.Phase.colorbomb || tar.phase is MatchItem.Phase.colorbomb)
             {
                 if (sel.phase == tar.phase)
                 {
+                    GameEvents.RaiseSpecialsCombined(selected, endPos);
                     sel.phase = MatchItem.Phase.normal;
                     tar.phase = MatchItem.Phase.normal;
                     foreach (var slot in board.board) queuedPops.Add(slot.pos);
@@ -293,20 +414,36 @@ public class MatchBoard : Singleton<MatchBoard>
         else if (isInBoard)
         {
             SwapSlotsFail(selected, endPos);
+            GameEvents.RaiseSwapRejected(selected, endPos);
             matchFound = board.CheckMatchAvaliable();
             if (!matchFound) { board.Shuffle(); await CheckMatches(); }
         }
         audioControl.Switch(canSwitch);
     }
 
-    void SwapSlots(Vector2Int a, Vector2Int b) => board.Swap(a, b);
+    /// <summary>Player swap: both fruit travel on arcs (the moved one lifts over the other).</summary>
+    void SwapSlots(Vector2Int a, Vector2Int b)
+    {
+        var ia = board.boardItems[a.x, a.y];
+        var ib = board.boardItems[b.x, b.y];
+        if (ia != null) ia.PrepareSwap(1f);
+        if (ib != null) ib.PrepareSwap(-1f);
+        board.Swap(a, b);
+    }
 
     void SwapSlotsFail(Vector2Int a_, Vector2Int b_)
     {
-        if (board.boardItems[a_.x, a_.y])
-            board.boardItems[a_.x, a_.y].OnFailedSwap(GetPosition(b_));
-        if (board.boardItems[b_.x, b_.y])
-            board.boardItems[b_.x, b_.y].OnFailedSwap(GetPosition(a_));
+        // free fruit nudge toward each other and back; pinned ones (ice, chains, blockers) shake "no"
+        FailFeedback(a_, b_);
+        FailFeedback(b_, a_);
+    }
+
+    void FailFeedback(Vector2Int cell, Vector2Int toward)
+    {
+        var item = board.boardItems[cell.x, cell.y];
+        if (!item) return;
+        if (board.CanSwapCell(cell)) item.OnFailedSwap(GetPosition(toward));
+        else BoardInput.RaiseDenied(cell);
     }
 
     bool IsInBoard(Vector2Int p) =>
@@ -332,76 +469,28 @@ public class MatchBoard : Singleton<MatchBoard>
 
     // ── Gravity ───────────────────────────────────────────────────────────────
 
-    int gravIteration;
-
+    /// <summary>
+    /// Refills the board with per-cell gravity (spawners, diagonal slides; see
+    /// <see cref="GravityResolver"/>), then looks for the cascade.
+    /// </summary>
     async Task CheckGravity()
     {
-        bool found = false;
-        for (int x = 0; x < info.size.x; x++)
-            for (int y = 0; y < info.size.y; y++)
-            {
-                Vector2Int position = new(x, y);
-                Vector2Int hightstPoint = new(x, y);
-                var motionDirection = new Vector2Int(0, -1);
-                SlotType type = info.boardInfo[position.x, position.y].Type;
+        gravity ??= new GravityResolver(this);
+        gravity.Resolve();
+        await CheckMatches();
+    }
 
-                if (type is SlotType.normal)
-                {
-                    switch (info.data.gravity)
-                    {
-                        case LevelInfo.Gravity.up:
-                            motionDirection = Vector2Int.up;
-                            while (board.IsSlot(new(x, hightstPoint.y - 1)))
-                                hightstPoint -= motionDirection;
-                            break;
-                        case LevelInfo.Gravity.down:
-                            motionDirection = Vector2Int.down;
-                            while (board.IsSlot(new(x, hightstPoint.y + 1)))
-                                hightstPoint -= motionDirection;
-                            break;
-                        case LevelInfo.Gravity.right:
-                            motionDirection = Vector2Int.right;
-                            while (board.IsSlot(new(hightstPoint.x - 1, y)))
-                                hightstPoint -= motionDirection;
-                            break;
-                        case LevelInfo.Gravity.left:
-                            motionDirection = Vector2Int.left;
-                            while (board.IsSlot(new(hightstPoint.x + 1, y)))
-                                hightstPoint -= motionDirection;
-                            break;
-                        default: break;
-                    }
-
-                    bool makeNew = board.Get(position).id == 0 && position == hightstPoint;
-                    if (makeNew)
-                    {
-                        board.Insert(SlotType.normal, position);
-                        if (board.boardItems[x, y] == null) board.MakeAt(position);
-                        else
-                        {
-                            board.boardItems[x, y].slot = board.Get(position);
-                            board.boardItems[x, y].Move();
-                        }
-                        found = true;
-                    }
-                    else if (board.Get(position).id > 0 && board.IsInBoard(position + motionDirection))
-                    {
-                        var end = board.Get(position + motionDirection);
-                        if (end.id == 0 && info.boardInfo[end.pos.x, end.pos.y].Type == SlotType.normal)
-                            SwapSlots(position, end.pos);
-                        found = true;
-                    }
-                }
-            }
-
-        if (found && gravIteration < 10) { gravIteration++; await CheckGravity(); }
-        else { gravIteration = 0; await CheckMatches(); }
+    /// <summary>Re-runs gravity right away (used when the gravity-shift modifier turns the board).</summary>
+    public void ApplyGravityNow()
+    {
+        if (!popping && info != null && info.state is GameData.GameState.running) _ = CheckGravity();
     }
 
     public Vector3 GetPosition(Vector2 boardPos)
     {
+        // centre on the board: x by width, y by height (non-square boards line up with the board sprite)
         Vector3 a = (new Vector3(boardPos.x - info.size.x * .5f,
-                                 boardPos.y - info.size.x * .5f, 0) * UI.itemDistance)
+                                 boardPos.y - info.size.y * .5f, 0) * UI.itemDistance)
                   + new Vector3(0.5f, 0.5f) * UI.itemDistance;
         return a;
     }
@@ -410,9 +499,12 @@ public class MatchBoard : Singleton<MatchBoard>
 
     void MakeRandomSpecial(List<Slot> slots)
     {
+        if (slots.Count == 0) return;
         var slot = slots.Randomize();
         slots.Remove(slot);
-        if (slot.id > 0 && slot.phase == MatchItem.Phase.normal)
+        if (!board.IsInBoard(slot.pos) || board.Get(slot.pos) != slot) return;   // the board changed under the bonus round
+        if (slot.id > 0 && slot.phase == MatchItem.Phase.normal && !slot.HasOverlay
+            && board.boardItems[slot.pos.x, slot.pos.y] != null)
         {
             slot.phase = (MatchItem.Phase)UnityEngine.Random.Range(1, 4);
             board.boardItems[slot.pos.x, slot.pos.y].Set(slot);
@@ -431,9 +523,11 @@ public class MatchBoard : Singleton<MatchBoard>
     }
 
     int combo = 1;
+    static readonly int[] cascadeIdTally = new int[16];
 
     async Task OnClear()
     {
+        iceChippedThisPass.Clear();
         var matchedItems = board.Check();
         queuedPops.Clear();
         bool checkGrav = matchedItems.Count > 0;
@@ -443,12 +537,22 @@ public class MatchBoard : Singleton<MatchBoard>
         if (matchedItems.Count > 0)
         {
             if (combo > 1 && postMove) audioControl.groups[0].Play(combo - 1);
+            int scoreBefore = info.CurrentScore;
+            Vector2 centroid = Vector2.zero;
+            System.Array.Clear(cascadeIdTally, 0, cascadeIdTally.Length);
             foreach (var pos in matchedItems)
             {
                 var slot = board.Get(pos);
+                centroid += pos;
+                if ((uint)slot.id < (uint)cascadeIdTally.Length) cascadeIdTally[slot.id]++;
                 if (!special && specials.Contains(slot.phase)) special = true;
                 Pop(slot, slot.phase is not MatchItem.Phase.search);
             }
+            int dominantId = 0;
+            for (int i = 1; i < cascadeIdTally.Length; i++)
+                if (cascadeIdTally[i] > cascadeIdTally[dominantId]) dominantId = i;
+            GameEvents.RaiseCascade(new CascadeInfo(combo, matchedItems.Count, info.CurrentScore - scoreBefore,
+                                                    centroid / matchedItems.Count, dominantId));
             combo++;
         }
         else
@@ -459,12 +563,30 @@ public class MatchBoard : Singleton<MatchBoard>
 
         board.MakeSpecial();
         await Task.Delay(special ? 500 : 200);
-        popping = false;
-        if (checkGrav) await CheckGravity();
+        if (checkGrav)
+        {
+            popping = false;
+            await CheckGravity();
+        }
+        else if (turnPending && info.state is GameData.GameState.running && !info.IsObjectiveComplete())
+        {
+            // The move has fully settled: streams carry fruit along and jam spreads, then refill.
+            turnPending = false;
+            bool changed = turn != null && turn.Run();
+            if (changed) await Task.Delay(320);
+            popping = false;
+            if (changed) await CheckGravity();
+        }
+        else
+        {
+            if (info.state is not GameData.GameState.running) turnPending = false;
+            popping = false;
+        }
     }
 
     void PopSpecial(Slot slot)
     {
+        if (FruitFX.ReplacesLegacyEffects) return;   // FruitFX draws its own line blasts and colour-bomb bolts
         var trail = new GameObject($"{slot.pos} {slot.phase} trail")
             .AddComponent<SpecialEffectPrefab>();
         trail.OnPopSpecial(slot);
@@ -472,6 +594,16 @@ public class MatchBoard : Singleton<MatchBoard>
 
     public void Pop(Slot slot, bool instant = true)
     {
+        // A Freedom lock only opens from its neighbours; blasting it would lose the goal piece.
+        if (slot.IsFreedomLocked) return;
+
+        // Ice and chains soak up the hit; the fruit inside survives until they're gone.
+        if (slot.HasOverlay)
+        {
+            DamageOverlay(slot);
+            return;
+        }
+
         if (slot.phase is MatchItem.Phase.horizontalStriped
                        or MatchItem.Phase.verticalStriped
                        or MatchItem.Phase.colorbomb)
@@ -483,6 +615,7 @@ public class MatchBoard : Singleton<MatchBoard>
 
         if (item != null && !item.popped)
         {
+            var cell = slot.pos;
             switch (slot.phase)
             {
                 case MatchItem.Phase.horizontalStriped: ActivateHorizontalSweep(slot); break;
@@ -498,14 +631,59 @@ public class MatchBoard : Singleton<MatchBoard>
                     foreach (var adj in GameBoard.adjacent)
                     {
                         var pos = slot.pos + adj;
-                        if (board.IsInBoard(pos) && board.Get(pos).IsBreakable())
-                            board.Get(pos).Break();
+                        if (!board.IsInBoard(pos)) continue;
+                        var neighbour = board.Get(pos);
+                        if (neighbour.IsBreakable()) neighbour.Break();
+                        else if (neighbour.IsFrozen && iceChippedThisPass.Add(pos)) DamageOverlay(neighbour);
                     }
                 else if (slot.IsBreakable())
-                    info.boardInfo[slot.pos.x, slot.pos.y].type = SlotType.normal;
+                    BlockerCleared(slot);
                 item.Pop();
+                CleanFloor(cell);
             }
         }
+    }
+
+    /// <summary>A blocker at this slot was destroyed: the cell becomes playable again.</summary>
+    void BlockerCleared(Slot slot)
+    {
+        var c = info.boardInfo[slot.pos.x, slot.pos.y];
+        if (ObstacleRules.KindOf(slot.id) == ObstacleKind.Jam && turn != null) turn.JamClearedThisTurn = true;
+        c.type = SlotType.normal;
+        c.obstacle = 0;
+        c.obstacleHp = 0;
+        info.objective?.NotifyBlockerCleared();
+    }
+
+    /// <summary>Takes one layer off the ice / chain around a fruit.</summary>
+    void DamageOverlay(Slot slot)
+    {
+        var kind = (OverlayKind)slot.overlay;
+        slot.overlayHp = Mathf.Max(0, slot.overlayHp - 1);
+        if (slot.overlayHp == 0)
+        {
+            slot.overlay = 0;
+            if (kind == OverlayKind.Ice) info.objective?.NotifyIceCleared();
+            else if (kind == OverlayKind.Chain) info.objective?.NotifyChainCleared();
+        }
+        var item = board.boardItems[slot.pos.x, slot.pos.y];
+        if (item != null) item.RefreshOverlay();
+        GameEvents.RaiseOverlayHit(slot.pos, kind, slot.overlayHp);
+    }
+
+    /// <summary>Washes one layer off a juice stain under anything that pops here.</summary>
+    void CleanFloor(Vector2Int p)
+    {
+        var c = info.boardInfo[p.x, p.y];
+        if (c.floor == 0) return;
+        int hp = Mathf.Max(0, (c.floorHp == 0 ? 1 : c.floorHp) - 1);
+        c.floorHp = (byte)hp;
+        if (hp == 0)
+        {
+            c.floor = 0;
+            info.objective?.NotifyStainCleared();
+        }
+        GameEvents.RaiseFloorCleaned(p, hp);
     }
 
     // ── Specials ──────────────────────────────────────────────────────────────
@@ -525,7 +703,7 @@ public class MatchBoard : Singleton<MatchBoard>
                         queuedPops.Add(pos);
                     break;
                 case SlotType.twoBreak:
-                    if (info.MovesLeft < info.data.maxMoves) board.Get(pos).Break();
+                    if (info.MovesLeft < info.data.maxMoves) board.Get(pos).Break(fromSpecial: true);
                     break;
             }
         }
@@ -546,36 +724,64 @@ public class MatchBoard : Singleton<MatchBoard>
                         queuedPops.Add(pos);
                     break;
                 case SlotType.twoBreak:
-                    if (info.MovesLeft < info.data.maxMoves) board.Get(pos).Break();
+                    if (info.MovesLeft < info.data.maxMoves) board.Get(pos).Break(fromSpecial: true);
                     break;
             }
         }
     }
 
+    // ─── Bomb Range Generator ─────────────────────────────────────────
+    private static IEnumerable<Vector2Int> GetBombRange(int radius, BombShape shape)
+    {
+        for (int row = -radius; row <= radius; row++)
+        {
+            for (int col = -radius; col <= radius; col++)
+            {
+                if (row == 0 && col == 0) continue; // skip center
+
+                bool inRange = shape switch
+                {
+                    BombShape.Square => true,
+                    BombShape.Cross => row == 0 || col == 0,
+                    BombShape.Diamond => Mathf.Abs(row) + Mathf.Abs(col) <= radius,
+                    _ => false
+                };
+
+                if (inRange) yield return new Vector2Int(col, row);
+            }
+        }
+    }
+
+    // ─── Improved ActivateBomb ────────────────────────────────────────
     void ActivateBomb(Slot start)
     {
-        List<Vector2Int> range = new()
+        int radius = 4;// info.bombRadius; // e.g. 1 = 3×3, 2 = 5×5
+        BombShape shape = BombShape.Diamond;
+
+        foreach (var offset in GetBombRange(radius, shape))
         {
-            new(-1,-1), new(-1, 0), new(-1, 1),
-            new( 0,-1),             new( 0, 1),
-            new( 1,-1), new( 1, 0), new( 1, 1),
-        };
-        foreach (var point in range)
+            var pos = start.pos + offset;
+
+            if (!board.IsInBoard(pos)) continue;
+
+            ProcessBombTarget(pos);
+        }
+    }
+
+    private void ProcessBombTarget(Vector2Int pos)
+    {
+        switch (info.boardInfo[pos.x, pos.y].Type)
         {
-            var pos = point + start.pos;
-            if (pos == start.pos || !board.IsInBoard(pos)) continue;
-            switch (info.boardInfo[pos.x, pos.y].Type)
-            {
-                case SlotType.normal:
-                    if (board.boardItems[pos.x, pos.y] != null
-                     && !board.boardItems[pos.x, pos.y].popped
-                     && !queuedPops.Contains(pos))
-                        queuedPops.Add(pos);
-                    break;
-                case SlotType.twoBreak:
-                    if (info.MovesLeft < info.data.maxMoves) board.Get(pos).Break();
-                    break;
-            }
+            case SlotType.normal:
+                var item = board.boardItems[pos.x, pos.y];
+                if (item != null && !item.popped && !queuedPops.Contains(pos))
+                    queuedPops.Add(pos);
+                break;
+
+            case SlotType.twoBreak:
+                if (info.MovesLeft < info.data.maxMoves)
+                    board.Get(pos).Break(fromSpecial: true);
+                break;
         }
     }
 
@@ -606,6 +812,7 @@ public class MatchBoard : Singleton<MatchBoard>
 
     internal void ForceClearBoard()
     {
+        if (FruitFX.Instance != null) FruitFX.Instance.ClearAll();
         UI.boardBG.SetBoard(Vector2Int.zero, null);
         UI.boardMask.sprite = null;
         MegaUtils.ClearChildren(UI.content);
@@ -634,7 +841,7 @@ public class MatchBoard : Singleton<MatchBoard>
 
     public void Quit()
     {
-        ScreenManager.Set("Game", "unpaused");
+        ScreenManager.Set("Game", "result");
         while (info.MovesLeft > 0)
         {
             info.UseMove();
@@ -672,6 +879,9 @@ public class MatchBoard : Singleton<MatchBoard>
                                     info.data.targetScore) >= i + 1;
                     stars[i].color = star ? Color.yellow : Color.clear;
                 }
+
+                targetItem.gameObject.SetActive(info.data.mode is GameMode.Pieces or GameMode.Thaw
+                    or GameMode.Unchain or GameMode.Clean or GameMode.Demolish);
             }
         }
 
@@ -687,7 +897,7 @@ public class MatchBoard : Singleton<MatchBoard>
             Instance.info.state = GameData.GameState.none;
 
             // open gameover screen
-            ScreenManager.Set("Game", "results");
+            ScreenManager.Set("Game", "result");
 
 
             bool won = Instance.info.IsObjectiveComplete();

@@ -189,8 +189,18 @@ public class LevelGroup : Singleton<LevelGroup>
         return result;
     }
 
+    [Tooltip("Play the level pack in Resources/Levels (Board Creator / Level Agent levels) when one exists.")]
+    public bool useLevelPack = true;
+
     private void Awake()
     {
+        // Play mode only: loading the pack in edit mode would serialize every level into the scene.
+        if (Application.isPlaying && useLevelPack && FruitBlast.LevelPack.TryLoad(out var pack))
+        {
+            Levels = pack;
+            levelCount = pack.Count;
+            return;
+        }
         if(Application.isEditor)
         {
             Levels = FileHandler.LoadObject<List<LevelInfo>>(LevelsSave, false);

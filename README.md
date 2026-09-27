@@ -1,201 +1,198 @@
-# FruitBlast
+# Fruit Blast
 
-A match-3 puzzle game for Android, built in Unity. This repository contains the gameplay
-engine, a modular game-mode system, an event-driven UI layer, and local save/resume support.
+A juicy match-3 puzzle game for mobile, built in Unity 6 (URP). Swap fruit, build striped
+fruit, bombs and colour bombs, and clear 1000 levels of ice, chains, jam, crates, stone,
+juice stains, rivers, conveyors and shifting gravity, across four animated worlds.
 
-> **Engine status:** This is a working game that has been incrementally refactored. The match
-> engine (`BoardContent`) and board orchestrator (`MatchBoard`) are the original systems; the
-> data layer, item view, game modes, UI panels, and persistence were rewritten/added around
-> them without changing existing public contracts.
+<p align="center">
+  <img src="Docs/Marketing/01_worlds.png" width="19%">
+  <img src="Docs/Marketing/02_combos.png" width="19%">
+  <img src="Docs/Marketing/03_obstacles.png" width="19%">
+  <img src="Docs/Marketing/05_sunset.png" width="19%">
+  <img src="Docs/Marketing/06_clouds.png" width="19%">
+</p>
+
+- **How to play, every rule, piece and mode:** [Docs/GAMEPLAY.md](Docs/GAMEPLAY.md)
+- **Art, effects and tools reference:** [Assets/Content/FruitArt/README.md](Assets/Content/FruitArt/README.md)
+- **Marketing screenshots (1080 × 1920):** [Docs/Marketing](Docs/Marketing) (captioned store images, plus raw captures in `raw/`)
+- **Older integration notes:** [Docs/INTEGRATION_NOTES.md](Docs/INTEGRATION_NOTES.md)
+
+---
+
+## Features
+
+| | |
+|---|---|
+| **Fruit pieces** | Blueberry, cucumber, orange, grapes, apple and pineapple, each with striped (horizontal and vertical), wrapped-bomb, fish, target and frozen variants, plus a sprinkled colour bomb. |
+| **Specials and combos** | Lines of 4 make striped fruit, 2×2 squares make bombs, lines of 5 make colour bombs; any two specials swapped together fire at once. |
+| **Board tiles** | Honey, crates, stone and spreading jam (blockers), ice and chains (overlays), juice stains (floor), streams that carry fruit or wash it off the board, per-cell gravity with spawners, holes in any shape. |
+| **Modes** | Collect, Score, Thaw, Unchain, Clean, Demolish, Freedom (and Liquid, off by default; see *Known limits*). |
+| **1000 levels** | Designed and play-tested by the procedural Level Agent: mechanics arrive one at a time, then mix; every level's moves are tuned against a difficulty curve. |
+| **Four animated worlds** | Sunny Farm, Tropical Beach, Fruit Orchard, Sunset Bay: swaying trees and grass, drifting clouds, a turning windmill, rolling surf, a lighthouse beam, lanterns, fireflies. |
+| **Cloud loading screen** | Clouds sweep in, cover the screen with the title, hopping fruit, a tip and a progress bar, then part as the board pops in. |
+| **Game feel** | Squash-and-stretch fruit, arced swaps, bouncy landings, idle hops, hints, juice pops, line blasts, shockwaves, colour-bomb lightning, combo words, HUD flourishes. Everything is budgeted for mobile. |
+| **Tools** | **Board Creator** (paint and tune levels, simulate, playtest) and **Level Agent** (generate and tune whole level packs in seconds). |
 
 ---
 
 ## Requirements
 
-- **Unity** 2021.3 LTS or newer (the code uses C# 9 features: target-typed `new`,
-  switch expressions, `is not`, the `^1` index-from-end operator).
-- **TextMeshPro** (UI panels).
-- **Platform:** Android (touch input), with mouse fallback for the editor.
+- **Unity 6000.3.3f1** (the project version) with the **Universal Render Pipeline** (17.3).
+- Packages from `Packages/manifest.json`: TextMeshPro / uGUI, Addressables, the 2D feature
+  set, `com.coffee.ui-effect` and `com.tlabaltoh.sdf-ui-toolkit` (both from Git).
+- **Target:** Android (touch), with mouse input in the editor. ASTC texture compression.
+- To regenerate the art: Python 3.9+ with `numpy scipy opencv-python pillow` (see *Content pipeline*).
+
+## Getting started
+
+1. Open the project in Unity 6000.3.3f1 and open `Assets/Main.unity`.
+2. Press **Play**. The main menu lists the 1000 levels from `Assets/Resources/Levels/FruitLevels.json`.
+3. To edit a level: **FruitBlast ▸ Board Creator**, pick it in the list, paint, then **▶ Playtest**.
+4. To regenerate the pack: **FruitBlast ▸ Level Agent ▸ Generate 1000 levels ▸ Write to level pack**.
+
+Nothing needs wiring in the scene. The new runtime systems add themselves when the game starts:
+`FruitFX` (effects), `FruitBackdrop` (worlds), `CloudLoadingScreen`, `BoardFeedback` and
+`BoardTilesView` (added to the `MatchBoard`), and a `LevelModeRunner` if the scene has none.
 
 ---
 
 ## Project layout
 
-All scripts are flat (no folders). Key files:
-
-**Data & level definition**
-- `BoardInfo.cs` — board layout (slot grid) and difficulty scoring.
-- `LevelInfo.cs` — a level: board, moves, objective fields, modifiers, optional seed.
-- `GameMode.cs` — the four objective modes (`Pieces`, `Target`, `Freedom`, `Liquid`).
-- `GameData.cs` — runtime per-game state (score, moves, objective, restore).
-- `Slot.cs` — a single board cell's logical state (id, phase, lock level).
-
-**Match engine (original)**
-- `BoardContent.cs` — match detection, gravity, specials, shuffle.
-- `MatchBoard.cs` — board orchestration, input, swap/pop flow.
-
-**Item view**
-- `Match.cs` — the tile MonoBehaviour: movement, resize, pop animations, pop callbacks.
-- `ItemAnimator.cs` — selectable pop animations (shrink, curve-zoom, shake, stretch, stack, fall).
-- `PopContext.cs` — the data struct broadcast on every pop.
-
-**Modes & modifiers**
-- `ObjectiveTracker.cs` — evaluates the active win condition.
-- `LevelModeRunner.cs` — scene orchestrator that activates the right systems per level.
-- `FreedomLockSystem.cs` — Freedom mode (locked specials released by adjacent breaks).
-- `LiquidSystem.cs` — Liquid mode (background fill of empty/popped cells).
-- `MatchRandom.cs` — seed application for reproducible boards.
-
-**UI (event-driven)**
-- `GameEvents.cs` — broadcast hub between engine and UI/systems.
-- `GameHudPanel.cs` — score / moves / objective / stars.
-- `GameResultPanel.cs` — win/lose result with score count-up.
-- `GameLoadingPanel.cs` — loading overlay.
-
-**Persistence**
-- `SaveSystem.cs` — local storage under `persistentDataPath/local/`.
-- `GameSnapshot.cs` — serializable in-progress game state (capture/restore).
-- `Gameplay.cs` — top-level controller and entry points (`OnClickPlay`, `ResumeGame`).
-
----
-
-## Game modes
-
-Exactly one **objective** is active per level (`LevelInfo.mode`). **Modifiers** stack on top.
-
-| Mode | Goal | Key fields |
-|------|------|------------|
-| **Pieces** *(default)* | Collect N tiles of a target type | `targetType`, `targetTypeAmount` |
-| **Target** | Reach a target score | `targetScore` |
-| **Freedom** | Release N locked specials by breaking pieces in their 8-neighbourhood | `freedomReleaseAmount`, `freedomLockLevels` |
-| **Liquid** | Fill N slots with flowing liquid | `liquidFillAmount` |
-
-**Gravity-shift modifier** (stacks with any mode): set `gravityShiftEnabled` and either
-`gravityShiftInterval` (seconds) and/or `gravityShiftTriggerItem` (item id whose clear shifts
-gravity). Provide an optional `gravityShiftSequence`, or the default ring
-(down → left → up → right) is used.
-
-`GameMode.Pieces` is value `0` on purpose, so levels serialized before the mode field existed
-load and play identically.
-
----
-
-## Scene setup
-
-1. Add the **`LevelModeRunner`** component to a persistent gameplay object. It self-activates
-   when a level enters the running state and tears down when it ends — no wiring required.
-2. Add the UI panels (`GameHudPanel`, `GameResultPanel`, `GameLoadingPanel`) and assign their
-   serialized references. They subscribe to `GameEvents` automatically.
-3. Ensure a `Gameplay` controller is present (it owns the item registry and entry points).
-
----
-
-## Item view: resize, animations, callbacks
-
-```csharp
-// Resize
-match.SetWorldSize(0.9f);              // render at a target world size
-match.SetScaleMultiplier(1.2f);        // layer on top of authored size
-Match.SetAllItemSizes(0.9f);           // every live tile
-Match.SetAllScaleMultipliers(1.2f);
-
-// Pop with an explicit cause/animation
-match.Pop(PopMethod.Bomb, ItemPopAnimation.Shake);
-
-// Listen to pops anywhere (scoring, FX, objectives)
-Match.AnyPopped += ctx =>
-    Debug.Log($"{ctx.itemId} popped via {ctx.method} at {ctx.boardPosition}");
 ```
-
-`PopContext` carries world position, board position, item id, phase, cause, animation, and combo.
-
----
-
-## Save & resume
-
-- The game autosaves on `OnApplicationPause(true)` and `OnApplicationQuit` while running/paused.
-- Saves live at `persistentDataPath/local/game.save` (JSON).
-- `Gameplay.ResumeGame()` restores the board, score, moves, gravity, and objective progress.
-- **Timed boards cannot be resumed:** if the saved game is timed (`maxTime > 0`), `ResumeGame()`
-  goes straight to the result panel instead.
-- Wire a "Continue" button to `ResumeGame()` and gate its visibility on `Gameplay.HasResumableGame`.
-
----
-
-## Deterministic boards (seeds)
-
-Set `LevelInfo.useSeed = true` and a `seed` to make a board's fill reproducible. The seed is
-applied via `MatchRandom.Resolve(level)` just before the board is built. Non-seeded levels still
-record the generated seed so a specific board can be reproduced later.
-
----
-
-## Required `MatchBoard` integration edits
-
-The new systems are wired through `GameEvents`. Apply these small edits to `MatchBoard`:
-
-**1. Mode-aware win check** — in `Update()`:
-```csharp
-// was: if (info.Popped() >= info.data.targetTypeAmount)
-if (info.IsObjectiveComplete())
-    info.state = GameData.GameState.target_reached;
-```
-
-**2. Fix `async void Update` re-entrancy** — guard the end-game await:
-```csharp
-private bool endingGame;
-// inside Update, replace the end-game block with:
-if (!endingGame && info.state is GameData.GameState.target_reached
-                              or GameData.GameState.target_failed)
-{
-    endingGame = true;
-    await HandleEndGame();
-    endingGame = false;
-}
-```
-
-**3. HUD/loading via events** — replace `UI.Update(info);` at the end of `Update()` with:
-```csharp
-GameEvents.RaiseTick(info);
-```
-and in `CreateBoard()` (once `state` becomes `running`) add:
-```csharp
-GameEvents.RaiseLevelStarted(info);
-```
-(You can delete the old `UI.targetItem.sprite = …` / `UI.loadingScreen.OnClose()` lines.)
-
-**4. Liquid before-gravity hook** — in `OnClear()`, just before `await CheckGravity();`:
-```csharp
-if (checkGrav)
-{
-    GameEvents.RaiseBeforeGravity(matchedItems);
-    await CheckGravity();
-}
-```
-
-**5. Result panel via events** — where the game ends (in `HandleEndGame` / `UseRemainingMoves`),
-keep your `Player`/`PlayerHistory` submission and add:
-```csharp
-bool won = info.IsObjectiveComplete();
-int stars = LevelInfo.CalculateStars(info.CurrentScore, info.data.targetScore);
-GameEvents.RaiseGameOver(new GameOverInfo(won, info.level, info.CurrentScore,
-                                          info.data.targetScore, stars));
-```
-
-**6. (Optional) instant gravity reflow** for the gravity-shift modifier:
-```csharp
-public void ApplyGravityNow() => _ = CheckGravity();
+Assets/
+  Main.unity                         the game
+  Resources/
+    Levels/FruitLevels.json          the level pack (1000 levels, one per line)
+    TileArt/                         blocker / ice / chain / stain / marker atlas, stream water + shader
+    Backdrops/                       one atlas per world, clouds, sky and sway shaders
+    FruitFXSettings.asset            effect quality, budgets, juice colours, combo words
+  Content/FruitArt/                  fruit pieces + effect atlases, art & tools reference (README.md)
+  Scripts/
+    Gameplay/
+      Match/                         MatchBoard (flow, input, pops), GameBoard (matching, specials), Slot, GameData
+      Level/                         LevelInfo, LevelGroup, BoardInfo, ObjectiveTracker, LevelModeRunner
+        Tiles/                       tile model, gravity resolver, streams & jam, tile art, tile layer, level pack
+      Interaction/                   BoardFeedback: press/select/hint/intro/nudge animation
+      Backdrops/                     FruitBackdrop (worlds), CloudLoadingScreen
+      CellSlotItem.cs                the fruit view: movement, juice animation, overlays, pops
+      Liquid/, Player/, UX/, ...     existing systems (liquid, player data, menus, loading screen)
+    VFX/FruitFX/                     batched effects, combo text, HUD effects
+    LostOasisTextEffector/, LostOasisSpriteEffector/
+    Editor/
+      Levels/                        Board Creator, Level Agent window, board painter, older level tools
+        Agent/                       SimBoard (headless engine), LevelGenerator, LevelAgent (bot + tuning)
+      FruitArt/                      art installer, effect preview
+Tools/FruitArtGenerator/             Python generators for every sprite and atlas
+Docs/                                gameplay guide, marketing images, older notes
 ```
 
 ---
+
+## How the game fits together
+
+**Match engine.** `MatchBoard` owns the flow: input (swipe, or tap then tap a neighbour), swap
+validation, cascades, scoring, the end-of-move effects and the end game. `GameBoard` finds
+matches and special shapes (a port of the original rules). `GravityResolver` refills with
+per-cell gravity: straight falls, spawns at spawner cells, and diagonal slides under blockers.
+After a move settles, `TurnEffects` advances streams and spreads jam.
+
+**Levels.** `LevelInfo` holds a level's mode, goal, moves, colours, gravity, backdrop and its own
+board (`BoardInfo`, one `Column` per cell). `LevelGroup` loads `Resources/Levels/FruitLevels.json`
+(`LevelPack`: 8 hex characters per cell) in play mode, and falls back to the older `levels.bin` if
+the pack is missing. Every new field defaults to "nothing", so older boards play exactly as before.
+
+**Objectives.** `ObjectiveTracker` counts progress for every mode (pieces, score, locks released,
+cells filled, ice, chains, stains, blockers, including jam that spreads in Demolish).
+`GameEvents` broadcasts pops, cascades, tile hits, streams and game over to the UI and effects.
+
+**Presentation.** `CellSlotItem` animates each fruit through a "juice" transform (squash,
+arcs, landings, hops) and draws its ice or chain overlay. `BoardTilesView` draws stains, stream
+water and direction markers under and around the fruit. `FruitFX` draws all board effects through
+two batched meshes. `FruitBackdrop` draws the world behind the board through the main camera.
+`CloudLoadingScreen` re-skins `LostOasis.LoadingScreen`.
+
+---
+
+## Tools
+
+| Menu | What it does |
+|---|---|
+| **FruitBlast ▸ Board Creator** | Edit any level in the pack: paint holes, blockers (with hit points), ice, chains, stains, streams (drag a path), gravity, spawners and preset fruit, with mirror symmetry and undo. Set mode, goal, moves, colours, gravity and backdrop. Let the agent *Simulate* it, *Tune moves* for a target win rate, or propose an *Agent design*. **▶ Playtest** starts the level in play mode. |
+| **FruitBlast ▸ Level Agent** | Generate and tune a run of levels on worker threads, compare the result with the difficulty curve, and write them into the pack (whole pack, or a range). |
+| **FruitBlast ▸ Level Designer / Board Template Maker** | The earlier level-set and `.board` template tools (still work for legacy boards). |
+| **Tools ▸ Fruit Blast ▸ Art** | Apply or restore the fruit art on the `MatchItem` assets. |
+| **Tools ▸ Fruit Blast ▸ FX / UI FX** | Effect preview and one-click UI polish components. |
+
+### The Level Agent (procedural levels)
+
+Levels are generated in code, not written one by one. For each level number the generator
+combines a mode, a board shape (16 mirror-symmetric shapes), the mechanics unlocked so far
+(honey, crates, stone, jam, ice, chains, stains, rivers, conveyors, gravity variants) under a
+feature budget that grows with the level, goals and targets, colour count, gravity and backdrop.
+A headless copy of the engine (`SimBoard`) then plays each level 32 times with a bot that scores
+every legal swap. The move count is set so the bot wins as often as the difficulty curve asks.
+Too-hard levels are redesigned lighter and too-easy ones heavier. 1000 levels take about 15
+seconds, and the same seed rebuilds the same pack. Command line:
+
+```
+Unity -batchmode -quit -projectPath . -executeMethod FruitBlast.EditorTools.Agent.LevelAgentBatch.Generate -levelCount 1000
+```
+
+It writes the pack and `Logs/LevelAgentReport.csv` (level, mode, size, moves, score target,
+the bot's win rate, the target, redesigns, label).
+
+---
+
+## Content pipeline
+
+All art is generated by Python scripts in `Tools/FruitArtGenerator` (signed-distance shapes, soft
+3D shading, supersampled anti-aliasing), exported as atlases with stable GUIDs and sprite IDs:
+
+```
+cd Tools/FruitArtGenerator
+python build_all.py         # fruit pieces + effect sprites
+python build_tiles.py       # board tiles + stream water
+python build_backdrops.py   # the four worlds + clouds
+```
+
+Details of every atlas, effect and shader: [Assets/Content/FruitArt/README.md](Assets/Content/FruitArt/README.md).
+
+---
+
+## Mobile performance
+
+- Board effects: two dynamic meshes, one material, pooled particles, no per-frame garbage;
+  quality scales automatically (Low / Medium / High).
+- Backdrops: one atlas per world loaded on demand (the previous one unloaded), tight sprite
+  meshes, no mipmaps, a vertex-coloured sky mesh, grass and trees swayed in the vertex shader,
+  about 40 transform updates a frame.
+- Cloud screen: one overlay canvas, disabled whenever the sky is clear.
+- Tile layer: a handful of shared materials; the stream water scrolls in its shader.
+- Level list: 1000 buttons built 60 per frame instead of all at once.
+
+## Save, resume and seeds
+
+- The game autosaves on pause and quit while a level is running (`persistentDataPath/local/game.save`).
+  `Gameplay.ResumeGame()` restores the board, including ice, chains, stains, blockers and jam, plus
+  score, moves, gravity and objective progress. Timed boards can't be resumed.
+- `LevelInfo.useSeed` + `seed` make a board's fill reproducible (`MatchRandom.Resolve`).
 
 ## Building for Android
 
-1. `File → Build Settings → Android`.
+1. **File ▸ Build Profiles ▸ Android**, then switch platform.
 2. Set the package name and minimum API level in **Player Settings**.
-3. Connect a device (USB debugging) or build an APK/AAB.
+3. Build an APK/AAB or *Build And Run* on a device with USB debugging.
 
 ---
+
+## Known limits
+
+- **Liquid levels** need a `LiquidRenderer` wired into the scene (it needs a `FluidSettings`
+  asset); without it the liquid fills invisibly. The Level Agent leaves Liquid out until
+  *Liquid levels* is ticked in its window.
+- **Fish** have art and effects but no rule creates them yet (a hook for boosters).
+- Levels from the older `levels.bin` keep working, but they don't use the new tiles or backdrops
+  unless they're edited in the Board Creator.
 
 ## License
 

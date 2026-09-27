@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29f8377f3efb037f4fbc51aadddeb551, type: 3}
+  m_Name: FruitFXSettings
+  m_EditorClassIdentifier: Assembly-CSharp::FruitBlast.FX.FruitFXSettings
+  atlas: {fileID: 2800000, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  sprites:
+  - {fileID: -7403281202009813542, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 2157366342021906248, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -5712826299699993295, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -2660850745337999046, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 4210245021721491257, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -996692851537766144, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -387107442007194238, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 4474700054630899441, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 8560356645255596598, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 8587666274844685080, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 4754575248959132200, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -3544074332378132035, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 3950414684166736473, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 299871479479242654, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -4232167181703405337, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -4789341680485718812, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -329620701429511625, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -4861359782889804083, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -2315581729372394513, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 4417616316074697107, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 3254061331918448098, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 8074595891268301532, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 4049913163173990295, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -2817307619087856322, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -4196511350448632107, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 6201903758837963105, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -3973663396840180804, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 8769639942364406380, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 5397701428764496442, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 4566006355992189215, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: -2343437444759438634, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  - {fileID: 8340134234333407519, guid: b45ca349c5e83447b821e9e145aff615, type: 3}
+  particleShader: {fileID: 4800000, guid: 44038f75ed6a8be03f5b469d3c892666, type: 3}
+  comboFont: {fileID: 11400000, guid: 93c1c2592f0d0b34180a65d84181d124, type: 2}
+  textFallbackShader: {fileID: 4800000, guid: 68e6db2ebdc24f95958faec2be5558d6, type: 3}

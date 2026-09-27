@@ -12,9 +12,6 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - _BLUR_ON
-  - _CROSSHATCH_ON
-  - _CRT_ON
   - _GLOW_ON
   - _WAVE_ON
   m_InvalidKeywords: []
@@ -100,20 +97,20 @@ Material:
     - _AlphaToMask: 0
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
-    - _BlurEnabled: 1
-    - _BlurSize: 0.1
+    - _BlurEnabled: 0
+    - _BlurSize: 2.46
     - _Brightness: 1
     - _BumpScale: 1
     - _CRTAberration: 2
     - _CRTCurvature: 0.12
-    - _CRTEnabled: 1
+    - _CRTEnabled: 0
     - _CRTFlicker: 0.03
     - _CRTScanlineStrength: 0.145
     - _CRTScanlines: 90
     - _CRTVignette: 0.35
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
-    - _CrosshatchEnabled: 1
+    - _CrosshatchEnabled: 0
     - _CrosshatchScale: 4.9
     - _CrosshatchSoftness: 0.139
     - _CrosshatchThreshold: 0.305

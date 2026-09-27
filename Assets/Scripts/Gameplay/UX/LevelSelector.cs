@@ -28,20 +28,45 @@ public class LevelSelector : Singleton<LevelSelector>
     public void OnOpen()
     {
         MegaUtils.ClearChildren(UI.content);
-        var levels = LevelGroup.Instance.levelCount;
-        int startIndex = 0;// (page * perPage);
-        for (int level = startIndex; level < LevelGroup.Instance.levelCount; level++)
-        {
-            var clone = Instantiate(UI.prefab, UI.content);
-            clone.Set(level);
-        }
+        if (building != null) StopCoroutine(building);
+        building = null;
+        if (isActiveAndEnabled) building = StartCoroutine(BuildList());
+        else
+            for (int level = 0; level < LevelGroup.Instance.levelCount; level++)
+                Instantiate(UI.prefab, UI.content).Set(level);
 
         // return menu control to first page
         ScreenManager.Set("Menu", 0);
     }
 
+    Coroutine building;
+    bool scrollWhenBuilt;
+
+    /// <summary>
+    /// Creates the level buttons a batch per frame: with a 1000-level pack, building every
+    /// button at once would stall the menu.
+    /// </summary>
+    IEnumerator BuildList()
+    {
+        const int PerFrame = 60;
+        int count = LevelGroup.Instance.levelCount;
+        for (int level = 0; level < count; level++)
+        {
+            Instantiate(UI.prefab, UI.content).Set(level);
+            if ((level + 1) % PerFrame == 0) yield return null;
+        }
+        building = null;
+        if (scrollWhenBuilt)
+        {
+            scrollWhenBuilt = false;
+            ScrollInvoke();
+        }
+    }
+
     public void OnClose()
     {
+        if (building != null) StopCoroutine(building);
+        building = null;
         MegaUtils.ClearChildren(UI.content);
     }
 
@@ -63,7 +88,10 @@ public class LevelSelector : Singleton<LevelSelector>
         var levelInfo = LevelGroup.Instance.Levels[currentLevel];
         var result = PlayerHistory.GetLevelResult(currentLevel);
 
-        UI.match_amount.text = $"X{levelInfo.targetTypeAmount}"; 
+        // every mode shows its own goal: a score, or how many pieces / tiles to clear
+        UI.match_amount.text = levelInfo.mode == GameMode.Target
+            ? MegaUtils.AbbreviateNumber(levelInfo.targetScore)
+            : $"X{levelInfo.ObjectiveGoal()}";
         int starCount = LevelInfo.CalculateStars(result.maxScore, levelInfo.targetScore);
 
         // due to coroutine-active incompatibility
@@ -72,7 +100,8 @@ public class LevelSelector : Singleton<LevelSelector>
             UI.stars.Set(starCount);
         }, .2f);
 
-        UI.targetType.sprite = Gameplay.items[levelInfo.targetType].phases.Find(p => p.phase == MatchItem.Phase.target).icon;
+        var goalIcon = MatchBoard.ObjectiveIcon(levelInfo);
+        if (goalIcon != null) UI.targetType.sprite = goalIcon;
         UI.level.text = $"LEVEL {MegaUtils.AddCommasToNumber(currentLevel + 1)}";
         UI.playButton.enabled = FruitBlast.Player.Player.Instance.Hearts() > 0;
 
@@ -87,6 +116,12 @@ public class LevelSelector : Singleton<LevelSelector>
 
     public void ScrollInvoke()
     {
+        // the list is still being built: scroll once every button exists
+        if (building != null)
+        {
+            scrollWhenBuilt = true;
+            return;
+        }
         UI.scroller.value = Mathf.Lerp(0, 1, (currentLevel - 1f) / LevelGroup.Instance.Levels.Count);
     }
 
