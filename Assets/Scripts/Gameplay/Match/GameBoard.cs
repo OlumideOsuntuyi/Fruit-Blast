@@ -155,7 +155,7 @@ namespace FruitBlast
                                     boardItems[pos.x, pos.y]?.Set(slot);
                                     changeCount++;
                                     // big collect goals reveal faster so the intro stays ~3 s
-                                    await Task.Delay(amount > 12 ? Mathf.Max(60, 3000 / amount) : 250);
+                                    await GameClock.Delay(amount > 12 ? Mathf.Max(60, 3000 / amount) : 250);
                                 }
                                 else
                                 {
@@ -196,7 +196,7 @@ namespace FruitBlast
                     }
                 }
                 //Debug.Log($"{changeCount} changed to target of {chance}% chance {amount} amount and size {size} - checked {checkCount} times of size {new Vector2Int(x, y)}");
-                await Task.Delay(15);
+                await GameClock.Delay(15);
             }
             return changeCount;
         }
@@ -284,6 +284,25 @@ namespace FruitBlast
         {
             List<Vector2Int> result = new();
             result.AddRange(MatchBoard.Instance.queuedPops);
+
+            // L and T shapes (a run of three across meeting a run of three down) make a jam jar at
+            // the corner or crossing. Found before the line checks below so the crossing is still
+            // free to take the special; runs of five stay a harvest basket.
+            for (int cx = 0; cx < this.x; cx++)
+            {
+                for (int cy = 0; cy < this.y; cy++)
+                {
+                    var c = new Vector2Int(cx, cy);
+                    if (!IsSlot(c) || result.Contains(c)) continue;
+                    int l = Run(c, -1, 0), r = Run(c, 1, 0), d = Run(c, 0, -1), u = Run(c, 0, 1);
+                    int h = 1 + l + r, v = 1 + d + u;
+                    if (h < 3 || v < 3 || h >= 5 || v >= 5) continue;
+                    for (int i = -l; i <= r; i++) { var p = new Vector2Int(cx + i, cy); if (!result.Contains(p)) result.Add(p); }
+                    for (int i = -d; i <= u; i++) { var p = new Vector2Int(cx, cy + i); if (!result.Contains(p)) result.Add(p); }
+                    AddSpecial(c, MatchItem.Phase.bomb);
+                }
+            }
+
             for (int x = 0; x < this.x; x++)
             {
                 for (int y = 0; y < this.y; y++)
@@ -425,7 +444,8 @@ namespace FruitBlast
                         if (!result.Contains(new Vector2Int(x, y + 1)))
                         {
                             result.Add(new Vector2Int(x, y + 1));
-                            AddSpecial(new Vector2Int(x, y + 1), MatchItem.Phase.bomb);
+                            // a 2x2 square makes a bee (the "search" special)
+                            AddSpecial(new Vector2Int(x, y + 1), MatchItem.Phase.search);
                         }
                         if (!result.Contains(new Vector2Int(x + 1, y + 1)))
                         {
@@ -494,6 +514,19 @@ namespace FruitBlast
                 }
             }
         }
+        /// <summary>How many cells in a row from <paramref name="c"/> (not counting it) match its fruit.</summary>
+        int Run(Vector2Int c, int dx, int dy)
+        {
+            int n = 0;
+            var p = new Vector2Int(c.x + dx, c.y + dy);
+            while (IsSameItemID(c, p))
+            {
+                n++;
+                p = new Vector2Int(p.x + dx, p.y + dy);
+            }
+            return n;
+        }
+
         bool IsSameItemID(int a, int b, int x, int y)
         {
             return IsSameItemID(new(a, b), new(x, y));
@@ -603,7 +636,7 @@ namespace FruitBlast
         {
             int i = pos.x;
             int j = pos.y;
-            boardItems[i, j] = UnityEngine.Object.Instantiate(MatchBoard.Instance.UI.prefab, MatchBoard.Instance.UI.content);
+            boardItems[i, j] = CellSlotItemPool.Get(MatchBoard.Instance.UI.prefab, MatchBoard.Instance.UI.content);
             boardItems[i, j].transform.localPosition = MatchBoard.Instance.GetPosition(from);
             boardItems[i, j].Set(board[i, j]);
             boardItems[i, j].Move();
@@ -705,6 +738,52 @@ namespace FruitBlast
                 board[position.x, position.y] = clone.board[rand.x, rand.y];
                 boardItems[position.x, position.y]?.Set(board[position.x, position.y]);
             }
+        }
+
+        /// <summary>
+        /// Fixes a board with no possible swap. First it shuffles the pieces until a move exists
+        /// (preferring layouts without a ready-made match, so the reset doesn't play itself);
+        /// if no shuffle finds one - too few movable pieces, or too many colours - the normal
+        /// fruit are re-rolled from the level's colours instead.
+        /// </summary>
+        /// <returns>What ran, or null when the board already had a move.</returns>
+        public BoardResetKind? MakePlayable(IReadOnlyList<int> colours)
+        {
+            if (CheckMatchAvaliable()) return null;
+
+            const int ShuffleTries = 24;
+            for (int attempt = 0; attempt < ShuffleTries; attempt++)
+            {
+                Shuffle();
+                // late attempts accept a free match rather than failing over to a refill
+                if (CheckMatchAvaliable() && (attempt >= ShuffleTries / 2 || !HasAnyMatch()))
+                    return BoardResetKind.Shuffle;
+            }
+
+            if (colours == null || colours.Count == 0) return BoardResetKind.Shuffle;
+            const int RefillTries = 40;
+            for (int attempt = 0; attempt < RefillTries; attempt++)
+            {
+                foreach (var slot in board)
+                {
+                    if (slot == null || !slot.IsMovable || slot.phase is not (MatchItem.Phase.normal)) continue;
+                    if (MatchBoard.Instance._info.boardInfo[slot.pos.x, slot.pos.y].type is not SlotType.normal) continue;
+                    slot.id = colours[Random.Range(0, colours.Count)];
+                }
+                if (CheckMatchAvaliable() && (attempt >= RefillTries / 2 || !HasAnyMatch())) break;
+            }
+            foreach (var slot in board)
+                if (slot != null) boardItems[slot.pos.x, slot.pos.y]?.Set(slot);
+            return BoardResetKind.Refill;
+        }
+
+        /// <summary>Is any cell already part of a line of 3 or a 2x2?</summary>
+        public bool HasAnyMatch()
+        {
+            for (int i = 0; i < x; i++)
+                for (int j = 0; j < y; j++)
+                    if (HasMatchAt(new Vector2Int(i, j))) return true;
+            return false;
         }
         public struct SpecialInfo
         {

@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!200 &20000000
+ShaderVariantCollection:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: LostOasisSDFVariants
+  m_Shaders:
+  - first: {fileID: 4800000, guid: 920f30b99e508b94c8d68a9804fd55e1, type: 3}
+    second:
+      variants:
+      - keywords: 
+        passType: 0
+      - keywords: _BEVEL_ON _CORNER_ROUND_ON _HL_RECT
+        passType: 0
+      - keywords: _BEVEL_ON _CORNER_ROUND_ON _HL_RECT _OUTLINE_ON
+        passType: 0
+      - keywords: _CORNER_CHAMFER_ON _CORNER_ROUND_ON _EDGE_WOBBLE _SHADOW_ON _TEXTURE_ON _TEXTURE_TILED
+        passType: 0
+      - keywords: _CORNER_CHAMFER_ON _CORNER_ROUND_ON _SHADOW_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _CORNER_STEP_ON _OUTLINE_ON _TEXTURE_ON _TEXTURE_TILED
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE _INNERSHADOW_ON _OUTLINE_ON _PRINT_OFFSET _TEXTURE_ON _TEXTURE_TILED
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE _OUTLINE_ON _PATTERN_GINGHAM _PRINT_OFFSET _SHADOW_ON _STITCH_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE _OUTLINE_ON _PATTERN_NOISE _SHADOW_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE _OUTLINE_ON _PATTERN_NOISE _STITCH_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE _OUTLINE_ON _PRINT_OFFSET _SHADOW_ON _STITCH_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE _PATTERN_GINGHAM _SHADOW_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE _SHADOW_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE _SHADOW_ON _STITCH_ON _TEXTURE_ON _TEXTURE_TILED
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _EDGE_WOBBLE _SHADOW_ON _TEXTURE_ON _TEXTURE_TILED
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _GRADIENT_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _GRADIENT_ON _HL_RECT _OUTLINE_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _GRADIENT_ON _PATTERN_RAYS
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _GRADIENT_ON _SHADOW_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _HL_RECT
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _HL_RECT _OUTLINE_ON _PATTERN_CHECKER _SHADOW_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _INNERSHADOW_ON _STITCH_ON _TEXTURE_ON _TEXTURE_TILED
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _OUTLINE_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _OUTLINE_ON _PRINT_OFFSET
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _OUTLINE_ON _PRINT_OFFSET _SHADOW_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _OUTLINE_ON _STITCH_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _PATTERN_CHECKER
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _PATTERN_STRIPES
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _STITCH_ON
+        passType: 0
+      - keywords: _CORNER_ROUND_ON _STITCH_ON _TEXTURE_ON _TEXTURE_TILED
+        passType: 0
+      - keywords: _OUTLINE_ON _PRINT_OFFSET _SHAPE_STAR
+        passType: 0
+      - keywords: _OUTLINE_ON _SHAPE_STAR
+        passType: 0
+      - keywords: _OUTLINE_ON _SHAPE_STAR _TEXTURE_ON _TEXTURE_TILED
+        passType: 0

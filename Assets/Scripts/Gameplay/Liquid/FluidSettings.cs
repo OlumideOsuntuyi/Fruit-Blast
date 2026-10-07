@@ -1,7 +1,8 @@
 // FluidSettings.cs — FruitBlast Liquid mode visual parameters.
-// Create instances via Assets > Create > FruitBlast > Fluid Settings, or call
-// one of the static preset factories in code.  Assign to LiquidRenderer.settings;
-// hot-swap at runtime via LiquidRenderer.ApplySettings(newSettings).
+// The game loads Resources/Liquid/FluidSettings (created by Tools > Fruit Blast > Liquid >
+// Create Fluid Settings, and automatically when the editor opens) through LiquidBinder.
+// Extra instances: Assets > Create > FruitBlast > Fluid Settings, or one of the static preset
+// factories below.  Hot-swap at runtime via LiquidRenderer.ApplySettings(newSettings).
 
 using UnityEngine;
 
@@ -15,18 +16,34 @@ namespace FruitBlast
     [CreateAssetMenu(menuName = "FruitBlast/Fluid Settings", fileName = "FluidSettings_New")]
     public sealed class FluidSettings : ScriptableObject
     {
+        /// <summary>Name of the fluid shader (see Fluid_URP.shader).</summary>
+        public const string ShaderName = "FruitBlast/Fluid_URP";
+
+        /// <summary>Number of juice flavours a level can pick (1 orange, 2 berry, 3 apple, 4 grape).</summary>
+        public const int FlavourCount = 4;
+
+        // ── Rendering ───────────────────────────────────────────────────────────────
+
+        [Header("Rendering")]
+
+        [Tooltip("The fluid shader.  Referenced here so the shader is pulled into builds " +
+                 "together with this (Resources) asset; left empty it is looked up by name, " +
+                 "which can fail in a build if nothing else references the shader.")]
+        public Shader shader;
+
         // ── Colour ──────────────────────────────────────────────────────────────────
 
         [Header("Colour")]
 
-        [Tooltip("Depth-based colour gradient.  Left (t = 0) = surface colour; " +
-                 "Right (t = 1) = deep / far-wall colour.  Baked into a 64-texel " +
-                 "1-D texture and sampled per fragment.")]
+        [Tooltip("Colour gradient of the orange flavour (the default juice).  " +
+                 "Left (t = 0) = surface colour; Right (t = 1) = deep / far-wall colour.  " +
+                 "Baked into a 64-texel 1-D texture and sampled per fragment.  " +
+                 "The berry, apple and grape flavours use built-in gradients.")]
         public Gradient depthGradient = MakeDefaultGradient();
 
         [Tooltip("Overall opacity of the fluid layer (0 = invisible, 1 = fully opaque). " +
                  "Multiplied on top of any alpha in depthGradient.")]
-        [Range(0f, 1f)] public float alpha = 0.85f;
+        [Range(0f, 1f)] public float alpha = 0.9f;
 
         // ── Surface / Waves ──────────────────────────────────────────────────────────
 
@@ -37,18 +54,18 @@ namespace FruitBlast
 
         [Tooltip("Peak-to-trough height of the wave in cell units (0.08 = 8 % of one cell). " +
                  "Scaled down by viscosity at runtime.")]
-        [Range(0f, 0.5f)] public float waveAmplitude = 0.08f;
+        [Range(0f, 0.5f)] public float waveAmplitude = 0.10f;
 
         [Tooltip("Horizontal distance between consecutive wave crests, in cell units.")]
-        [Range(1f, 20f)] public float waveWavelength = 4f;
+        [Range(1f, 20f)] public float waveWavelength = 3.5f;
 
         [Tooltip("Wave travel speed in cell-widths per second.  " +
                  "Viscosity scales this down at runtime.")]
-        [Range(0f, 10f)] public float waveSpeed = 1.5f;
+        [Range(0f, 10f)] public float waveSpeed = 1.8f;
 
         [Tooltip("Number of summed sine octaves for a non-repetitive surface.  " +
                  "Keep at 1 on low-end devices; budget allows 2 on mid-range.")]
-        [Range(1, 3)] public int waveOctaves = 1;
+        [Range(1, 3)] public int waveOctaves = 2;
 
         // ── Noise ────────────────────────────────────────────────────────────────────
 
@@ -58,7 +75,7 @@ namespace FruitBlast
         public bool noiseEnabled = true;
 
         [Tooltip("±Brightness amount shifted by the noise pattern (0 = none, 0.5 = strong).")]
-        [Range(0f, 0.5f)] public float noiseAmount = 0.06f;
+        [Range(0f, 0.5f)] public float noiseAmount = 0.05f;
 
         [Tooltip("Spatial frequency of the noise pattern in UV space.  " +
                  "Higher values = tighter, smaller patches.")]
@@ -77,17 +94,17 @@ namespace FruitBlast
 
         [Tooltip("Bubbles spawned per second across the entire filled area (ambient rate). " +
                  "Scaled down by viscosity at runtime.")]
-        [Range(0f, 30f)] public float ambientBubbleRate = 4f;
+        [Range(0f, 30f)] public float ambientBubbleRate = 6f;
 
         [Tooltip("Smallest bubble world-space diameter (metres / units).")]
-        [Range(0.02f, 0.35f)] public float bubbleSizeMin = 0.04f;
+        [Range(0.02f, 0.35f)] public float bubbleSizeMin = 0.05f;
 
         [Tooltip("Largest bubble world-space diameter.")]
-        [Range(0.02f, 0.35f)] public float bubbleSizeMax = 0.12f;
+        [Range(0.02f, 0.35f)] public float bubbleSizeMax = 0.14f;
 
         [Tooltip("Base rise speed in world units per second.  " +
                  "Viscosity halves this at maximum.")]
-        [Range(0.05f, 4f)] public float bubbleRiseSpeed = 0.6f;
+        [Range(0.05f, 4f)] public float bubbleRiseSpeed = 0.7f;
 
         [Tooltip("Amplitude of horizontal sinusoidal wobble while rising (world units).")]
         [Range(0f, 0.5f)] public float bubbleWobbleAmplitude = 0.04f;
@@ -97,11 +114,11 @@ namespace FruitBlast
 
         [Tooltip("Bubble lifetime in seconds before it fades and is recycled. " +
                  "High viscosity stretches this.")]
-        [Range(0.3f, 6f)] public float bubbleLifetime = 1.8f;
+        [Range(0.3f, 6f)] public float bubbleLifetime = 1.6f;
 
         [Tooltip("Maximum simultaneous bubbles (pool size).  " +
                  "Excess spawns evict the oldest bubble.  Keep ≤ 32 on low-end.")]
-        [Range(4, 64)] public int bubblePoolSize = 20;
+        [Range(4, 64)] public int bubblePoolSize = 24;
 
         // ── Flow ─────────────────────────────────────────────────────────────────────
 
@@ -111,7 +128,7 @@ namespace FruitBlast
                  "0 = watery / lively (fast waves, fast bubbles, active noise).  " +
                  "1 = syrupy / heavy (slow everything).  " +
                  "Scales wave speed, noise scroll speed, bubble rate and rise speed at runtime.")]
-        [Range(0f, 1f)] public float viscosity = 0.2f;
+        [Range(0f, 1f)] public float viscosity = 0.15f;
 
         // ── Edge / Meniscus ───────────────────────────────────────────────────────────
 
@@ -121,7 +138,7 @@ namespace FruitBlast
         public bool edgeHighlightEnabled = true;
 
         [Tooltip("Brightness added at cell edges / the meniscus rim (0 = none, 1 = full white).")]
-        [Range(0f, 1f)] public float edgeHighlightStrength = 0.25f;
+        [Range(0f, 1f)] public float edgeHighlightStrength = 0.35f;
 
         // ── Fill Animation ────────────────────────────────────────────────────────────
 
@@ -130,7 +147,7 @@ namespace FruitBlast
         [Tooltip("Duration in seconds for a newly-filled cell to animate from empty to fully filled. " +
                  "The fill bleeds inward from the side adjacent to existing liquid, " +
                  "reading as flow entering the cell.")]
-        [Range(0.05f, 2f)] public float fillAnimDuration = 0.35f;
+        [Range(0.05f, 2f)] public float fillAnimDuration = 0.4f;
 
         // ── Refraction (performance kill-switch) ──────────────────────────────────────
 
@@ -145,11 +162,45 @@ namespace FruitBlast
         // ═════════════════════════════════════════════════════════════════════════════
         #region Gradient construction helpers
 
+        // Bright juice: golden surface, orange body, strawberry-pink depths.
         private static Gradient MakeDefaultGradient()
         {
-            return MakeGradient(new Color(0.45f, 0.80f, 1.00f),
-                                new Color(0.10f, 0.35f, 0.75f));
+            var g = new Gradient();
+            g.SetKeys(
+                new[]
+                {
+                    new GradientColorKey(new Color(1.00f, 0.80f, 0.30f), 0f),
+                    new GradientColorKey(new Color(1.00f, 0.55f, 0.20f), 0.55f),
+                    new GradientColorKey(new Color(0.96f, 0.30f, 0.45f), 1f),
+                },
+                new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) });
+            return g;
         }
+
+        static Gradient berryGradient, appleGradient, grapeGradient;
+
+        /// <summary>
+        /// The colour gradient of a juice flavour: 2 berry, 3 apple, 4 grape; anything else (0, 1)
+        /// is the orange juice of <see cref="depthGradient"/>.
+        /// </summary>
+        public Gradient GradientFor(int flavour)
+        {
+            switch (flavour)
+            {
+                case 2: return berryGradient ??= MakeGradient(new Color(1.00f, 0.55f, 0.70f), new Color(0.85f, 0.15f, 0.40f));
+                case 3: return appleGradient ??= MakeGradient(new Color(0.78f, 0.95f, 0.40f), new Color(0.30f, 0.70f, 0.20f));
+                case 4: return grapeGradient ??= MakeGradient(new Color(0.75f, 0.55f, 0.95f), new Color(0.42f, 0.18f, 0.70f));
+                default: return depthGradient;
+            }
+        }
+
+#if UNITY_EDITOR
+        // A freshly created asset picks up the fluid shader so builds include it.
+        private void Reset()
+        {
+            if (shader == null) shader = Shader.Find(ShaderName);
+        }
+#endif
 
         private static Gradient MakeGradient(Color surface, Color deep)
         {

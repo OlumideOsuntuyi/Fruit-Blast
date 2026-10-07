@@ -1,0 +1,20 @@
+{
+  "name": "com.lostoasis.sdf",
+  "displayName": "Lost Oasis SDF UI",
+  "version": "1.0.0",
+  "unity": "6000.0",
+  "description": "Graphic-SDF based uGUI components for URP mobile: SDFTitleBar (ribbons/banners), SDFStar, SDFRectangle. Bevel, drop/inner shadow, outline, gradation, dual rounding, specular highlights, procedural patterns and GPU-driven idle/active animation. One hand-written HLSL uber-shader with local shader_features so unused effects cost nothing.",
+  "keywords": [
+    "sdf",
+    "ui",
+    "ugui",
+    "urp",
+    "mobile",
+    "shader",
+    "ribbon",
+    "banner"
+  ],
+  "author": {
+    "name": "Lost Oasis"
+  }
+}

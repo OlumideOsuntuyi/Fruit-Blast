@@ -19,7 +19,6 @@ using UnityEngine.UI;
 
 public class MatchBoard : Singleton<MatchBoard>
 {
-    [SerializeField] private MatchAudio audioControl;
     [SerializeField] private MatchItem.PhaseDetails colorBombPhase;
     [SerializeField] private GameData info;
     public GameBoard board;
@@ -110,6 +109,8 @@ public class MatchBoard : Singleton<MatchBoard>
 
         info.state = GameData.GameState.running;
         Player.Instance.CanStartGame();
+        GameEvents.RaiseLevelStarted(info);
+        _ = ResolveNoMovesWhenVisible();
     }
 
     bool[,] BuildActiveArray()
@@ -133,7 +134,7 @@ public class MatchBoard : Singleton<MatchBoard>
 
     async Task HandleEndGame()
     {
-        while (popping) await Task.Delay(10);
+        while (popping) await GameClock.Delay(10);
         switch (info.state)
         {
             case GameData.GameState.target_reached:
@@ -159,7 +160,7 @@ public class MatchBoard : Singleton<MatchBoard>
         {
             info.UseMove();
             MakeRandomSpecial(slots);
-            await Task.Delay(delay);
+            await GameClock.Delay(delay);
         }
 
         for (int x = 0; x < board.board.GetLength(0); x++)
@@ -174,8 +175,8 @@ public class MatchBoard : Singleton<MatchBoard>
                     {
                         queuedPops.Add(pos);
                         await CheckMatches();
-                        while (popping) await Task.Delay(10);
-                        await Task.Delay(delay);
+                        while (popping) await GameClock.Delay(10);
+                        await GameClock.Delay(delay);
                     }
                 }
             }
@@ -234,6 +235,7 @@ public class MatchBoard : Singleton<MatchBoard>
         }
         else if (held && pressedCell != NoCell && !pressSwiped)
         {
+            DragFollow(pressedCell, pos - startPos);
             var dir = SwipeDirection(pos - startPos);
             if (dir != Vector2Int.zero)
             {
@@ -248,6 +250,7 @@ public class MatchBoard : Singleton<MatchBoard>
         {
             if (pressedCell != NoCell)
             {
+                DragFollow(pressedCell, Vector2.zero, release: true);
                 BoardInput.RaiseReleased(pressedCell);
                 if (!pressSwiped) OnTap(pressedCell);
             }
@@ -274,6 +277,26 @@ public class MatchBoard : Singleton<MatchBoard>
         return Mathf.Abs(delta.x) > Mathf.Abs(delta.y)
             ? (delta.x > 0 ? Vector2Int.right : Vector2Int.left)
             : (delta.y > 0 ? Vector2Int.up : Vector2Int.down);
+    }
+
+    /// <summary>
+    /// Fruit Stand: while the finger drags, the fruit follows it on a rubber band (up to 0.35 of a
+    /// cell), so the swap starts where the finger already is.
+    /// </summary>
+    void DragFollow(Vector2Int cell, Vector2 screenDelta, bool release = false)
+    {
+        if (!FruitBlast.UI.Farm.FarmTheme.Active.IsStand || FruitBlast.Quality.FarmQuality.CalmMotion) return;
+        if (!board.IsInBoard(cell)) return;
+        var item = board.boardItems[cell.x, cell.y];
+        if (item == null || item.popped || !board.CanSwapCell(cell)) return;
+        Vector3 home = GetPosition(cell);
+        if (release) { item.transform.localPosition = home; return; }
+        float cellPx = SwipeThresholdPixels() / 0.3f;
+        Vector2 d = screenDelta / Mathf.Max(1f, cellPx);                 // in cells
+        float m = d.magnitude;
+        if (m < 1e-3f) return;
+        float pulled = 0.35f * (1f - Mathf.Exp(-m * 3f));                // rubber band: gives less the further you pull
+        item.transform.localPosition = home + (Vector3)(d / m * pulled * UI.itemDistance);
     }
 
     float SwipeThresholdPixels()
@@ -341,6 +364,7 @@ public class MatchBoard : Singleton<MatchBoard>
             info.state = GameData.GameState.none;
 
         UI.Update(info);
+        if (info.state is GameData.GameState.running or GameData.GameState.paused) GameEvents.RaiseTick(info);
     }
 
     // ── Swipe / swap ──────────────────────────────────────────────────────────
@@ -416,9 +440,135 @@ public class MatchBoard : Singleton<MatchBoard>
             SwapSlotsFail(selected, endPos);
             GameEvents.RaiseSwapRejected(selected, endPos);
             matchFound = board.CheckMatchAvaliable();
-            if (!matchFound) { board.Shuffle(); await CheckMatches(); }
+            if (!matchFound) await ResolveNoMoves();
         }
-        audioControl.Switch(canSwitch);
+    }
+
+    // ── No moves: shuffle / refill ────────────────────────────────────────────
+
+    /// <summary>Milliseconds the "no more moves" banner reads before the pieces move.</summary>
+    const int ResetLeadMs = 750;
+    const float ResetHideSeconds = 0.22f, ResetShowSeconds = 0.38f;
+    bool resetting;
+
+    /// <summary>True while the board is being shuffled or refilled after running out of moves.</summary>
+    public bool IsResettingBoard => resetting;
+
+    /// <summary>The opening board can be stuck too: check once the loading screen has lifted.</summary>
+    async Task ResolveNoMovesWhenVisible()
+    {
+        var level = info;
+        float waited = 0f;
+        while (LoadingScreen.Current != null && LoadingScreen.Current.IsOpen && waited < 8f)
+        {
+            await GameClock.Delay(100);
+            waited += 0.1f;
+        }
+        await GameClock.Delay(400);
+        while (popping && info == level && info.state is GameData.GameState.running) await GameClock.Delay(50);
+        if (info == level) await ResolveNoMoves();
+    }
+
+    /// <summary>
+    /// Called whenever the board settles. If no swap can make a match, announces it
+    /// (<see cref="GameEvents.BoardResetStarted"/>), hides the pieces, shuffles them until a move
+    /// exists (or refills them when no shuffle can), pops them back in and raises
+    /// <see cref="GameEvents.BoardResetFinished"/>. Input is held for the whole reset.
+    /// </summary>
+    async Task ResolveNoMoves()
+    {
+        if (resetting || board == null || info == null || info.state is not GameData.GameState.running) return;
+        if (info.IsObjectiveComplete() || info.MovesLeft <= 0) return;
+        if (board.CheckMatchAvaliable()) return;
+
+        resetting = true;
+        popping = true;
+        SetTapSelection(NoCell);
+        GameEvents.RaiseBoardResetStarted();
+        await GameClock.Delay(ResetLeadMs);
+
+        var baseScale = new Dictionary<CellSlotItem, Vector3>();
+        foreach (var item in board.boardItems)
+            if (item != null && !item.popped) baseScale[item] = item.transform.localScale;
+
+        BoardResetKind kind;
+        if (FruitBlast.UI.Farm.FarmTheme.Active.IsStand && !FruitBlast.Quality.FarmQuality.CalmMotion)
+        {
+            // tossed like fruit in a basket: up they go, they change places in the air, down they come
+            await TossItems(baseScale, true);
+            kind = board.MakePlayable(info.data.acceptableTypes) ?? BoardResetKind.Shuffle;
+            await TossItems(baseScale, false);
+        }
+        else
+        {
+            await ScaleItems(baseScale, 1f, 0f, ResetHideSeconds, overshoot: false);
+            kind = board.MakePlayable(info.data.acceptableTypes) ?? BoardResetKind.Shuffle;
+            await ScaleItems(baseScale, 0f, 1f, ResetShowSeconds, overshoot: true);
+        }
+
+        GameEvents.RaiseBoardResetFinished(kind);
+        resetting = false;
+        popping = false;
+        await CheckMatches();
+    }
+
+    static async Task ScaleItems(Dictionary<CellSlotItem, Vector3> items, float from, float to, float seconds, bool overshoot)
+    {
+        float t = 0f;
+        while (t < seconds)
+        {
+            t += Mathf.Max(Time.deltaTime, 0.001f);
+            float k = Mathf.Clamp01(t / seconds);
+            float e = overshoot ? EaseOutBack(k) : k * k;
+            float s = Mathf.LerpUnclamped(from, to, e);
+            foreach (var kv in items)
+                if (kv.Key != null) kv.Key.transform.localScale = kv.Value * s;
+            await GameClock.NextFrame();
+        }
+        foreach (var kv in items)
+            if (kv.Key != null) kv.Key.transform.localScale = kv.Value * to;
+    }
+
+    /// <summary>Half of the basket toss: rising (and shrinking a little) or falling back into place.</summary>
+    async Task TossItems(Dictionary<CellSlotItem, Vector3> items, bool up)
+    {
+        const float Seconds = 0.32f;
+        float height = 1.4f * UI.itemDistance;
+        var home = new Dictionary<CellSlotItem, (Vector3 pos, float spin, float delay)>();
+        foreach (var kv in items)
+            if (kv.Key != null)
+                home[kv.Key] = (GetPosition(kv.Key.Position), UnityEngine.Random.Range(-240f, 240f), UnityEngine.Random.Range(0f, 0.08f));
+        float t = 0f;
+        while (t < Seconds + 0.08f)
+        {
+            t += Mathf.Max(Time.deltaTime, 0.001f);
+            foreach (var kv in home)
+            {
+                var it = kv.Key;
+                if (it == null) continue;
+                float k = Mathf.Clamp01((t - kv.Value.delay) / Seconds);
+                float h = up ? 1f - (1f - k) * (1f - k) : 1f - k * k;           // ease out going up, in coming down
+                it.transform.localPosition = kv.Value.pos + Vector3.up * (height * h);
+                it.transform.localRotation = Quaternion.Euler(0f, 0f, kv.Value.spin * (up ? k : 1f - k));
+                it.transform.localScale = items[it] * Mathf.Lerp(1f, 0.8f, h);
+            }
+            await GameClock.NextFrame();
+        }
+        foreach (var kv in home)
+        {
+            if (kv.Key == null) continue;
+            kv.Key.transform.localRotation = Quaternion.identity;
+            kv.Key.transform.localScale = items[kv.Key] * (up ? 0.8f : 1f);
+            kv.Key.transform.localPosition = kv.Value.pos + (up ? Vector3.up * height : Vector3.zero);
+            if (!up) kv.Key.PlayJuice(kv.Key.Land(0.6f));
+        }
+    }
+
+    static float EaseOutBack(float k)
+    {
+        const float c1 = 1.70158f, c3 = c1 + 1f;
+        float m = k - 1f;
+        return 1f + c3 * m * m * m + c1 * m * m;
     }
 
     /// <summary>Player swap: both fruit travel on arcs (the moved one lifts over the other).</summary>
@@ -531,12 +681,10 @@ public class MatchBoard : Singleton<MatchBoard>
         var matchedItems = board.Check();
         queuedPops.Clear();
         bool checkGrav = matchedItems.Count > 0;
-        bool postMove = info.MovesLeft < info.data.maxMoves;
         bool special = false;
 
         if (matchedItems.Count > 0)
         {
-            if (combo > 1 && postMove) audioControl.groups[0].Play(combo - 1);
             int scoreBefore = info.CurrentScore;
             Vector2 centroid = Vector2.zero;
             System.Array.Clear(cascadeIdTally, 0, cascadeIdTally.Length);
@@ -557,14 +705,15 @@ public class MatchBoard : Singleton<MatchBoard>
         }
         else
         {
-            if (combo > 3 && postMove) audioControl.groups[1].Play();
+            if (combo > 1) GameEvents.RaiseChainEnded(combo - 1);
             combo = 1;
         }
 
         board.MakeSpecial();
-        await Task.Delay(special ? 500 : 200);
+        await GameClock.Delay(special ? 500 : 200);
         if (checkGrav)
         {
+            GameEvents.RaiseBeforeGravity(matchedItems);
             popping = false;
             await CheckGravity();
         }
@@ -573,14 +722,17 @@ public class MatchBoard : Singleton<MatchBoard>
             // The move has fully settled: streams carry fruit along and jam spreads, then refill.
             turnPending = false;
             bool changed = turn != null && turn.Run();
-            if (changed) await Task.Delay(320);
+            if (changed) await GameClock.Delay(320);
             popping = false;
             if (changed) await CheckGravity();
+            else await ResolveNoMoves();
         }
         else
         {
             if (info.state is not GameData.GameState.running) turnPending = false;
             popping = false;
+            // the board has settled: a layout with no possible swap is shuffled right away
+            if (!turnPending) await ResolveNoMoves();
         }
     }
 
@@ -607,7 +759,7 @@ public class MatchBoard : Singleton<MatchBoard>
         if (slot.phase is MatchItem.Phase.horizontalStriped
                        or MatchItem.Phase.verticalStriped
                        or MatchItem.Phase.colorbomb)
-        { PopSpecial(slot); Handheld.Vibrate(); }
+        { PopSpecial(slot); if (FruitBlast.UI.Farm.FarmPrefs.Vibration) Handheld.Vibrate(); }
 
         var item = board.boardItems[slot.pos.x, slot.pos.y];
         info.OnPop(slot, combo);
@@ -785,8 +937,22 @@ public class MatchBoard : Singleton<MatchBoard>
         }
     }
 
+    /// <summary>
+    /// Picks where the bee flies: a goal tile if there is one (goal fruit, iced or tied fruit),
+    /// otherwise a fruit of its own colour.
+    /// </summary>
     internal Slot ActivateSearch(Slot start)
     {
+        List<Slot> goals = new();
+        for (int x = 0; x < info.size.x; x++)
+            for (int y = 0; y < info.size.y; y++)
+            {
+                var s = board.Get(x, y);
+                if (s == null || s.pos == start.pos || board.boardItems[x, y] == null || board.boardItems[x, y].popped) continue;
+                if (s.phase == MatchItem.Phase.target || s.HasOverlay) goals.Add(s);
+            }
+        if (goals.Count > 0) return goals[UnityEngine.Random.Range(0, goals.Count)];
+
         List<Slot> slots = new();
         for (int x = 0; x < info.size.x; x++)
             for (int y = info.size.y - 1; y > 0; y--)
@@ -815,7 +981,7 @@ public class MatchBoard : Singleton<MatchBoard>
         if (FruitFX.Instance != null) FruitFX.Instance.ClearAll();
         UI.boardBG.SetBoard(Vector2Int.zero, null);
         UI.boardMask.sprite = null;
-        MegaUtils.ClearChildren(UI.content);
+        CellSlotItemPool.ReleaseChildren(UI.content);
     }
 
     internal MatchItem.PhaseDetails GetColorBombPhase() => colorBombPhase;
@@ -827,6 +993,7 @@ public class MatchBoard : Singleton<MatchBoard>
             : GameData.GameState.running;
 
         ScreenManager.Set("Game", info.state is GameData.GameState.paused ? "paused" : "unpaused");
+        GameEvents.RaiseStateChanged(info.state);
     }
 
     public void OnGoToMainMenu()
@@ -917,7 +1084,10 @@ public class MatchBoard : Singleton<MatchBoard>
             }
 
             float targetScore = Instance.info.data.targetScore;
-            resultPanelStars.Set(LevelInfo.CalculateStars(Instance.info.CurrentScore, targetScore));
+            int earned = LevelInfo.CalculateStars(Instance.info.CurrentScore, targetScore);
+            resultPanelStars.Set(earned);
+            GameEvents.RaiseGameOver(new GameOverInfo(won, Instance.info.level, Instance.info.CurrentScore,
+                                                      Instance.info.data.targetScore, won ? Mathf.Max(1, earned) : earned));
 
             float time = 0f, length = 1f;
             while (time < length)
@@ -926,7 +1096,7 @@ public class MatchBoard : Singleton<MatchBoard>
                 float score = Mathf.Lerp(0, Instance.info.CurrentScore, time / length);
                 int stars = LevelInfo.CalculateStars(score, targetScore);
                 finalScore.text = MegaUtils.AddCommasToNumber((int)score);
-                await Task.Delay(Mathf.RoundToInt(Time.deltaTime * 1000));
+                await GameClock.NextFrame();
             }
         }
     }

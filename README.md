@@ -16,6 +16,10 @@ juice stains, rivers, conveyors and shifting gravity, across four animated world
 - **Art, effects and tools reference:** [Assets/Content/FruitArt/README.md](Assets/Content/FruitArt/README.md)
 - **Marketing screenshots (1080 × 1920):** [Docs/Marketing](Docs/Marketing) (captioned store images, plus raw captures in `raw/`)
 - **Older integration notes:** [Docs/INTEGRATION_NOTES.md](Docs/INTEGRATION_NOTES.md)
+- **Farm UI, farm friends, audio cues and the board reset:** [Docs/FARM_UI.md](Docs/FARM_UI.md)
+- **Audio cue list (where to place clips):** [Docs/AUDIO_CUES.md](Docs/AUDIO_CUES.md)
+- **Match-3 UI and flow research:** [Docs/Research/MATCH3_UI_RESEARCH.md](Docs/Research/MATCH3_UI_RESEARCH.md)
+- **New gameplay ideas and pacing plan:** [Docs/GAMEPLAY_IDEAS.md](Docs/GAMEPLAY_IDEAS.md)
 
 ---
 
@@ -26,7 +30,7 @@ juice stains, rivers, conveyors and shifting gravity, across four animated world
 | **Fruit pieces** | Blueberry, cucumber, orange, grapes, apple and pineapple, each with striped (horizontal and vertical), wrapped-bomb, fish, target and frozen variants, plus a sprinkled colour bomb. |
 | **Specials and combos** | Lines of 4 make striped fruit, 2×2 squares make bombs, lines of 5 make colour bombs; any two specials swapped together fire at once. |
 | **Board tiles** | Honey, crates, stone and spreading jam (blockers), ice and chains (overlays), juice stains (floor), streams that carry fruit or wash it off the board, per-cell gravity with spawners, holes in any shape. |
-| **Modes** | Collect, Score, Thaw, Unchain, Clean, Demolish, Freedom (and Liquid, off by default; see *Known limits*). |
+| **Modes** | Collect, Score, Thaw, Unchain, Clean, Demolish, Freedom and Liquid (juice that flows into cleared cells). |
 | **1000 levels** | Designed and play-tested by the procedural Level Agent: mechanics arrive one at a time, then mix; every level's moves are tuned against a difficulty curve. |
 | **Four animated worlds** | Sunny Farm, Tropical Beach, Fruit Orchard, Sunset Bay: swaying trees and grass, drifting clouds, a turning windmill, rolling surf, a lighthouse beam, lanterns, fireflies. |
 | **Cloud loading screen** | Clouds sweep in, cover the screen with the title, hopping fruit, a tip and a progress bar, then part as the board pops in. |
@@ -37,16 +41,19 @@ juice stains, rivers, conveyors and shifting gravity, across four animated world
 
 ## Requirements
 
-- **Unity 6000.3.3f1** (the project version) with the **Universal Render Pipeline** (17.3).
+- **Unity 6000.6.0f1** (the project version) with the **Universal Render Pipeline** (17.6).
 - Packages from `Packages/manifest.json`: TextMeshPro / uGUI, Addressables, the 2D feature
-  set, `com.coffee.ui-effect` and `com.tlabaltoh.sdf-ui-toolkit` (both from Git).
+  set, `com.coffee.ui-effect` and `com.tlabaltoh.sdf-ui-toolkit` (both from Git), and
+  `com.arkplay.avatars` (the ArkPlay avatar SDK, installed from a local tarball: `npm run unity:pack` in
+  the ArkPlay repository writes it to `dist/unity/`).
 - **Target:** Android (touch), with mouse input in the editor. ASTC texture compression.
 - To regenerate the art: Python 3.9+ with `numpy scipy opencv-python pillow` (see *Content pipeline*).
 
 ## Getting started
 
-1. Open the project in Unity 6000.3.3f1 and open `Assets/Main.unity`.
-2. Press **Play**. The main menu lists the 1000 levels from `Assets/Resources/Levels/FruitLevels.json`.
+1. Open the project in Unity 6000.6.0f1 and open `Assets/Main.unity`.
+2. Press **Play**. The farm map shows the 1000 levels from `Assets/Resources/Levels/FruitLevels.json`, one
+   20-level area at a time (arrows or a sideways swipe change area). See [Docs/FARM_UI.md](Docs/FARM_UI.md).
 3. To edit a level: **FruitBlast ▸ Board Creator**, pick it in the list, paint, then **▶ Playtest**.
 4. To regenerate the pack: **FruitBlast ▸ Level Agent ▸ Generate 1000 levels ▸ Write to level pack**.
 
@@ -187,9 +194,13 @@ Details of every atlas, effect and shader: [Assets/Content/FruitArt/README.md](A
 
 ## Known limits
 
-- **Liquid levels** need a `LiquidRenderer` wired into the scene (it needs a `FluidSettings`
-  asset); without it the liquid fills invisibly. The Level Agent leaves Liquid out until
-  *Liquid levels* is ticked in its window.
+- **Liquid levels** are drawn by `LiquidBinder` (no scene wiring). It loads
+  `Resources/Liquid/FluidSettings`, which the editor creates the first time it opens (or on demand
+  with **Tools ▸ Fruit Blast ▸ Liquid ▸ Create Fluid Settings**); without the asset the juice still
+  shows with built-in defaults, but the fluid shader is only guaranteed to be in a build when the
+  asset exists. The pack has 20 Liquid levels (the first is level 96); the Level Agent adds more
+  when *Liquid levels* is ticked in its window. See the Liquid section of
+  [Docs/GAMEPLAY.md](Docs/GAMEPLAY.md).
 - **Fish** have art and effects but no rule creates them yet (a hook for boosters).
 - Levels from the older `levels.bin` keep working, but they don't use the new tiles or backdrops
   unless they're edited in the Board Creator.

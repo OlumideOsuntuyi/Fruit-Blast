@@ -1,32 +1,19 @@
 // LiquidRenderer.cs — FruitBlast Liquid mode visual layer controller.
 //
-// Attach to any persistent scene GameObject.  Assign 'board' and 'settings' in the
-// inspector (board auto-located if null).
+// ── Wiring (automatic) ───────────────────────────────────────────────────────────────
 //
-// ── Wiring to LevelModeRunner (the only touch-point outside this file) ────────────
+//   Nothing has to be added to a scene.  LiquidBinder (booted at runtime) creates one
+//   LiquidRenderer object, gives it Resources/Liquid/FluidSettings, and binds it to the
+//   LevelModeRunner:
 //
-//   Add three members to LevelModeRunner (do NOT change its existing logic):
+//     runner.LiquidReady    -> renderer.Bind(system, boardSize, gravity, flavour)
+//     runner.GravityShifted -> renderer.SetGravity(gravity)
+//     runner.LiquidEnded    -> the renderer stays until the board leaves the screen
 //
-//     public LiquidSystem ActiveLiquid { get; private set; }
-//     public event System.Action<LiquidSystem, Vector2Int, LevelInfo.Gravity> LiquidReady;
-//     public event System.Action LiquidEnded;
-//
-//   In the block where the LiquidSystem is initialised (after Initialize()):
-//     ActiveLiquid = _liquidSystem;
-//     LiquidReady?.Invoke(_liquidSystem, levelInfo.data.board.size, levelInfo.data.gravity);
-//                                                   ^^^^^^^^^^^^^^^^^^^^^ adjust to real fields
-//
-//   In the teardown block (before clearing _liquidSystem):
-//     LiquidEnded?.Invoke();
-//     ActiveLiquid = null;
-//
-//   Then in a scene bootstrap / Awake:
-//     var runner = FindObjectOfType<LevelModeRunner>();
-//     runner.LiquidReady  += (sys, sz, grav) => liquidRenderer.Bind(sys, sz, grav);
-//     runner.LiquidEnded  += ()              => liquidRenderer.Unbind();
-//     // If the runner already has a live system when the renderer registers late:
-//     if (runner.ActiveLiquid != null)
-//         liquidRenderer.Bind(runner.ActiveLiquid, boardSize, gravity);
+//   The renderer takes the board from MatchBoard.UI.boardBG (BoardGraphic) when 'board' is
+//   not assigned, sorts between the board background and the fruit, and redraws itself from
+//   LiquidSystem.Cells on Bind (so a late bind, a pause or a resumed game show the right
+//   layout).  To use it by hand: add the component, assign 'settings' and call Bind().
 
 using System.Collections.Generic;
 using UnityEngine;
@@ -43,25 +30,26 @@ namespace FruitBlast
     /// per-frame GC allocations after <see cref="Bind"/> is called.
     /// </summary>
     [DisallowMultipleComponent]
+    [AddComponentMenu("")]
     public sealed class LiquidRenderer : MonoBehaviour
     {
         // ── Inspector ────────────────────────────────────────────────────────────────
 
-        [Tooltip("Visual parameters.  Assign a FluidSettings asset; " +
+        [Tooltip("Visual parameters.  LiquidBinder assigns Resources/Liquid/FluidSettings; " +
                  "hot-swap at runtime via ApplySettings().")]
         public FluidSettings settings;
 
         [Tooltip("The BoardGraphic used for cell-to-world mapping and resize events. " +
-                 "Auto-located via FindObjectOfType if left null.")]
+                 "Auto-located (FindAnyObjectByType) if left null.")]
         public BoardGraphic board;
 
         [Tooltip("Sorting layer name for the fluid quad.  " +
                  "Must sit between the board-background layer and the tile layer.")]
         public string sortingLayerName = "Default";
 
-        [Tooltip("Sorting order for the fluid quad within its layer.  " +
-                 "Bubbles render at sortingOrder + 1.")]
-        public int sortingOrder = 0;
+        [Tooltip("Sorting order for the fluid quad within its layer (see BoardLayers): above the board " +
+                 "surface, below stream water, stains and the fruit.  Bubbles render at sortingOrder + 1.")]
+        public int sortingOrder = BoardLayers.Liquid;
 
         [Tooltip("Z offset applied to the quad so it renders in front of the board sprite " +
                  "without z-fighting.")]
@@ -101,6 +89,9 @@ namespace FruitBlast
         private byte[]          _fillBytes;
         private bool            _fillDirty;
 
+        // Logical fill, one flag per cell (set at once; _fillBytes eases in over the fill animation).
+        private bool[]          _filledFlags;
+
         // Surface texture: RFloat, one float per strip.
         // "Strip" = column for vertical gravity, row for horizontal gravity.
         private Texture2D       _surfaceTex;
@@ -111,8 +102,10 @@ namespace FruitBlast
         private Texture2D       _gradTex;
         private readonly Color[] _gradPixels = new Color[64];
 
-        // Bubble pool + shared circle sprite.
+        // Bubble pool + shared circle sprite.  The bubbles hang off an unscaled root: this object's
+        // transform is stretched to the board size, which would scale every bubble with it.
         private LiquidBubblePool _bubblePool;
+        private Transform        _bubbleRoot;
         private Sprite           _bubbleSprite;
         private Texture2D        _bubbleTex;
 
@@ -121,6 +114,8 @@ namespace FruitBlast
         private LiquidSystem      _liquid;
         private Vector2Int        _boardSize;
         private LevelInfo.Gravity _gravity;
+        private int               _flavour;
+        private BoardGraphic      _hookedBoard;
 
         // ── Fill-animation ring buffer ────────────────────────────────────────────────
         // Capped at 256 entries (maximum simultaneous animating cells).
@@ -155,19 +150,7 @@ namespace FruitBlast
             _mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             _mr.receiveShadows    = false;
 
-            // Create material from shader.
-            var shader = Shader.Find("FruitBlast/Fluid_URP");
-            if (shader == null)
-            {
-                Debug.LogError("[LiquidRenderer] Cannot find shader 'FruitBlast/Fluid_URP'. " +
-                               "Make sure the .shader file is imported and the shader is " +
-                               "included via Graphics Settings > Always Included Shaders " +
-                               "(or referenced by a Material asset already in the build).");
-                enabled = false;
-                return;
-            }
-            _mat = new Material(shader) { name = "LiquidFluid_Mat" };
-            _mr.sharedMaterial = _mat;
+            // The material is created on the first Bind, once the settings (and their shader) are known.
 
             // Build the unit centred quad mesh.
             _mesh = BuildQuadMesh();
@@ -188,6 +171,7 @@ namespace FruitBlast
         private void OnDestroy()
         {
             _bubblePool?.Destroy();
+            if (_bubbleRoot  != null) Destroy(_bubbleRoot.gameObject);
             if (_mesh        != null) Destroy(_mesh);
             if (_mat         != null) Destroy(_mat);
             if (_fillMask    != null) Destroy(_fillMask);
@@ -198,7 +182,7 @@ namespace FruitBlast
 
         private void LateUpdate()
         {
-            if (_liquid == null || !gameObject.activeSelf) return;
+            if (_liquid == null || _fillBytes == null || !gameObject.activeSelf) return;
 
             float dt = Time.deltaTime;
 
@@ -260,31 +244,36 @@ namespace FruitBlast
         /// <param name="system">The active <see cref="LiquidSystem"/> for this level.</param>
         /// <param name="boardSize">Board dimensions in cells (width × height).</param>
         /// <param name="gravity">Gravity direction for this level.</param>
-        public void Bind(LiquidSystem system, Vector2Int boardSize, LevelInfo.Gravity gravity)
+        /// <param name="flavour">Juice flavour: 1 orange, 2 berry, 3 apple, 4 grape (0 = the settings' own gradient).</param>
+        public void Bind(LiquidSystem system, Vector2Int boardSize, LevelInfo.Gravity gravity, int flavour = 0)
         {
             if (system == null) return;
             Unbind();   // clean up any previous binding
+            if (!EnsureMaterial()) return;
 
             // Resolve board reference.
             if (board == null)
-                board = FindObjectOfType<BoardGraphic>();
+                board = FindAnyObjectByType<BoardGraphic>();
 
             _liquid    = system;
             _boardSize = boardSize;
             _gravity   = gravity;
+            _flavour   = flavour;
 
             // Subscribe to liquid events.
             _liquid.SlotFilled += OnSlotFilled;
             _liquid.Reset      += OnReset;
+            _liquid.Restored   += OnRestored;
 
             // Subscribe to board resize.
-            if (board != null)
-                board.onResized.AddListener(OnBoardResized);
+            _hookedBoard = board;
+            if (_hookedBoard != null)
+                _hookedBoard.onResized.AddListener(OnBoardResized);
 
             // Allocate / reallocate textures for this board.
             AllocateTextures();
 
-            // Bake gradient (depends on settings).
+            // Bake gradient (depends on settings and flavour).
             BakeGradient();
 
             // Recreate bubble pool (pool size may have changed via settings).
@@ -293,8 +282,12 @@ namespace FruitBlast
             // Push all settings to material.
             PushSettingsToMaterial();
 
-            // Size and position the quad.
+            // Sort between the board background and the fruit, then size and position the quad.
+            ApplySorting();
             AlignToBoard();
+
+            // Draw what is already filled (the seed cell is filled before the renderer binds).
+            SyncFromLiquid(animate: true);
 
             gameObject.SetActive(true);
         }
@@ -309,11 +302,13 @@ namespace FruitBlast
             {
                 _liquid.SlotFilled -= OnSlotFilled;
                 _liquid.Reset      -= OnReset;
+                _liquid.Restored   -= OnRestored;
                 _liquid = null;
             }
 
-            if (board != null)
-                board.onResized.RemoveListener(OnBoardResized);
+            if (_hookedBoard != null)
+                _hookedBoard.onResized.RemoveListener(OnBoardResized);
+            _hookedBoard = null;
 
             _bubblePool?.RecycleAll();
             _bubbleTimer = 0f;
@@ -321,6 +316,30 @@ namespace FruitBlast
             _filledCells.Clear();
 
             gameObject.SetActive(false);
+        }
+
+        /// <summary>True while the renderer is bound to a level's liquid and visible.</summary>
+        public bool IsBound => _liquid != null;
+
+        /// <summary>
+        /// Turns the fluid to a new gravity direction (gravity-shift modifier): the surface is rebuilt
+        /// for the new orientation and bubbles rise the other way.
+        /// </summary>
+        public void SetGravity(LevelInfo.Gravity gravity)
+        {
+            if (_liquid == null || gravity == _gravity) return;
+            _gravity = gravity;
+            _bubblePool?.SetGravity(gravity);
+            AllocateSurfaceTexture();          // strips are columns or rows, depending on the axis
+            RebuildSurfaceFull();
+            if (_mat != null) _mat.SetFloat(P_GravityDir, (float)_gravity);
+        }
+
+        /// <summary>Changes the juice flavour of the bound liquid (see <see cref="Bind"/>).</summary>
+        public void SetFlavour(int flavour)
+        {
+            _flavour = flavour;
+            if (_liquid != null) BakeGradient();
         }
 
         /// <summary>Spawns <paramref name="count"/> bubbles at the given board cell.</summary>
@@ -350,6 +369,8 @@ namespace FruitBlast
         public void ApplySettings(FluidSettings s)
         {
             settings = s;
+            if (_mat != null && s != null && s.shader != null && _mat.shader != s.shader)
+                _mat.shader = s.shader;
             if (_liquid == null) return;    // not bound yet; will apply on next Bind
             BakeGradient();
             RecreateBubblePool();
@@ -372,39 +393,7 @@ namespace FruitBlast
 
         private void OnSlotFilled(Vector2Int pos)
         {
-            if (pos.x < 0 || pos.y < 0 || pos.x >= _boardSize.x || pos.y >= _boardSize.y)
-                return;
-
-            int flatIdx = pos.y * _boardSize.x + pos.x;
-
-            // Only start animation if the cell is not already animating or full.
-            // (Duplicate events should not occur, but guard anyway.)
-            if (_fillBytes[flatIdx] >= 255) return;
-
-            // Start fill animation from the current fill level
-            // (usually 0, but handles partial fill gracefully).
-            float startT = _fillBytes[flatIdx] / 255f;
-
-            // Find or reuse an animation slot.
-            if (_animCount < MaxAnims)
-            {
-                _animBuf[_animCount++] = new FillAnim
-                {
-                    byteIdx = flatIdx,
-                    t       = startT,
-                };
-            }
-            else
-            {
-                // Buffer full: set the cell to full immediately instead of animating.
-                _fillBytes[flatIdx] = 255;
-                _fillDirty = true;
-                Debug.LogWarning("[LiquidRenderer] Fill-animation buffer full; " +
-                                 "cell set to full immediately.");
-            }
-
-            // Track for ambient bubble spawning.
-            _filledCells.Add(pos);
+            if (!AddFilled(pos, animate: true)) return;
 
             // Update surface texture for this strip.
             UpdateSurfaceForStrip(pos);
@@ -413,7 +402,8 @@ namespace FruitBlast
 
         private void OnReset()
         {
-            if (_fillBytes  != null) System.Array.Clear(_fillBytes,  0, _fillBytes.Length);
+            if (_fillBytes   != null) System.Array.Clear(_fillBytes,   0, _fillBytes.Length);
+            if (_filledFlags != null) System.Array.Clear(_filledFlags, 0, _filledFlags.Length);
             if (_surfaceData != null) System.Array.Clear(_surfaceData, 0, _surfaceData.Length);
 
             _animCount = 0;
@@ -422,6 +412,66 @@ namespace FruitBlast
             _filledCells.Clear();
             _bubblePool?.RecycleAll();
             _bubbleTimer = 0f;
+        }
+
+        // A resumed game replaced the whole filled set: redraw it at once.
+        private void OnRestored()
+        {
+            SyncFromLiquid(animate: false);
+        }
+
+        // Marks a cell filled (at once in the logical flags; the mask byte eases in when animating).
+        // False when the cell is outside the board or already filled.
+        private bool AddFilled(Vector2Int pos, bool animate)
+        {
+            if (_fillBytes == null || _filledFlags == null) return false;
+            if (pos.x < 0 || pos.y < 0 || pos.x >= _boardSize.x || pos.y >= _boardSize.y)
+                return false;
+
+            int flatIdx = pos.y * _boardSize.x + pos.x;
+            if (_filledFlags[flatIdx]) return false;
+            _filledFlags[flatIdx] = true;
+
+            if (animate && _animCount < MaxAnims)
+            {
+                _animBuf[_animCount++] = new FillAnim
+                {
+                    byteIdx = flatIdx,
+                    t       = _fillBytes[flatIdx] / 255f,
+                };
+            }
+            else
+            {
+                // Restoring, or the buffer is full: set the cell to full immediately.
+                _fillBytes[flatIdx] = 255;
+                _fillDirty = true;
+                if (animate)
+                    Debug.LogWarning("[LiquidRenderer] Fill-animation buffer full; " +
+                                     "cell set to full immediately.");
+            }
+
+            // Track for ambient bubble spawning.
+            _filledCells.Add(pos);
+            return true;
+        }
+
+        // Clears the drawn state and redraws it from LiquidSystem.Cells.
+        private void SyncFromLiquid(bool animate)
+        {
+            if (_liquid == null || _fillBytes == null) return;
+
+            System.Array.Clear(_fillBytes,   0, _fillBytes.Length);
+            System.Array.Clear(_filledFlags, 0, _filledFlags.Length);
+            _animCount = 0;
+            _filledCells.Clear();
+            _bubblePool?.RecycleAll();
+            _bubbleTimer = 0f;
+
+            foreach (var cell in _liquid.Cells)
+                AddFilled(cell, animate);
+
+            RebuildSurfaceFull();
+            _fillDirty = true;
         }
 
         private void OnBoardResized()
@@ -451,14 +501,33 @@ namespace FruitBlast
                     name       = "LiquidFillMask",
                 };
             }
-            _fillBytes = new byte[totalCells];  // zero = empty
+            _fillBytes   = new byte[totalCells];  // zero = empty
+            _filledFlags = new bool[totalCells];
             _fillMask.SetPixelData<byte>(_fillBytes, 0);
             _fillMask.Apply(false, false);
             _mat.SetTexture(P_FillMask, _fillMask);
 
-            // Surface texture ── RFloat, one float per strip.
-            // For vertical gravity (down/up):   stripCount = boardWidth.
-            // For horizontal gravity (left/right): stripCount = boardHeight.
+            AllocateSurfaceTexture();
+
+            // Gradient texture ── RGBA32, 64 × 1.
+            if (_gradTex == null)
+            {
+                _gradTex = new Texture2D(64, 1, TextureFormat.RGBA32, mipChain: false)
+                {
+                    wrapMode   = TextureWrapMode.Clamp,
+                    filterMode = FilterMode.Bilinear,
+                    name       = "LiquidGradTex",
+                };
+            }
+            _mat.SetTexture(P_GradientTex, _gradTex);
+        }
+
+        // Surface texture ── RFloat, one float per strip.
+        // For vertical gravity (down/up):   stripCount = boardWidth.
+        // For horizontal gravity (left/right): stripCount = boardHeight.
+        // Recreated when the gravity axis changes; refill it with RebuildSurfaceFull().
+        private void AllocateSurfaceTexture()
+        {
             bool isHorizontal = (_gravity == LevelInfo.Gravity.left ||
                                   _gravity == LevelInfo.Gravity.right);
             int stripCount = isHorizontal ? _boardSize.y : _boardSize.x;
@@ -478,26 +547,38 @@ namespace FruitBlast
             _surfaceTex.SetPixelData<float>(_surfaceData, 0);
             _surfaceTex.Apply(false, false);
             _mat.SetTexture(P_SurfaceTex, _surfaceTex);
-
-            // Gradient texture ── RGBA32, 64 × 1.
-            if (_gradTex == null)
-            {
-                _gradTex = new Texture2D(64, 1, TextureFormat.RGBA32, mipChain: false)
-                {
-                    wrapMode   = TextureWrapMode.Clamp,
-                    filterMode = FilterMode.Bilinear,
-                    name       = "LiquidGradTex",
-                };
-            }
-            _mat.SetTexture(P_GradientTex, _gradTex);
         }
 
-        // Bakes FluidSettings.depthGradient into _gradTex (64 RGBA texels).
+        // Creates the material from the settings' shader (or, failing that, a lookup by name).
+        // False when the shader cannot be found.
+        private bool EnsureMaterial()
+        {
+            if (_mat != null) return true;
+
+            var shader = settings != null ? settings.shader : null;
+            if (shader == null) shader = Shader.Find(FluidSettings.ShaderName);
+            if (shader == null)
+            {
+                Debug.LogError("[LiquidRenderer] Cannot find shader '" + FluidSettings.ShaderName + "'. " +
+                               "Assign it to the Shader field of Resources/Liquid/FluidSettings " +
+                               "(Tools > Fruit Blast > Liquid > Create Fluid Settings does this).");
+                return false;
+            }
+
+            // Queue 3000 (the sprite queue) so the sorting layer / order alone decide where the
+            // fluid sits relative to the board sprite and the fruit.
+            _mat = new Material(shader) { name = "LiquidFluid_Mat", renderQueue = 3000 };
+            _mr.sharedMaterial = _mat;
+            return true;
+        }
+
+        // Bakes the flavour's gradient (FluidSettings.GradientFor) into _gradTex (64 RGBA texels).
         private void BakeGradient()
         {
             if (_gradTex == null || settings == null) return;
+            var gradient = settings.GradientFor(_flavour);
             for (int i = 0; i < 64; i++)
-                _gradPixels[i] = settings.depthGradient.Evaluate(i / 63f);
+                _gradPixels[i] = gradient.Evaluate(i / 63f);
             _gradTex.SetPixels(_gradPixels);
             _gradTex.Apply(updateMipmaps: false, makeNoLongerReadable: false);
         }
@@ -506,13 +587,24 @@ namespace FruitBlast
         private void RecreateBubblePool()
         {
             _bubblePool?.Destroy();
+            _bubblePool = null;
             if (settings == null) return;
+
+            if (_bubbleRoot == null)
+            {
+                var root = new GameObject("Liquid Bubbles")
+                {
+                    hideFlags = HideFlags.HideInHierarchy | HideFlags.DontSave
+                };
+                _bubbleRoot = root.transform;
+            }
+            _bubbleRoot.gameObject.layer = gameObject.layer;
 
             int cap = Mathf.Max(1, settings.bubblePoolSize);
             _bubblePool = new LiquidBubblePool(
                 cap,
                 _bubbleSprite,
-                transform,
+                _bubbleRoot,
                 sortingLayerName,
                 sortingOrder + 1);   // render above the fluid quad
 
@@ -584,7 +676,11 @@ namespace FruitBlast
             transform.position   = centre;
             transform.localScale = new Vector3(tr.x - bl.x, tr.y - bl.y, 1f);
 
-            // Update sorting.
+        }
+
+        // Sorting layer / order of the fluid quad (bubbles are sorted by the pool, one above).
+        private void ApplySorting()
+        {
             _mr.sortingLayerName = sortingLayerName;
             _mr.sortingOrder     = sortingOrder;
         }
@@ -598,7 +694,7 @@ namespace FruitBlast
         // writes it into _surfaceData.  Caller is responsible for setting _surfDirty.
         private void UpdateSurfaceForStrip(Vector2Int pos)
         {
-            if (_surfaceData == null) return;
+            if (_surfaceData == null || _filledFlags == null) return;
 
             switch (_gravity)
             {
@@ -609,7 +705,7 @@ namespace FruitBlast
                     int top = -1;
                     for (int y = _boardSize.y - 1; y >= 0; y--)
                     {
-                        if (_fillBytes[y * _boardSize.x + col] > 0)
+                        if (_filledFlags[y * _boardSize.x + col])
                         { top = y; break; }
                     }
                     _surfaceData[col] = (top >= 0) ? (top + 1f) / _boardSize.y : 0f;
@@ -622,7 +718,7 @@ namespace FruitBlast
                     int bot = -1;
                     for (int y = 0; y < _boardSize.y; y++)
                     {
-                        if (_fillBytes[y * _boardSize.x + col] > 0)
+                        if (_filledFlags[y * _boardSize.x + col])
                         { bot = y; break; }
                     }
                     _surfaceData[col] = (bot >= 0) ? bot / (float)_boardSize.y : 1f;
@@ -635,7 +731,7 @@ namespace FruitBlast
                     int right = -1;
                     for (int x = _boardSize.x - 1; x >= 0; x--)
                     {
-                        if (_fillBytes[row * _boardSize.x + x] > 0)
+                        if (_filledFlags[row * _boardSize.x + x])
                         { right = x; break; }
                     }
                     _surfaceData[row] = (right >= 0) ? (right + 1f) / _boardSize.x : 0f;
@@ -648,7 +744,7 @@ namespace FruitBlast
                     int left = -1;
                     for (int x = 0; x < _boardSize.x; x++)
                     {
-                        if (_fillBytes[row * _boardSize.x + x] > 0)
+                        if (_filledFlags[row * _boardSize.x + x])
                         { left = x; break; }
                     }
                     _surfaceData[row] = (left >= 0) ? left / (float)_boardSize.x : 1f;
@@ -661,7 +757,7 @@ namespace FruitBlast
         // Use after Reset or when loading a saved game.
         private void RebuildSurfaceFull()
         {
-            if (_surfaceData == null || _fillBytes == null) return;
+            if (_surfaceData == null || _filledFlags == null) return;
 
             bool isHorizontal = (_gravity == LevelInfo.Gravity.left ||
                                   _gravity == LevelInfo.Gravity.right);

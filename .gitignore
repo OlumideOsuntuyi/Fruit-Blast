@@ -370,3 +370,8 @@ FodyWeavers.xsd
 !/Packages/manifest.json
 !/Packages/packages-lock.json
 !/ProjectSettings/Packages/*
+
+# Local build outputs and scratch
+/Builds/
+*.apk
+/.utmp/

@@ -333,6 +333,7 @@ namespace FruitBlast.FX
             ref var r = ref Emit(over, sRing, origin, 0.34f, 0.4f * k, 2.4f * k, C(Color.Lerp(jc, White, 0.5f)), C(jc, 0f), 0.8f);
             r.ease = FXEase.OutQuad;
             Run(LineBlastAction.Get(origin, endA, endB, jc, k));
+            if (FruitBlast.UI.Farm.FarmTheme.Active.IsStand) SeamUnzip(origin, endA, endB, k);
             Shake(0.22f);
         }
 
@@ -382,7 +383,8 @@ namespace FruitBlast.FX
             scorch.ease = FXEase.OutQuad;
 
             Color smoke = Color.Lerp(jc, new Color(0.86f, 0.82f, 0.9f), 0.65f);
-            int ns = Count(7f, d, 3);
+            // a jam jar splashes rather than smokes
+            int ns = Count(FruitBlast.UI.Farm.FarmTheme.Active.IsStand ? 2f : 7f, d, 1);
             for (int i = 0; i < ns; i++)
             {
                 Vector2 dir = RandUnit();
@@ -524,6 +526,7 @@ namespace FruitBlast.FX
 
         internal void FishBubbles(Vector2 p, Vector2 vel, int id, float k)
         {
+            if (FruitBlast.UI.Farm.FarmTheme.Active.IsStand) { Pollen(p, vel, k); return; }   // a bee, not a fish
             if (!over.Allow()) return;
             Color jc = Juice(id);
             ref var b = ref Emit(over, sBubble, p + RandUnit() * (0.12f * k), R(0.45f, 0.7f), R(0.12f, 0.22f) * k,
@@ -543,6 +546,7 @@ namespace FruitBlast.FX
 
         internal void FishSplash(Vector2 p, int id, float k)
         {
+            if (FruitBlast.UI.Farm.FarmTheme.Active.IsStand) { PollenBurst(p, id, k); return; }
             JuicePop(p, id, k, 1.15f);
             int n = Count(7f, Detail(), 3);
             for (int i = 0; i < n; i++)

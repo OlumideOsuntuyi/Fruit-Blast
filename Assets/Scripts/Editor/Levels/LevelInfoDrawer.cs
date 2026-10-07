@@ -63,7 +63,7 @@ namespace FruitBlast.EditorTools
                 case GameMode.Pieces: names.Add("targetType"); names.Add("targetTypeAmount"); break;
                 case GameMode.Target: names.Add("targetScore"); break;
                 case GameMode.Freedom: names.Add("freedomReleaseAmount"); names.Add("freedomLockLevels"); break;
-                case GameMode.Liquid: names.Add("liquidFillAmount"); break;
+                case GameMode.Liquid: names.Add("liquidFillAmount"); names.Add("liquidSources"); names.Add("liquidFlavour"); break;
             }
             if (mode != GameMode.Target) names.Add("targetScore"); // star scoring
 

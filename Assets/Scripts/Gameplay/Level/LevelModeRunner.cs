@@ -6,10 +6,11 @@ using UnityEngine;
 namespace FruitBlast
 {
     /// <summary>
-    /// Scene-level orchestrator for game modes and modifiers. Drop one in the gameplay scene.
-    /// It watches <see cref="MatchBoard"/>'s state and, when a level starts: initialises the
-    /// Freedom/Liquid systems for the active mode, and runs the gravity-shift modifier
-    /// (timer and/or item-clear triggered) if enabled.
+    /// Scene-level orchestrator for game modes and modifiers. Drop one in the gameplay scene (or let
+    /// <see cref="ModeRunnerBootstrap"/> add one). It watches <see cref="MatchBoard"/>'s state and,
+    /// when a level starts: initialises the Freedom/Liquid systems for the active mode, and runs the
+    /// gravity-shift modifier (timer and/or item-clear triggered) if enabled. Pausing keeps the level's
+    /// systems; they end when the level does.
     /// <para>
     /// Freedom listens to <see cref="CellSlotItem.AnyPopped"/>; liquid fills from
     /// <see cref="GameEvents.BeforeGravity"/>. No board-engine internals are touched.
@@ -23,6 +24,12 @@ namespace FruitBlast
             LevelInfo.Gravity.down, LevelInfo.Gravity.left,
             LevelInfo.Gravity.up, LevelInfo.Gravity.right
         };
+
+        /// <summary>
+        /// The runner in use. Find* calls skip runtime-created (DontSave) objects, so systems that need
+        /// the runner (the liquid renderer binder, save/resume) read it from here.
+        /// </summary>
+        public static LevelModeRunner Instance { get; private set; }
 
         GameData.GameState lastState = GameData.GameState.none;
         bool active;
@@ -48,8 +55,22 @@ namespace FruitBlast
         /// <summary>Raised when a Liquid level ends/tears down so renderers can unbind and clear.</summary>
         public event Action LiquidEnded;
 
+        /// <summary>Raised after the gravity-shift modifier turned gravity (the new direction).</summary>
+        public event Action<LevelInfo.Gravity> GravityShifted;
+
+        // Saved liquid cells that arrived before the level's liquid system existed (see RestoreLiquid).
+        List<Vector2Int> pendingLiquid;
+
         float gravityTimer;
         int gravityRingIndex;
+
+        void OnEnable() => Instance = this;
+
+        void OnDisable()
+        {
+            End();
+            if (Instance == this) Instance = null;
+        }
 
         void Update()
         {
@@ -59,8 +80,24 @@ namespace FruitBlast
 
             if (state != lastState)
             {
-                if (state == GameData.GameState.running) Begin(info);
-                else if (lastState == GameData.GameState.running) End();
+                switch (state)
+                {
+                    case GameData.GameState.running:
+                        // coming back from a pause keeps the level's systems (no re-seeding)
+                        if (!active && liquid == null) Begin(info);
+                        break;
+                    case GameData.GameState.paused:
+                        break;
+                    case GameData.GameState.target_reached:
+                    case GameData.GameState.using_last_moves:
+                        // the level is won: modifiers and Freedom stop, the liquid keeps flowing
+                        // through the bonus round so it doesn't vanish the moment the goal is met
+                        Suspend();
+                        break;
+                    default:
+                        if (active || liquid != null) End();
+                        break;
+                }
                 lastState = state;
             }
 
@@ -68,7 +105,20 @@ namespace FruitBlast
                 Tick(info);
         }
 
-        void OnDisable() => End();
+        /// <summary>
+        /// Puts a saved liquid back onto the running level (resume). If the level's liquid system is not
+        /// up yet the cells wait for it. Does nothing when no runner exists.
+        /// </summary>
+        public static void RestoreLiquid(List<Vector2Int> cells)
+        {
+            if (Instance != null) Instance.ApplyLiquidRestore(cells);
+        }
+
+        void ApplyLiquidRestore(List<Vector2Int> cells)
+        {
+            if (liquid != null) liquid.Restore(cells);
+            else pendingLiquid = cells;
+        }
 
         // ── Level start / stop ──────────────────────────────────────────────────
         void Begin(GameData info)
@@ -88,7 +138,15 @@ namespace FruitBlast
                 case GameMode.Liquid:
                     {
                         liquid = new LiquidSystem(info);
-                        liquid.Initialize();
+                        if (pendingLiquid != null)
+                        {
+                            liquid.Restore(pendingLiquid);
+                            pendingLiquid = null;
+                        }
+                        else
+                        {
+                            liquid.Initialize(info.data.liquidSources);
+                        }
                         ActiveLiquid = liquid;
                         LiquidReady?.Invoke(liquid, info.data.boardInfo.Size, info.data.gravity);
                         break;
@@ -98,11 +156,19 @@ namespace FruitBlast
             Subscribe();
         }
 
+        // The level is won: stop Freedom and the gravity modifier, keep the liquid (and its hook) alive.
+        void Suspend()
+        {
+            active = false;
+            freedom = null;
+        }
+
         void End()
         {
             Unsubscribe();
             active = false;
             freedom = null;
+            pendingLiquid = null;
 
             if (liquid != null)
             {
@@ -130,7 +196,7 @@ namespace FruitBlast
         void OnAnyPop(PopContext ctx)
         {
             var info = MatchBoard.Instance != null ? MatchBoard.Instance._info : null;
-            if (info == null) return;
+            if (info == null || !active) return;
 
             freedom?.OnAnyPop(ctx);
 
@@ -184,10 +250,11 @@ namespace FruitBlast
             }
 
             info.data.gravity = next;
+            GravityShifted?.Invoke(next);
 
-            // Takes effect on the next cascade. For an immediate re-flow, add a public
-            // method to MatchBoard that runs its gravity pass and call it here, e.g.:
-            //   MatchBoard.Instance.ApplyGravityNow();
+            // Re-flow right away (a no-op while a cascade is still resolving: that cascade's own
+            // gravity pass already uses the new direction).
+            if (MatchBoard.Instance != null) MatchBoard.Instance.ApplyGravityNow();
         }
     }
 }

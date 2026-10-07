@@ -146,7 +146,7 @@ if __name__ == '__main__':
     names = [n for n, _, _ in T.catalogue() if only is None or n in only or n.split('_')[0] in only]
     t0 = time.time()
     if names:
-        with Pool(min(len(names), os.cpu_count() or 4)) as pool:
+        with Pool(min(len(names), int(os.environ.get('FB_WORKERS', '6')), os.cpu_count() or 4)) as pool:
             for name, dt in pool.imap_unordered(work, [(n, tdir) for n in names]):
                 print(f'{name:16s} {dt:5.1f}s', flush=True)
     Image.fromarray(T.water(), 'RGBA').save(os.path.join(tdir, 'water.png'))

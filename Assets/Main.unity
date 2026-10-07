@@ -1061,6 +1061,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &66955768
 GameObject:
   m_ObjectHideFlags: 0
@@ -1256,7 +1258,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -2240,7 +2242,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -2377,7 +2379,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -2541,6 +2543,8 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &149578388
 GameObject:
   m_ObjectHideFlags: 0
@@ -2645,7 +2649,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &154209937
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2702,6 +2706,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &162263448
 GameObject:
   m_ObjectHideFlags: 0
@@ -3217,7 +3222,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -3354,7 +3359,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -3491,7 +3496,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -4115,6 +4120,18 @@ MonoBehaviour:
   levelInfo:
     level: 0
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 0
     maxTime: 0
     targetScore: 0
@@ -4128,6 +4145,8 @@ MonoBehaviour:
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -4469,6 +4488,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &271644384
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4896,7 +4917,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -5407,7 +5428,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -5654,7 +5675,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -5947,6 +5968,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &344649028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6017,7 +6040,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -6081,7 +6104,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &349038190
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -6138,6 +6161,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &350140779
 GameObject:
   m_ObjectHideFlags: 0
@@ -6366,135 +6390,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &397854583
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 397854585}
-  - component: {fileID: 397854584}
-  m_Layer: 0
-  m_Name: music
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!82 &397854584
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 397854583}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 09c839eb69c6ac64b977593c99dea4e8, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.5
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!4 &397854585
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 397854583}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1478616832}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &416362160
 GameObject:
   m_ObjectHideFlags: 0
@@ -6651,7 +6546,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -6715,7 +6610,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &427048745
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -6772,6 +6667,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &428360107
 GameObject:
   m_ObjectHideFlags: 0
@@ -6990,7 +6886,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -7163,7 +7059,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -7912,7 +7808,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -8384,7 +8280,6 @@ GameObject:
   - component: {fileID: 519420032}
   - component: {fileID: 519420031}
   - component: {fileID: 519420029}
-  - component: {fileID: 519420033}
   - component: {fileID: 519420034}
   m_Layer: 0
   m_Name: Main Camera
@@ -8468,66 +8363,6 @@ Transform:
   - {fileID: 203698278}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &519420033
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 519420028}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 948f4100a11a5c24981795d21301da5c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  volumeTrigger: {fileID: 519420032}
-  volumeLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  stopNaNPropagation: 1
-  finalBlitToCameraTarget: 1
-  antialiasingMode: 0
-  temporalAntialiasing:
-    jitterSpread: 0.75
-    sharpness: 0.25
-    stationaryBlending: 0.95
-    motionBlending: 0.85
-  subpixelMorphologicalAntialiasing:
-    quality: 2
-  fastApproximateAntialiasing:
-    fastMode: 0
-    keepAlpha: 0
-  fog:
-    enabled: 1
-    excludeSkybox: 1
-  debugLayer:
-    lightMeter:
-      width: 512
-      height: 256
-      showCurves: 1
-    histogram:
-      width: 512
-      height: 256
-      channel: 3
-    waveform:
-      exposure: 0.12
-      height: 256
-    vectorscope:
-      size: 256
-      exposure: 0.12
-    overlaySettings:
-      linearDepth: 0
-      motionColorIntensity: 4
-      motionGridSize: 64
-      colorBlindnessType: 0
-      colorBlindnessStrength: 1
-  m_Resources: {fileID: 11400000, guid: d82512f9c8e5d4a4d938b575d47f88d4, type: 2}
-  m_ShowToolkit: 0
-  m_ShowCustomSorter: 0
-  breakBeforeColorGrading: 0
-  m_BeforeTransparentBundles: []
-  m_BeforeStackBundles: []
-  m_AfterStackBundles: []
 --- !u!114 &519420034
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8981,7 +8816,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -9452,7 +9287,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -9502,6 +9337,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &551933538
 GameObject:
   m_ObjectHideFlags: 0
@@ -9989,7 +9826,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -10496,7 +10333,7 @@ MonoBehaviour:
       m_Calls: []
 --- !u!212 &602296377
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -10553,6 +10390,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!331 &602296378
 SpriteMask:
   m_ObjectHideFlags: 0
@@ -10905,7 +10743,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -11747,19 +11585,33 @@ MonoBehaviour:
   Levels:
   - level: 0
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 12239
     targetTypeAmount: 11
     targetType: 3
     gravity: 0
-    acceptableTypes: 050000000200000001000000060000000400000003000000
+    acceptableTypes: 050000000200000001000000060000000400000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -11767,19 +11619,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 1
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 12741
     targetTypeAmount: 13
     targetType: 5
     gravity: 0
-    acceptableTypes: 010000000600000002000000050000000300000004000000
+    acceptableTypes: 010000000600000002000000050000000300000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -11787,19 +11653,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 2
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 31
     maxTime: 0
     targetScore: 11333
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 010000000600000005000000040000000200000003000000
+    acceptableTypes: 010000000600000005000000040000000200000003000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -11807,19 +11687,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 3
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 27277
     targetTypeAmount: 10
     targetType: 2
     gravity: 1
-    acceptableTypes: 030000000600000002000000040000000100000005000000
+    acceptableTypes: 030000000600000002000000040000000100000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -11827,19 +11721,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 4
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 20
     maxTime: 0
     targetScore: 34976
     targetTypeAmount: 19
     targetType: 1
     gravity: 2
-    acceptableTypes: 020000000300000004000000010000000500000006000000
+    acceptableTypes: 020000000300000004000000010000000500000006000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -11847,19 +11755,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 5
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 19014
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 030000000400000001000000020000000500000006000000
+    acceptableTypes: 030000000400000001000000020000000500000006000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -11867,19 +11789,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 6
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 20
     maxTime: 0
     targetScore: 41275
     targetTypeAmount: 0
     targetType: 0
     gravity: 2
-    acceptableTypes: 010000000600000005000000020000000300000004000000
+    acceptableTypes: 010000000600000005000000020000000300000004000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -11887,19 +11823,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 7
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 11671
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 040000000500000001000000060000000200000003000000
+    acceptableTypes: 040000000500000001000000060000000200000003000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -11907,19 +11857,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 8
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 28752
     targetTypeAmount: 10
     targetType: 2
     gravity: 0
-    acceptableTypes: 010000000300000002000000050000000600000004000000
+    acceptableTypes: 010000000300000002000000050000000600000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -11927,19 +11891,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 9
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 24
     maxTime: 0
     targetScore: 27798
     targetTypeAmount: 13
     targetType: 1
     gravity: 0
-    acceptableTypes: 020000000500000003000000060000000100000004000000
+    acceptableTypes: 020000000500000003000000060000000100000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -11947,19 +11925,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 10
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 18423
     targetTypeAmount: 8
     targetType: 1
     gravity: 0
-    acceptableTypes: 010000000500000003000000040000000600000002000000
+    acceptableTypes: 010000000500000003000000040000000600000002000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -11967,19 +11959,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 11
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 16812
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 020000000400000001000000030000000500000006000000
+    acceptableTypes: 020000000400000001000000030000000500000006000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -11987,19 +11993,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 12
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 29
     maxTime: 0
     targetScore: 12094
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 020000000100000004000000050000000600000003000000
+    acceptableTypes: 020000000100000004000000050000000600000003000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12007,19 +12027,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 13
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 31563
     targetTypeAmount: 14
     targetType: 1
     gravity: 3
-    acceptableTypes: 010000000600000005000000030000000200000004000000
+    acceptableTypes: 010000000600000005000000030000000200000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12027,19 +12061,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 14
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 18
     maxTime: 0
     targetScore: 40961
     targetTypeAmount: 19
     targetType: 5
     gravity: 3
-    acceptableTypes: 060000000200000001000000050000000300000004000000
+    acceptableTypes: 060000000200000001000000050000000300000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12047,19 +12095,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 15
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 32
     maxTime: 0
     targetScore: 13040
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 030000000500000001000000040000000600000002000000
+    acceptableTypes: 030000000500000001000000040000000600000002000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12067,19 +12129,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 16
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 21
     maxTime: 0
     targetScore: 41680
     targetTypeAmount: 0
     targetType: 0
     gravity: 3
-    acceptableTypes: 050000000400000001000000060000000300000002000000
+    acceptableTypes: 050000000400000001000000060000000300000002000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12087,19 +12163,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 17
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 31
     maxTime: 0
     targetScore: 14369
     targetTypeAmount: 9
     targetType: 6
     gravity: 0
-    acceptableTypes: 010000000300000002000000040000000600000005000000
+    acceptableTypes: 010000000300000002000000040000000600000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12107,19 +12197,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 18
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 19072
     targetTypeAmount: 11
     targetType: 3
     gravity: 0
-    acceptableTypes: 050000000400000006000000020000000300000001000000
+    acceptableTypes: 050000000400000006000000020000000300000001000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12127,19 +12231,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 19
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 20819
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 050000000400000003000000020000000100000006000000
+    acceptableTypes: 050000000400000003000000020000000100000006000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12147,19 +12265,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 20
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 13333
     targetTypeAmount: 12
     targetType: 4
     gravity: 0
-    acceptableTypes: 030000000100000004000000060000000200000005000000
+    acceptableTypes: 030000000100000004000000060000000200000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12167,19 +12299,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 21
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 12727
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 060000000300000004000000010000000500000002000000
+    acceptableTypes: 060000000300000004000000010000000500000002000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12187,19 +12333,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 22
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 15319
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 030000000400000002000000060000000500000001000000
+    acceptableTypes: 030000000400000002000000060000000500000001000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12207,19 +12367,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 23
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 22
     maxTime: 0
     targetScore: 30258
     targetTypeAmount: 0
     targetType: 0
     gravity: 2
-    acceptableTypes: 040000000300000006000000010000000200000005000000
+    acceptableTypes: 040000000300000006000000010000000200000005000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12227,19 +12401,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 24
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 21
     maxTime: 0
     targetScore: 39134
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 020000000600000005000000030000000400000001000000
+    acceptableTypes: 020000000600000005000000030000000400000001000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12247,19 +12435,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 25
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 17733
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 040000000300000001000000060000000500000002000000
+    acceptableTypes: 040000000300000001000000060000000500000002000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12267,19 +12469,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 26
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 19
     maxTime: 0
     targetScore: 46971
     targetTypeAmount: 16
     targetType: 3
     gravity: 0
-    acceptableTypes: 060000000300000001000000040000000200000005000000
+    acceptableTypes: 060000000300000001000000040000000200000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12287,19 +12503,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 27
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 32
     maxTime: 0
     targetScore: 12718
     targetTypeAmount: 13
     targetType: 4
     gravity: 0
-    acceptableTypes: 010000000400000006000000050000000200000003000000
+    acceptableTypes: 010000000400000006000000050000000200000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12307,19 +12537,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 28
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 25
     maxTime: 0
     targetScore: 26075
     targetTypeAmount: 0
     targetType: 0
     gravity: 2
-    acceptableTypes: 010000000200000006000000030000000400000005000000
+    acceptableTypes: 010000000200000006000000030000000400000005000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12327,19 +12571,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 29
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 24
     maxTime: 0
     targetScore: 26754
     targetTypeAmount: 0
     targetType: 0
     gravity: 1
-    acceptableTypes: 060000000100000005000000030000000400000002000000
+    acceptableTypes: 060000000100000005000000030000000400000002000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12347,19 +12605,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 30
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 31
     maxTime: 0
     targetScore: 19510
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 030000000400000001000000050000000600000002000000
+    acceptableTypes: 030000000400000001000000050000000600000002000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12367,19 +12639,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 31
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 31
     maxTime: 0
     targetScore: 13544
     targetTypeAmount: 13
     targetType: 6
     gravity: 0
-    acceptableTypes: 020000000600000004000000050000000100000003000000
+    acceptableTypes: 020000000600000004000000050000000100000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12387,19 +12673,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 32
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 14043
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 040000000500000001000000060000000200000003000000
+    acceptableTypes: 040000000500000001000000060000000200000003000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12407,19 +12707,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 33
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 25640
     targetTypeAmount: 11
     targetType: 3
     gravity: 2
-    acceptableTypes: 050000000200000006000000040000000300000001000000
+    acceptableTypes: 050000000200000006000000040000000300000001000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12427,19 +12741,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 34
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 22
     maxTime: 0
     targetScore: 39815
     targetTypeAmount: 16
     targetType: 5
     gravity: 2
-    acceptableTypes: 040000000500000002000000060000000100000003000000
+    acceptableTypes: 040000000500000002000000060000000100000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12447,19 +12775,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 35
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 31
     maxTime: 0
     targetScore: 16900
     targetTypeAmount: 13
     targetType: 4
     gravity: 0
-    acceptableTypes: 050000000100000006000000030000000400000002000000
+    acceptableTypes: 050000000100000006000000030000000400000002000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12467,19 +12809,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 36
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 17
     maxTime: 0
     targetScore: 39301
     targetTypeAmount: 18
     targetType: 1
     gravity: 0
-    acceptableTypes: 010000000300000005000000020000000600000004000000
+    acceptableTypes: 010000000300000005000000020000000600000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12487,19 +12843,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 37
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 32
     maxTime: 0
     targetScore: 13859
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 060000000500000001000000030000000200000004000000
+    acceptableTypes: 060000000500000001000000030000000200000004000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12507,19 +12877,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 38
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 23
     maxTime: 0
     targetScore: 19049
     targetTypeAmount: 12
     targetType: 5
     gravity: 3
-    acceptableTypes: 010000000200000003000000060000000400000005000000
+    acceptableTypes: 010000000200000003000000060000000400000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12527,19 +12911,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 39
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 29258
     targetTypeAmount: 0
     targetType: 0
     gravity: 1
-    acceptableTypes: 030000000100000006000000050000000200000004000000
+    acceptableTypes: 030000000100000006000000050000000200000004000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12547,19 +12945,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 40
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 17925
     targetTypeAmount: 10
     targetType: 3
     gravity: 0
-    acceptableTypes: 050000000100000006000000020000000300000004000000
+    acceptableTypes: 050000000100000006000000020000000300000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12567,19 +12979,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 41
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 18873
     targetTypeAmount: 10
     targetType: 6
     gravity: 0
-    acceptableTypes: 020000000600000001000000040000000500000003000000
+    acceptableTypes: 020000000600000001000000040000000500000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12587,19 +13013,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 42
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 14470
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 050000000100000004000000020000000600000003000000
+    acceptableTypes: 050000000100000004000000020000000600000003000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12607,19 +13047,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 43
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 23
     maxTime: 0
     targetScore: 29078
     targetTypeAmount: 12
     targetType: 3
     gravity: 1
-    acceptableTypes: 010000000300000002000000050000000400000006000000
+    acceptableTypes: 010000000300000002000000050000000400000006000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12627,19 +13081,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 44
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 19
     maxTime: 0
     targetScore: 36684
     targetTypeAmount: 18
     targetType: 1
     gravity: 2
-    acceptableTypes: 050000000600000002000000030000000400000001000000
+    acceptableTypes: 050000000600000002000000030000000400000001000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12647,19 +13115,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 45
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 29
     maxTime: 0
     targetScore: 11052
     targetTypeAmount: 9
     targetType: 6
     gravity: 0
-    acceptableTypes: 010000000300000004000000060000000200000005000000
+    acceptableTypes: 010000000300000004000000060000000200000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12667,19 +13149,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 46
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 16
     maxTime: 0
     targetScore: 45350
     targetTypeAmount: 16
     targetType: 4
     gravity: 3
-    acceptableTypes: 020000000500000001000000060000000400000003000000
+    acceptableTypes: 020000000500000001000000060000000400000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12687,19 +13183,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 47
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 16944
     targetTypeAmount: 8
     targetType: 5
     gravity: 0
-    acceptableTypes: 030000000600000004000000020000000100000005000000
+    acceptableTypes: 030000000600000004000000020000000100000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12707,19 +13217,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 48
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 30010
     targetTypeAmount: 9
     targetType: 3
     gravity: 1
-    acceptableTypes: 030000000500000001000000060000000400000002000000
+    acceptableTypes: 030000000500000001000000060000000400000002000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12727,19 +13251,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 49
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 25
     maxTime: 0
     targetScore: 19750
     targetTypeAmount: 12
     targetType: 5
     gravity: 3
-    acceptableTypes: 020000000500000006000000010000000400000003000000
+    acceptableTypes: 020000000500000006000000010000000400000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12747,19 +13285,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 50
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 32
     maxTime: 0
     targetScore: 12362
     targetTypeAmount: 10
     targetType: 2
     gravity: 0
-    acceptableTypes: 060000000300000004000000020000000100000005000000
+    acceptableTypes: 060000000300000004000000020000000100000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12767,19 +13319,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 51
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 31
     maxTime: 0
     targetScore: 12967
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 050000000200000006000000040000000100000003000000
+    acceptableTypes: 050000000200000006000000040000000100000003000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12787,19 +13353,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 52
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 29
     maxTime: 0
     targetScore: 16920
     targetTypeAmount: 8
     targetType: 2
     gravity: 0
-    acceptableTypes: 060000000300000002000000010000000500000004000000
+    acceptableTypes: 060000000300000002000000010000000500000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12807,19 +13387,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 53
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 24
     maxTime: 0
     targetScore: 26871
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 060000000200000001000000040000000300000005000000
+    acceptableTypes: 060000000200000001000000040000000300000005000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12827,19 +13421,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 54
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 18
     maxTime: 0
     targetScore: 34271
     targetTypeAmount: 17
     targetType: 3
     gravity: 1
-    acceptableTypes: 030000000400000002000000010000000600000005000000
+    acceptableTypes: 030000000400000002000000010000000600000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12847,19 +13455,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 55
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 15420
     targetTypeAmount: 12
     targetType: 1
     gravity: 0
-    acceptableTypes: 060000000200000003000000040000000100000005000000
+    acceptableTypes: 060000000200000003000000040000000100000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12867,19 +13489,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 56
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 20
     maxTime: 0
     targetScore: 33893
     targetTypeAmount: 15
     targetType: 3
     gravity: 1
-    acceptableTypes: 040000000500000001000000030000000600000002000000
+    acceptableTypes: 040000000500000001000000030000000600000002000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12887,19 +13523,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 57
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 32
     maxTime: 0
     targetScore: 15451
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 050000000400000003000000020000000100000006000000
+    acceptableTypes: 050000000400000003000000020000000100000006000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12907,19 +13557,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 58
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 30409
     targetTypeAmount: 10
     targetType: 3
     gravity: 3
-    acceptableTypes: 060000000400000001000000030000000200000005000000
+    acceptableTypes: 060000000400000001000000030000000200000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12927,19 +13591,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 59
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 22
     maxTime: 0
     targetScore: 23709
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 050000000600000001000000040000000200000003000000
+    acceptableTypes: 050000000600000001000000040000000200000003000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -12947,19 +13625,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 60
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 29
     maxTime: 0
     targetScore: 15848
     targetTypeAmount: 9
     targetType: 2
     gravity: 0
-    acceptableTypes: 060000000100000004000000030000000500000002000000
+    acceptableTypes: 060000000100000004000000030000000500000002000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12967,19 +13659,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 61
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 12026
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 010000000300000005000000040000000600000002000000
+    acceptableTypes: 010000000300000005000000040000000600000002000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -12987,19 +13693,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 62
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 11802
     targetTypeAmount: 12
     targetType: 1
     gravity: 0
-    acceptableTypes: 060000000400000003000000010000000500000002000000
+    acceptableTypes: 060000000400000003000000010000000500000002000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13007,19 +13727,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 63
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 25
     maxTime: 0
     targetScore: 19178
     targetTypeAmount: 9
     targetType: 1
     gravity: 0
-    acceptableTypes: 050000000200000004000000010000000600000003000000
+    acceptableTypes: 050000000200000004000000010000000600000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13027,19 +13761,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 64
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 16
     maxTime: 0
     targetScore: 43907
     targetTypeAmount: 0
     targetType: 0
     gravity: 2
-    acceptableTypes: 010000000400000005000000030000000600000002000000
+    acceptableTypes: 010000000400000005000000030000000600000002000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13047,19 +13795,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 65
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 15636
     targetTypeAmount: 9
     targetType: 4
     gravity: 0
-    acceptableTypes: 060000000100000005000000030000000400000002000000
+    acceptableTypes: 060000000100000005000000030000000400000002000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13067,19 +13829,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 66
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 20
     maxTime: 0
     targetScore: 44902
     targetTypeAmount: 0
     targetType: 0
     gravity: 3
-    acceptableTypes: 020000000300000004000000010000000500000006000000
+    acceptableTypes: 020000000300000004000000010000000500000006000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13087,19 +13863,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 67
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 29
     maxTime: 0
     targetScore: 15939
     targetTypeAmount: 8
     targetType: 6
     gravity: 0
-    acceptableTypes: 040000000600000003000000020000000100000005000000
+    acceptableTypes: 040000000600000003000000020000000100000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13107,19 +13897,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 68
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 31279
     targetTypeAmount: 0
     targetType: 0
     gravity: 3
-    acceptableTypes: 020000000400000006000000030000000100000005000000
+    acceptableTypes: 020000000400000006000000030000000100000005000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13127,19 +13931,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 69
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 25882
     targetTypeAmount: 0
     targetType: 0
     gravity: 2
-    acceptableTypes: 040000000200000001000000030000000500000006000000
+    acceptableTypes: 040000000200000001000000030000000500000006000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13147,19 +13965,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 70
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 12912
     targetTypeAmount: 12
     targetType: 4
     gravity: 0
-    acceptableTypes: 040000000600000005000000030000000200000001000000
+    acceptableTypes: 040000000600000005000000030000000200000001000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13167,19 +13999,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 71
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 29
     maxTime: 0
     targetScore: 18057
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 060000000100000003000000040000000200000005000000
+    acceptableTypes: 060000000100000003000000040000000200000005000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13187,19 +14033,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 72
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 28
     maxTime: 0
     targetScore: 18215
     targetTypeAmount: 9
     targetType: 6
     gravity: 0
-    acceptableTypes: 010000000200000005000000060000000400000003000000
+    acceptableTypes: 010000000200000005000000060000000400000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13207,19 +14067,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 73
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 25
     maxTime: 0
     targetScore: 21753
     targetTypeAmount: 14
     targetType: 6
     gravity: 2
-    acceptableTypes: 040000000300000005000000010000000200000006000000
+    acceptableTypes: 040000000300000005000000010000000200000006000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13227,19 +14101,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 74
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 16
     maxTime: 0
     targetScore: 42793
     targetTypeAmount: 20
     targetType: 3
     gravity: 3
-    acceptableTypes: 030000000600000005000000040000000100000002000000
+    acceptableTypes: 030000000600000005000000040000000100000002000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13247,19 +14135,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 75
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 13105
     targetTypeAmount: 10
     targetType: 4
     gravity: 0
-    acceptableTypes: 050000000300000004000000020000000600000001000000
+    acceptableTypes: 050000000300000004000000020000000600000001000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13267,19 +14169,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 76
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 17
     maxTime: 0
     targetScore: 37711
     targetTypeAmount: 0
     targetType: 0
     gravity: 3
-    acceptableTypes: 030000000500000002000000040000000100000006000000
+    acceptableTypes: 030000000500000002000000040000000100000006000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13287,19 +14203,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 77
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 32
     maxTime: 0
     targetScore: 18099
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 020000000600000001000000040000000300000005000000
+    acceptableTypes: 020000000600000001000000040000000300000005000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13307,19 +14237,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 78
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 23
     maxTime: 0
     targetScore: 31340
     targetTypeAmount: 0
     targetType: 0
     gravity: 3
-    acceptableTypes: 030000000600000005000000010000000200000004000000
+    acceptableTypes: 030000000600000005000000010000000200000004000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13327,19 +14271,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 79
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 24
     maxTime: 0
     targetScore: 25913
     targetTypeAmount: 13
     targetType: 5
     gravity: 1
-    acceptableTypes: 020000000600000005000000010000000300000004000000
+    acceptableTypes: 020000000600000005000000010000000300000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13347,19 +14305,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 80
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 32
     maxTime: 0
     targetScore: 15148
     targetTypeAmount: 11
     targetType: 6
     gravity: 0
-    acceptableTypes: 050000000200000006000000030000000400000001000000
+    acceptableTypes: 050000000200000006000000030000000400000001000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13367,19 +14339,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 81
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 31
     maxTime: 0
     targetScore: 18727
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 020000000500000003000000060000000400000001000000
+    acceptableTypes: 020000000500000003000000060000000400000001000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13387,19 +14373,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 82
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 31
     maxTime: 0
     targetScore: 14932
     targetTypeAmount: 11
     targetType: 3
     gravity: 0
-    acceptableTypes: 050000000100000002000000040000000300000006000000
+    acceptableTypes: 050000000100000002000000040000000300000006000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13407,19 +14407,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 83
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 24
     maxTime: 0
     targetScore: 28181
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 010000000400000005000000020000000600000003000000
+    acceptableTypes: 010000000400000005000000020000000600000003000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13427,19 +14441,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 84
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 21
     maxTime: 0
     targetScore: 32755
     targetTypeAmount: 16
     targetType: 6
     gravity: 1
-    acceptableTypes: 010000000300000004000000060000000200000005000000
+    acceptableTypes: 010000000300000004000000060000000200000005000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13447,19 +14475,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 85
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 29
     maxTime: 0
     targetScore: 18082
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 050000000400000002000000030000000100000006000000
+    acceptableTypes: 050000000400000002000000030000000100000006000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13467,19 +14509,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 86
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 19
     maxTime: 0
     targetScore: 46555
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 060000000400000002000000030000000500000001000000
+    acceptableTypes: 060000000400000002000000030000000500000001000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13487,19 +14543,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 87
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 32
     maxTime: 0
     targetScore: 16624
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 050000000300000004000000060000000200000001000000
+    acceptableTypes: 050000000300000004000000060000000200000001000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13507,19 +14577,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 88
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 27
     maxTime: 0
     targetScore: 27744
     targetTypeAmount: 13
     targetType: 2
     gravity: 0
-    acceptableTypes: 040000000600000002000000030000000500000001000000
+    acceptableTypes: 040000000600000002000000030000000500000001000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13527,19 +14611,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 89
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 29228
     targetTypeAmount: 14
     targetType: 3
     gravity: 3
-    acceptableTypes: 030000000500000001000000020000000600000004000000
+    acceptableTypes: 030000000500000001000000020000000600000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13547,19 +14645,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 90
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 32
     maxTime: 0
     targetScore: 13101
     targetTypeAmount: 12
     targetType: 3
     gravity: 0
-    acceptableTypes: 010000000500000004000000020000000300000006000000
+    acceptableTypes: 010000000500000004000000020000000300000006000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13567,19 +14679,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 91
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 31
     maxTime: 0
     targetScore: 12097
     targetTypeAmount: 8
     targetType: 4
     gravity: 0
-    acceptableTypes: 030000000400000002000000050000000600000001000000
+    acceptableTypes: 030000000400000002000000050000000600000001000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13587,19 +14713,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 92
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 29
     maxTime: 0
     targetScore: 13423
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 020000000300000006000000040000000100000005000000
+    acceptableTypes: 020000000300000006000000040000000100000005000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13607,19 +14747,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 93
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 22
     maxTime: 0
     targetScore: 19180
     targetTypeAmount: 12
     targetType: 4
     gravity: 3
-    acceptableTypes: 030000000400000005000000010000000200000006000000
+    acceptableTypes: 030000000400000005000000010000000200000006000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13627,19 +14781,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 94
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 20
     maxTime: 0
     targetScore: 41623
     targetTypeAmount: 18
     targetType: 6
     gravity: 3
-    acceptableTypes: 050000000200000001000000060000000300000004000000
+    acceptableTypes: 050000000200000001000000060000000300000004000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13647,19 +14815,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 95
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 17935
     targetTypeAmount: 13
     targetType: 5
     gravity: 0
-    acceptableTypes: 040000000500000003000000060000000100000002000000
+    acceptableTypes: 040000000500000003000000060000000100000002000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13667,19 +14849,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 96
     board: 2
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 20
     maxTime: 0
     targetScore: 41774
     targetTypeAmount: 0
     targetType: 0
     gravity: 1
-    acceptableTypes: 060000000200000005000000040000000100000003000000
+    acceptableTypes: 060000000200000005000000040000000100000003000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13687,19 +14883,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 97
     board: 0
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 11900
     targetTypeAmount: 0
     targetType: 0
     gravity: 0
-    acceptableTypes: 020000000100000003000000060000000400000005000000
+    acceptableTypes: 020000000100000003000000060000000400000005000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 0
     gravityShiftInterval: 0
     gravityShiftTriggerItem: -1
@@ -13707,19 +14917,33 @@ MonoBehaviour:
     difficulty: 0
   - level: 98
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 26
     maxTime: 0
     targetScore: 29784
     targetTypeAmount: 0
     targetType: 0
     gravity: 2
-    acceptableTypes: 030000000200000006000000050000000400000001000000
+    acceptableTypes: 030000000200000006000000050000000400000001000000i
     useSeed: 0
     seed: 0
     mode: 1
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
@@ -13727,24 +14951,39 @@ MonoBehaviour:
     difficulty: 0
   - level: 99
     board: 1
+    layout:
+      name: 
+      x: 0
+      y: 0
+      maxItemType: 0
+      maxTargetAmount: 0
+      rows: []
+      excludeGravityTypes: 
+    backdrop: 0
+    tileGoal: 0
+    agentWinRate: 0
+    designer: 
     maxMoves: 25
     maxTime: 0
     targetScore: 24774
     targetTypeAmount: 11
     targetType: 4
     gravity: 3
-    acceptableTypes: 040000000500000001000000020000000600000003000000
+    acceptableTypes: 040000000500000001000000020000000600000003000000i
     useSeed: 0
     seed: 0
     mode: 0
     freedomReleaseAmount: 6
     freedomLockLevels: 3
     liquidFillAmount: 20
+    liquidSources: 0
+    liquidFlavour: 0
     gravityShiftEnabled: 1
     gravityShiftInterval: 12
     gravityShiftTriggerItem: -1
     gravityShiftSequence: 
     difficulty: 0
+  useLevelPack: 1
 --- !u!114 &716470025
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14143,7 +15382,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -14430,7 +15669,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -14642,7 +15881,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -15161,7 +16400,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -15425,7 +16664,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -15657,6 +16896,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &875368873 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6103853152606546107, guid: b06e7199b1f67a94faf3ad95e26e3406, type: 3}
@@ -15972,6 +17213,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &903335972
 GameObject:
   m_ObjectHideFlags: 0
@@ -16373,7 +17616,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -16641,7 +17884,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &957428031
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -16698,6 +17941,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &965608273
 GameObject:
   m_ObjectHideFlags: 0
@@ -17180,7 +18424,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -17512,6 +18756,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1041639419
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17582,7 +18828,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -18141,7 +19387,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -18543,7 +19789,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -18848,7 +20094,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -18937,6 +20183,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1083488202
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19234,94 +20482,904 @@ MonoBehaviour:
     rows:
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     excludeGravityTypes: 
   - name: defaultx8
     x: 8
@@ -19331,76 +21389,716 @@ MonoBehaviour:
     rows:
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     excludeGravityTypes: 
   - name: defaultx7
     x: 7
@@ -19410,60 +22108,550 @@ MonoBehaviour:
     rows:
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     - columns:
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
       - type: 1
+        obstacle: 0
+        obstacleHp: 0
+        overlay: 0
+        overlayHp: 0
+        floor: 0
+        floorHp: 0
+        gravity: 0
+        current: 0
+        spawner: 0
+        piece: 0
     excludeGravityTypes: 
   scriptable: {fileID: 11400000, guid: 72de58b42eb53c34ba2a6e01f33de007, type: 2}
 --- !u!1 &1094161796
@@ -19992,7 +23180,7 @@ MonoBehaviour:
   - name: hud
     content:
     - {fileID: 528374234}
-    onActive: 00000000
+    onActive: 00000000i
     exclude: 0
     onShow:
       m_PersistentCalls:
@@ -20142,7 +23330,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -20279,7 +23467,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -20343,7 +23531,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1109746511
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -20400,6 +23588,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1110135573
 GameObject:
   m_ObjectHideFlags: 0
@@ -21290,6 +24479,8 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1168083192
 GameObject:
   m_ObjectHideFlags: 0
@@ -21728,7 +24919,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1192042430
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -21785,6 +24976,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1197387433
 GameObject:
   m_ObjectHideFlags: 0
@@ -22093,7 +25285,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -22428,7 +25620,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -22624,7 +25816,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1241372364
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -22681,6 +25873,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1243572628
 GameObject:
   m_ObjectHideFlags: 0
@@ -23765,7 +26958,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -23815,6 +27008,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1338162957
 GameObject:
   m_ObjectHideFlags: 0
@@ -23922,7 +27117,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -24386,7 +27581,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -24565,6 +27760,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1377602628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25436,6 +28633,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -25523,7 +28721,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 397854585}
   - {fileID: 1044184872}
   - {fileID: 334884052}
   - {fileID: 507707197}
@@ -25925,6 +29122,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1501633591
 GameObject:
   m_ObjectHideFlags: 0
@@ -26612,6 +29811,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: 1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1607326632
 GameObject:
   m_ObjectHideFlags: 0
@@ -26689,6 +29890,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_VertexColorAlwaysGammaSpace: 1
+  m_UseReflectionProbes: 0
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -27022,7 +30224,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -28003,6 +31205,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1676293618
 GameObject:
   m_ObjectHideFlags: 0
@@ -28242,7 +31446,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -28747,7 +31951,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -28889,7 +32093,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -29026,7 +32230,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -29196,7 +32400,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -29325,7 +32529,7 @@ Transform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1756143444
 SpriteRenderer:
-  serializedVersion: 2
+  serializedVersion: 3
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -29382,6 +32586,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &1763238906
 GameObject:
   m_ObjectHideFlags: 0
@@ -29564,7 +32769,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -30025,6 +33230,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1793286377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -30102,20 +33309,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70a8b3c9d9c00b7449b5c00595b1c9ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levelLoop: {fileID: 507707198}
-  levelSingular: {fileID: 0}
-  playerAction: {fileID: 1044184873}
-  playerResult: {fileID: 0}
   groups:
   - name: combo
-    src: {fileID: 334884053}
-    playMode: 0
     sounds:
     - name: 
       clip: {fileID: 8300000, guid: 21bd49da81f42214fbdaa8a86d23b480, type: 3}
   - name: narrator
-    src: {fileID: 947394352}
-    playMode: 0
     sounds:
     - name: 
       clip: {fileID: 8300000, guid: cdbf0a3a6ad69b2429d06628851a184e, type: 3}
@@ -30139,7 +33338,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70792fbc584f07649a666a43b98597fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audioControl: {fileID: 1802959674}
   colorBombPhase:
     icon: {fileID: -1623444342149152459, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
     phase: 5
@@ -30184,6 +33382,18 @@ MonoBehaviour:
     levelData:
       level: 0
       board: 0
+      layout:
+        name: 
+        x: 0
+        y: 0
+        maxItemType: 0
+        maxTargetAmount: 0
+        rows: []
+        excludeGravityTypes: 
+      backdrop: 0
+      tileGoal: 0
+      agentWinRate: 0
+      designer: 
       maxMoves: 0
       maxTime: 0
       targetScore: 0
@@ -30197,6 +33407,8 @@ MonoBehaviour:
       freedomReleaseAmount: 6
       freedomLockLevels: 3
       liquidFillAmount: 20
+      liquidSources: 0
+      liquidFlavour: 0
       gravityShiftEnabled: 0
       gravityShiftInterval: 0
       gravityShiftTriggerItem: -1
@@ -31297,6 +34509,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1868947251
 GameObject:
   m_ObjectHideFlags: 0
@@ -31479,6 +34693,8 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1907680295
 GameObject:
   m_ObjectHideFlags: 0
@@ -32375,7 +35591,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -32563,6 +35779,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &1973491194
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -32763,6 +35981,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &1980153401
 GameObject:
   m_ObjectHideFlags: 0
@@ -33111,7 +36331,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 00000000
+  m_ActiveFontFeatures: 00000000u
   m_enableExtraPadding: 1
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -33307,6 +36527,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: 1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &2025409858
 GameObject:
   m_ObjectHideFlags: 0
@@ -33746,7 +36968,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -34197,6 +37419,8 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!1 &2053105433
 GameObject:
   m_ObjectHideFlags: 0
@@ -34304,7 +37528,7 @@ MonoBehaviour:
   m_linkedTextComponent: {fileID: 0}
   parentLinkedComponent: {fileID: 0}
   m_enableKerning: 1
-  m_ActiveFontFeatures: 6e72656b
+  m_ActiveFontFeatures: 6e72656bu
   m_enableExtraPadding: 0
   checkPaddingRequired: 0
   m_isRichText: 1
@@ -34890,6 +38114,8 @@ MonoBehaviour:
   m_FlexibleWidth: 1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+  m_MaxWidth: -1
+  m_MaxHeight: -1
 --- !u!114 &2093163621
 MonoBehaviour:
   m_ObjectHideFlags: 0

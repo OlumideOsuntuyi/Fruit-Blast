@@ -19,9 +19,9 @@ namespace FruitBlast
     {
         // fruit icons draw at 3 and ice / chain overlays at 5: water and stains sit under the
         // fruit, direction markers sit at the cell edges above it
-        const int WaterOrder = 1;
-        const int StainOrder = 2;
-        const int MarkerOrder = 6;
+        const int WaterOrder = BoardLayers.StreamWater;
+        const int StainOrder = BoardLayers.FloorStain;
+        const int MarkerOrder = BoardLayers.Markers;
 
         MatchBoard mb;
         GameData built;
@@ -61,7 +61,8 @@ namespace FruitBlast
                         or GameData.GameState.using_last_moves or GameData.GameState.target_reached
                         or GameData.GameState.target_failed;
             if (live && (!ReferenceEquals(game, built) || root == null)) Rebuild();
-            if (!live && root != null && game.state is GameData.GameState.none or GameData.GameState.quit) Clear();
+            if (!live && root != null && game.state is GameData.GameState.none or GameData.GameState.quit
+                && !FruitBlast.UI.Farm.FarmUiRoot.BoardOnScreen) Clear();
 
             // markers breathe together through one shared material
             if (arrowMaterial != null)

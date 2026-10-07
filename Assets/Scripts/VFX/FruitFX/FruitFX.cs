@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 
+using FruitBlast.Quality;
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -88,17 +90,20 @@ namespace FruitBlast.FX
             material = new Material(s.particleShader) { name = "FruitFX", hideFlags = HideFlags.DontSave };
             material.mainTexture = tex;
 
+            // Auto follows the game-wide quality tier (FarmQuality); a fixed FXQuality in the settings
+            // asset still pins the budget, which is handy for profiling one tier.
             quality = ResolveQuality(s.quality);
-            float qScale = quality == FXQuality.Low ? 0.5f : quality == FXQuality.Medium ? 0.75f : 1f;
+            float qScale = QualityScale();
             budget = qScale;
-            int cap = Mathf.Max(256, Mathf.RoundToInt(s.maxParticles * qScale));
+            // pools are sized for the richest tier so a tier change never has to reallocate
+            int cap = Mathf.Max(256, Mathf.RoundToInt(s.maxParticles * (s.quality == FXQuality.Auto ? 1.3f : qScale)));
             var uv = rects.ToArray();
             int defaultLayer = SortingLayer.NameToID("Default");
             over = new FXBatch("FruitFX Over", material, uv, cap, 512, defaultLayer, s.overSortingOrder, transform);
             under = new FXBatch("FruitFX Under", material, uv, cap / 4, 64, defaultLayer, s.underSortingOrder, transform);
             over.Budget = under.Budget = budget;
 
-            shake = new FXCameraShake { Scale = s.shakeScale, Enabled = s.screenShake };
+            shake = new FXCameraShake { Scale = s.shakeScale, Enabled = s.screenShake && FarmQuality.ShakeAllowed };
             shake.Hook();
             text = new FXText(transform, s.comboFont, s.textFallbackShader, s.textSortingOrder);
 
@@ -107,14 +112,31 @@ namespace FruitBlast.FX
             FindBoard();
         }
 
+        float QualityScale()
+        {
+            if (settings.quality == FXQuality.Auto) return FarmQuality.Particles;
+            return quality == FXQuality.Low ? 0.5f : quality == FXQuality.Medium ? 0.75f : 1f;
+        }
+
+        void OnQualityChanged()
+        {
+            quality = ResolveQuality(settings.quality);
+            budget = QualityScale();
+            if (over != null) over.Budget = budget;
+            if (under != null) under.Budget = budget;
+            if (shake != null) shake.Enabled = settings.screenShake && FarmQuality.ShakeAllowed;
+        }
+
+        /// <summary>A fixed setting wins; Auto maps the game-wide tier onto the three FX tiers.</summary>
         static FXQuality ResolveQuality(FXQuality q)
         {
             if (q != FXQuality.Auto) return q;
-            int mem = SystemInfo.systemMemorySize;
-            int cores = SystemInfo.processorCount;
-            if ((mem > 0 && mem < 3000) || cores <= 4) return FXQuality.Low;
-            if (mem > 0 && mem < 5500) return FXQuality.Medium;
-            return FXQuality.High;
+            switch (FarmQuality.Tier)
+            {
+                case QualityTier.Saver: return FXQuality.Low;
+                case QualityTier.Balanced: return FXQuality.Medium;
+                default: return FXQuality.High;
+            }
         }
 
         void OnDestroy()
@@ -279,6 +301,8 @@ namespace FruitBlast.FX
 
         void Subscribe()
         {
+            FarmQuality.Changed += OnQualityChanged;
+            SubscribeFarm();
             CellSlotItem.AnyPopped += OnAnyPopped;
             CellSlotItem.SpecialFormed += OnSpecialFormed;
             CellSlotItem.SearchLaunched += OnSearchLaunched;
@@ -293,6 +317,8 @@ namespace FruitBlast.FX
 
         void Unsubscribe()
         {
+            FarmQuality.Changed -= OnQualityChanged;
+            UnsubscribeFarm();
             CellSlotItem.AnyPopped -= OnAnyPopped;
             CellSlotItem.SpecialFormed -= OnSpecialFormed;
             CellSlotItem.SearchLaunched -= OnSearchLaunched;
@@ -311,7 +337,12 @@ namespace FruitBlast.FX
             float k = Cell(b);
             Vector2 p = BoardToWorld(b, cell);
             if (kind == OverlayKind.Ice) IceShatter(p, k, left == 0);
-            else if (kind == OverlayKind.Chain) ChainBreak(p, k, left == 0);
+            else if (kind == OverlayKind.Chain)
+            {
+                // the Fruit Stand ties fruit up with twine instead of chains
+                if (FruitBlast.UI.Farm.FarmTheme.Active.IsStand) TwineSnap(p, k, left == 0);
+                else ChainBreak(p, k, left == 0);
+            }
         }
 
         void OnFloorCleaned(Vector2Int cell, int left)
@@ -339,6 +370,7 @@ namespace FruitBlast.FX
                 return;
             }
 
+            ClothStain(p, ctx.itemId, k, ctx.phase != MatchItem.Phase.normal);
             switch (ctx.phase)
             {
                 case MatchItem.Phase.horizontalStriped:
@@ -351,6 +383,7 @@ namespace FruitBlast.FX
                     break;
                 case MatchItem.Phase.bomb:
                     Bomb(p, ctx.itemId, k, 4);
+                    if (FruitBlast.UI.Farm.FarmTheme.Active.IsStand) JarLid(p, ctx.itemId, k);
                     break;
                 case MatchItem.Phase.colorbomb:
                     ColorBomb(b, p, ctx.itemId, k);
@@ -364,7 +397,7 @@ namespace FruitBlast.FX
                     TargetCollected(b, ctx.worldPosition, ctx.itemId);
                     break;
                 default:
-                    if (ctx.itemId < 0) Crumble(p, k);
+                    if (ctx.itemId < 0) BlockerBreak(p, ObstacleRules.KindOf(ctx.itemId), k, true);
                     else if (ctx.itemId > 0) JuicePop(p, ctx.itemId, k, 1f);
                     break;
             }

@@ -1,15 +1,16 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 
 using UnityEngine;
 
 namespace FruitBlast
 {
     /// <summary>
-    /// Liquid-mode logic. The liquid is a background layer: it starts from a seed slot and
+    /// Liquid-mode logic. The liquid is a background layer: it starts from one or more seed slots and
     /// spreads into <b>empty or just-popped</b> slots that are contiguous with existing liquid,
     /// in the window <b>after a cascade's pops and before gravity</b> refills them. Filled cells
     /// stay filled even once a new tile falls in, so the goal is filling a target number of slots.
-    /// <para>Visuals are left to subscribers of <see cref="SlotFilled"/> / <see cref="Reset"/>.</para>
+    /// <para>Visuals are left to subscribers of <see cref="SlotFilled"/> / <see cref="Reset"/> /
+    /// <see cref="Restored"/> (see <see cref="LiquidRenderer"/>).</para>
     /// </summary>
     public class LiquidSystem
     {
@@ -24,15 +25,26 @@ namespace FruitBlast
         /// <summary>Number of slots currently filled with liquid.</summary>
         public int FilledCount => filled.Count;
 
+        /// <summary>The filled slots (read-only view; do not change the liquid while enumerating).</summary>
+        public IReadOnlyCollection<Vector2Int> Cells => filled;
+
         /// <summary>Raised whenever a slot's background becomes filled. Hook your liquid art here.</summary>
         public System.Action<Vector2Int> SlotFilled;
         /// <summary>Raised when the liquid is cleared. Hook teardown visuals here.</summary>
         public System.Action Reset;
+        /// <summary>
+        /// Raised after <see cref="Restore"/> replaced the whole filled set (a resumed game). Visuals
+        /// should redraw from <see cref="Cells"/> instead of animating one slot at a time.
+        /// </summary>
+        public System.Action Restored;
 
         public LiquidSystem(GameData game) => this.game = game;
 
-        /// <summary>Seeds the liquid at a random playable slot. Call on entering the running state.</summary>
-        public void Initialize()
+        /// <summary>
+        /// Seeds the liquid at random playable slots (<paramref name="sources"/> distinct cells, at
+        /// least one). Call on entering the running state.
+        /// </summary>
+        public void Initialize(int sources = 1)
         {
             filled.Clear();
             Reset?.Invoke();
@@ -46,9 +58,33 @@ namespace FruitBlast
                     var pos = new Vector2Int(x, y);
                     if (board.IsSlot(pos)) seeds.Add(pos);
                 }
-            if (seeds.Count == 0) return;
 
-            Fill(seeds[Random.Range(0, seeds.Count)]);
+            int count = Mathf.Min(Mathf.Max(1, sources), seeds.Count);
+            for (int i = 0; i < count; i++)
+            {
+                int pick = Random.Range(0, seeds.Count);
+                Fill(seeds[pick]);
+                seeds[pick] = seeds[^1];
+                seeds.RemoveAt(seeds.Count - 1);
+            }
+        }
+
+        /// <summary>
+        /// Puts a saved liquid back: the filled set becomes exactly <paramref name="cells"/> (cells that
+        /// are not playable slots are skipped) and the objective's slot counter is set to match, so a
+        /// resumed game neither loses the layout nor counts a slot twice.
+        /// </summary>
+        public void Restore(IEnumerable<Vector2Int> cells)
+        {
+            var board = MatchBoard.Instance != null ? MatchBoard.Instance.board : null;
+            filled.Clear();
+            if (cells != null && board != null)
+                foreach (var pos in cells)
+                    if (board.IsSlot(pos)) filled.Add(pos);
+
+            var objective = game.objective;
+            objective?.Restore(objective.SpecialsReleased, filled.Count);
+            Restored?.Invoke();
         }
 
         /// <summary>

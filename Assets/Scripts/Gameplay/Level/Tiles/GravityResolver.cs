@@ -149,6 +149,8 @@ namespace FruitBlast
                     Vector2 from = p - (Vector2)dir[x, y].ToVector() * k;
                     B.CreateNewMatchItems(SlotType.normal, p);
                     var existing = B.boardItems[x, y];
+                    // a piece still playing its pop/flight is leaving: never recycle it in place
+                    if (existing != null && existing.popped) existing = null;
                     if (existing == null) B.MakeAt(p, from);
                     else
                     {

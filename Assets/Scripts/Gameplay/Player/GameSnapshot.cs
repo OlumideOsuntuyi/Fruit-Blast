@@ -35,6 +35,9 @@ namespace FruitBlast
         public List<int> cells = new();        // slot type | obstacle << 4 | floor << 8 | floorHp << 12
         public int iceCleared, chainsCleared, stainsCleared, blockersCleared, extraGoal;
 
+        // Liquid mode (v3): the filled slots, packed x * 1000 + y. Empty on older saves.
+        public List<int> liquidCells = new();
+
         int Index(int x, int y) => x * height + y;
 
         /// <summary>Captures the current game and board into a fresh snapshot.</summary>
@@ -80,6 +83,11 @@ namespace FruitBlast
                 s.blockersCleared = o.BlockersCleared;
                 s.extraGoal = o.ExtraGoal;
             }
+
+            var liquid = LevelModeRunner.Instance != null ? LevelModeRunner.Instance.ActiveLiquid : null;
+            if (liquid != null && game.data.mode == GameMode.Liquid)
+                foreach (var cell in liquid.Cells)
+                    s.liquidCells.Add(cell.x * 1000 + cell.y);
             return s;
         }
 
@@ -121,6 +129,13 @@ namespace FruitBlast
             {
                 game.objective.RestoreTiles(iceCleared, chainsCleared, stainsCleared, blockersCleared);
                 game.objective.ExtraGoal = extraGoal;
+            }
+            if ((GameMode)mode == GameMode.Liquid && liquidCells.Count > 0)
+            {
+                var cellList = new List<Vector2Int>(liquidCells.Count);
+                foreach (int packed in liquidCells)
+                    cellList.Add(new Vector2Int(packed / 1000, packed % 1000));
+                LevelModeRunner.RestoreLiquid(cellList);
             }
             GameEvents.RaiseBoardRestored();
         }

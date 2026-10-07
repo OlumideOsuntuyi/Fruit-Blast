@@ -114,7 +114,7 @@ namespace FruitBlast.EditorTools
                 settings.easiness = EditorGUILayout.Slider(new GUIContent("Easiness", "Scales every win-rate target: 1 = the default curve"), settings.easiness, 0.6f, 1.2f);
                 settings.threads = EditorGUILayout.IntSlider(new GUIContent("Threads", "0 = all cores but one"), settings.threads, 0, Environment.ProcessorCount);
                 LevelGenerator.IncludeLiquid = EditorGUILayout.ToggleLeft(new GUIContent("Liquid levels",
-                    "Only once a LiquidRenderer is wired into the scene - otherwise the liquid fills invisibly"), LevelGenerator.IncludeLiquid);
+                    "Fill levels from level " + LevelGenerator.LiquidAt + " on (the juice is drawn automatically, no scene setup)"), LevelGenerator.IncludeLiquid);
             }
             EditorGUILayout.HelpBox(
                 $"Mechanics arrive in order: honey {LevelGenerator.HoneyAt}, Demolish {LevelGenerator.DemolishAt}, ice {LevelGenerator.IceAt}, " +

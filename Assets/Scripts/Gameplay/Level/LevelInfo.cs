@@ -63,6 +63,10 @@ public class LevelInfo
     [Header("Liquid mode")]
     /// <summary>How many slots the liquid must fill to win.</summary>
     public int liquidFillAmount = 20;
+    /// <summary>How many slots the liquid starts in (0 or 1 = one; more makes the fill easier).</summary>
+    [System.Runtime.Serialization.OptionalField] public int liquidSources;
+    /// <summary>Juice flavour (colour) of the liquid: 1 orange, 2 berry, 3 apple, 4 grape; 0 = picked by level.</summary>
+    [System.Runtime.Serialization.OptionalField] public int liquidFlavour;
 
     // ── Modifiers (stackable, independent of mode) ──────────────────────────────
     [Header("Gravity-shift modifier")]
@@ -104,7 +108,7 @@ public class LevelInfo
         GameMode.Target => $"Score {targetScore:N0}",
         GameMode.Pieces => $"Collect {targetTypeAmount}",
         GameMode.Freedom => $"Free {freedomReleaseAmount}",
-        GameMode.Liquid => $"Fill {liquidFillAmount}",
+        GameMode.Liquid => $"Fill {liquidFillAmount} with juice",
         GameMode.Thaw => $"Thaw {TileGoal()}",
         GameMode.Unchain => $"Unchain {TileGoal()}",
         GameMode.Clean => $"Clean {TileGoal()}",

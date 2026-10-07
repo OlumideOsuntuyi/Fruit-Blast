@@ -48,6 +48,7 @@ Shader "FruitBlast/Backdrop Sway"
             sampler2D _MainTex;
             fixed4 _Color;
             float _Sway, _SwaySpeed, _Wave, _Height, _Hang;
+            float _FB_BackdropStill;   // global, set by FarmQuality (0 = moving)
 
             struct appdata { float4 vertex : POSITION; float4 color : COLOR; float2 uv : TEXCOORD0; };
             struct v2f { float4 pos : SV_POSITION; fixed4 color : COLOR; float2 uv : TEXCOORD0; };
@@ -64,8 +65,9 @@ Shader "FruitBlast/Backdrop Sway"
                 float3 origin = mul(unity_ObjectToWorld, float4(0, 0, 0, 1)).xyz;
                 float phase = _Time.y * _SwaySpeed + origin.x * 0.7 + origin.y * 0.3 + p.x * _Wave;
                 float s = sin(phase) + 0.35 * sin(phase * 2.3 + 1.7);
-                p.x += s * _Sway * w;
-                p.y += cos(phase * 0.9) * _Sway * 0.3 * w * _Hang;
+                float sway = _Sway * (1.0 - _FB_BackdropStill);   // quality: 1 holds the scene still
+                p.x += s * sway * w;
+                p.y += cos(phase * 0.9) * sway * 0.3 * w * _Hang;
                 o.pos = UnityObjectToClipPos(p);
                 o.color = v.color * _Color;
                 o.uv = v.uv;

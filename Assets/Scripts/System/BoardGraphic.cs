@@ -111,6 +111,14 @@ namespace FruitBlast
         SpriteRenderer _sr;
         bool[,] _active;
         Vector2Int _size;
+        Texture2D _texture;   // the last painted board, freed on the next rebuild
+        Sprite _sprite;
+
+        /// <summary>The board's size in cells (zero when no board is set).</summary>
+        public Vector2Int Size => _size;
+
+        /// <summary>True when the cell is a playable slot.</summary>
+        public bool IsCellActive(int x, int y) => IsActive(x, y);
 
         // Highlight overlay rendered as a child SpriteRenderer on its own layer.
         SpriteRenderer _highlightSr;
@@ -152,6 +160,7 @@ namespace FruitBlast
         void Awake()
         {
             _sr = GetComponent<SpriteRenderer>();
+            if (_sr != null) _sr.sortingOrder = BoardLayers.Board;
         }
 
         void OnEnable()
@@ -728,11 +737,16 @@ namespace FruitBlast
             }
 
             // ── Upload ────────────────────────────────────────────────────────
+            // every level used to leak the previous board's texture and sprite
+            if (_sprite != null) { if (_sr.sprite == _sprite) _sr.sprite = null; Destroy(_sprite); }
+            if (_texture != null) Destroy(_texture);
             var tex = new Texture2D(tw, th, TextureFormat.RGBA32, false);
             tex.filterMode = FilterMode.Bilinear;
             tex.SetPixels(px);
-            tex.Apply();
+            tex.Apply(false, true);   // the CPU copy is not needed after upload
             var sprite = Sprite.Create(tex, new Rect(0, 0, tw, th), new Vector2(.5f, .5f), slotSize);
+            _texture = tex;
+            _sprite = sprite;
             _sr.sprite = sprite;
             return sprite;
         }

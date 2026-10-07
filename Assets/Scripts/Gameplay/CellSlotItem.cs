@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 using FruitBlast;
+using FruitBlast.Audio;
 using FruitBlast.Data;
 using FruitBlast.Effects;
 
@@ -40,7 +41,9 @@ public class CellSlotItem : MonoBehaviour
     [SerializeField] private float shakeStrength = 0.15f;
 
     // ── Public/runtime state (preserved) ────────────────────────────────────────
-    internal AudioSource create, destroy, use;
+    // The item's own clips (legacy per-item sounds). They play on the shared SFX voices; pieces
+    // no longer carry AudioSources of their own.
+    AudioClip createClip, destroyClip, useClip;
     public Slot slot;
     public Vector2Int Position => slot.pos;
     internal bool popped;
@@ -83,22 +86,81 @@ public class CellSlotItem : MonoBehaviour
     {
         juice = new GameObject("juice").transform;
         juice.SetParent(transform, false);
-        if (icon != null) icon.transform.SetParent(juice, false);
+        if (icon != null)
+        {
+            icon.transform.SetParent(juice, false);
+            iconScale = icon.transform.localScale;
+            iconPosition = icon.transform.localPosition;
+            iconRotation = icon.transform.localRotation;
+        }
+
+        // The prefab's particle field points at a prefab asset, which can never play. FruitFX
+        // draws the special-piece sparkle now, so drop the dead reference.
+        if (particle != null && !particle.gameObject.scene.IsValid()) particle = null;
 
         stateController = GetComponent<CellSlotItemStateController>();
-        create = gameObject.AddComponent<AudioSource>();
-        destroy = gameObject.AddComponent<AudioSource>();
-        use = gameObject.AddComponent<AudioSource>();
-        create.playOnAwake = false;
-        create.volume = 0.4f;
-        destroy.playOnAwake = false;
-        use.playOnAwake = false;
-        Active.Add(this);
-
         ApplyScale();
     }
 
-    void OnDestroy() => Active.Remove(this);
+    void OnEnable() => Active.Add(this);
+
+    void OnDisable() => Active.Remove(this);
+
+    // ── Pooling ──────────────────────────────────────────────────────────────────
+    Vector3 iconScale = Vector3.one, iconPosition;
+    Quaternion iconRotation = Quaternion.identity;
+
+    /// <summary>True while the piece still owns its art (a bomb pop detaches and destroys the icon).</summary>
+    internal bool CanRecycle => icon != null && icon.transform.IsChildOf(transform);
+
+    /// <summary>Puts a pooled piece back to its freshly-instantiated state before <see cref="Set"/>.</summary>
+    internal void ResetForReuse()
+    {
+        StopAllCoroutines();
+        motion = null;
+        juiceRoutine = null;
+        selectedLoop = false;
+        swapArc = false;
+        popped = false;
+        spawned = false;
+        lastPhase = MatchItem.Phase.normal;
+        slot = null;
+        transform.localRotation = Quaternion.identity;
+        ApplyScale();
+        ResetJuice();
+        if (icon != null)
+        {
+            icon.transform.localScale = iconScale;
+            icon.transform.localPosition = iconPosition;
+            icon.transform.localRotation = iconRotation;
+            icon.color = Color.white;
+        }
+        if (overlayView != null) overlayView.enabled = false;
+        if (trail != null) { trail.Clear(); trail.enabled = false; }
+        if (stateController != null) stateController.ResetForReuse();
+    }
+
+    /// <summary>
+    /// Clears every grid reference to this piece. Gravity, shuffles and refills can move or
+    /// re-point a piece mid-animation, so its own slot position is not trusted here.
+    /// </summary>
+    internal void DetachFromBoard()
+    {
+        var items = MatchBoard.Instance != null ? MatchBoard.Instance.board?.boardItems : null;
+        if (items == null) return;
+        for (int x = 0; x < items.GetLength(0); x++)
+            for (int y = 0; y < items.GetLength(1); y++)
+                if (items[x, y] == this) items[x, y] = null;
+    }
+
+    IEnumerator RecycleAfter(float seconds)
+    {
+        if (seconds > 0f) yield return new WaitForSeconds(seconds);
+        CellSlotItemPool.Release(this);
+    }
+
+    /// <summary>Per-piece motion trails cost a draw call each while moving: Juicy tier and up only.</summary>
+    static bool TrailsOn => FruitBlast.Quality.FarmQuality.Tier >= FruitBlast.Quality.QualityTier.Juicy;
 
     // ── Setup / refresh ──────────────────────────────────────────────────────────
     /// <summary>
@@ -117,13 +179,16 @@ public class CellSlotItem : MonoBehaviour
         if (slot.id > 0 && details != null)
         {
             if (slot.phase is not MatchItem.Phase.target && (!spawned || becameSpecial))
-                create.clip = details.oncreate;
+                createClip = details.oncreate;
 
-            destroy.clip = details.ondestroy;
-            use.clip = details.onUse;
+            destroyClip = details.ondestroy;
+            useClip = details.onUse;
 
-            if (slot.phase is not MatchItem.Phase.target && (!spawned || becameSpecial) && create.clip != null)
-                create.Play();
+            if (slot.phase is not MatchItem.Phase.target && (!spawned || becameSpecial) && createClip != null
+                && !(IsSpecialPiece(slot.phase) && Sfx.Has(CreatedCue(slot.phase))))
+            {
+                Sfx.PlayClip(createClip, 0.4f);
+            }
 
             ApplyIcon(details);
             spawned = true;
@@ -146,13 +211,16 @@ public class CellSlotItem : MonoBehaviour
                 ParticleManager.Spawn(ParticleManager.STARS, transform);
         }
 
-        if (slot.phase is not MatchItem.Phase.normal) particle.Play();
-        else particle.Stop();
+        if (particle != null)
+        {
+            if (slot.phase is not MatchItem.Phase.normal) particle.Play();
+            else particle.Stop();
+        }
 
         // Trail
         if (slot.id > 0)
         {
-            trail.enabled = true;
+            trail.enabled = TrailsOn;
             (float curveWidth, float duration, Gradient colorGradient) = MatchItemData.Instance.GetTrailInfo(slot);
             trail.startWidth = curveWidth;
             trail.time = duration;
@@ -194,6 +262,31 @@ public class CellSlotItem : MonoBehaviour
         overlayView.sprite = sprite;
         overlayView.transform.localScale = icon.transform.localScale;
         overlayView.enabled = true;
+    }
+
+    // ── Legacy sounds vs the sound bank ──────────────────────────────────────────
+    /// <summary>The bank cue that announces a special of this phase being formed.</summary>
+    static string CreatedCue(MatchItem.Phase phase) => phase switch
+    {
+        MatchItem.Phase.horizontalStriped or MatchItem.Phase.verticalStriped => Cue.BoardLineCreated,
+        MatchItem.Phase.bomb => Cue.BoardBombCreated,
+        _ => Cue.BoardRainbowCreated
+    };
+
+    /// <summary>True when the sound bank has a clip for a pop in this phase, so the tile's own clip stays silent.</summary>
+    static bool BankCoversPop(MatchItem.Phase phase) => phase switch
+    {
+        MatchItem.Phase.horizontalStriped or MatchItem.Phase.verticalStriped => Sfx.Has(Cue.BoardLineBlast),
+        MatchItem.Phase.bomb => Sfx.Has(Cue.BoardBomb),
+        MatchItem.Phase.colorbomb or MatchItem.Phase.search => Sfx.Has(Cue.BoardRainbow),
+        _ => Sfx.Has(Cue.BoardMatch)
+    };
+
+    /// <summary>Plays the tile's own destroy clip at the pop volume, unless the sound bank covers it.</summary>
+    void PlayDestroy(MatchItem.Phase phase)
+    {
+        if (BankCoversPop(phase)) return;
+        Sfx.PlayClip(destroyClip, phase == MatchItem.Phase.normal ? 0.2f : 0.85f);
     }
 
     static bool IsSpecialPiece(MatchItem.Phase phase) =>
@@ -277,7 +370,7 @@ public class CellSlotItem : MonoBehaviour
     IEnumerator MoveRoutine()
     {
         Vector3 pos = MatchBoard.Instance.GetPosition(slot.pos);
-        trail.enabled = slot.id > 0;
+        trail.enabled = slot.id > 0 && TrailsOn;
         if (slot.id > 0) trail.colorGradient = slot.details.trailGradient;
 
         Vector3 start = transform.localPosition;
@@ -294,6 +387,15 @@ public class CellSlotItem : MonoBehaviour
             float duration = arc ? 0.22f * speed : Mathf.Clamp(0.09f + 0.07f * cells, 0.12f, 0.5f) * speed;
             Vector3 dir = (pos - start) / (cells * cell);
             Vector3 perp = new Vector3(-dir.y, dir.x, 0f);
+            bool stand = FruitBlast.UI.Farm.FarmTheme.Active.IsStand && !FruitBlast.Quality.FarmQuality.CalmMotion;
+            // a one-cell sideways move (streams) glides like a conveyor instead of falling
+            bool glide = stand && !arc && cells < 1.2f && Mathf.Abs(dir.x) > 0.9f;
+            if (stand && !arc && !glide && cells > 0.6f)
+            {
+                // falls start column by column and row by row, so the board pours in rather than dropping as one slab
+                float delay = Mathf.Min(0.12f, slot.pos.x * 0.018f + slot.pos.y * 0.010f);
+                if (delay > 0f) yield return new WaitForSeconds(delay);
+            }
             float time = 0f;
             while (time < duration)
             {
@@ -307,15 +409,30 @@ public class CellSlotItem : MonoBehaviour
                     if (juiceRoutine == null && juice != null)
                         juice.localScale = Vector3.one * (1f + lift * (sign > 0 ? 0.14f : -0.06f));
                 }
+                else if (glide)
+                {
+                    transform.localPosition = Vector3.LerpUnclamped(start, pos, k * k * (3f - 2f * k));
+                }
                 else
                 {
                     transform.localPosition = Vector3.LerpUnclamped(start, pos, k * k);
                 }
                 yield return null;
             }
+            if (stand && !arc && !glide && cells > 0.6f)
+            {
+                // a little past the cell (6%) and back before the landing squash
+                Vector3 past = pos + dir * (0.06f * cell);
+                for (float o = 0f; o < 0.1f; o += Time.deltaTime)
+                {
+                    float q = o / 0.1f;
+                    transform.localPosition = Vector3.LerpUnclamped(pos, past, Mathf.Sin(q * Mathf.PI));
+                    yield return null;
+                }
+            }
             transform.localPosition = pos;
             if (arc && juiceRoutine == null && juice != null) juice.localScale = Vector3.one;
-            if (!arc && cells > 0.6f) PlayJuice(Land(Mathf.Clamp01(cells / 4f)));
+            if (!arc && !glide && cells > 0.6f) PlayJuice(Land(Mathf.Clamp01(cells / 4f)));
         }
         motion = null;
     }
@@ -384,11 +501,42 @@ public class CellSlotItem : MonoBehaviour
         trail.enabled = false;
         transform.parent = null;
 
-        destroy.volume = ctx.phase == MatchItem.Phase.normal ? 0.2f : 0.85f;
-        destroy.Play();
+        PlayDestroy(ctx.phase);
 
-        yield return ItemAnimator.Play(ctx.animation, transform, popDuration, popCurve, shakeStrength);
-        Destroy(gameObject, 0.05f);
+        var curve = popCurve;
+        if (FruitBlast.UI.Farm.FarmTheme.Active.IsStand && !FruitBlast.Quality.FarmQuality.CalmMotion && ctx.animation == ItemPopAnimation.Shrink)
+        {
+            // pops chain along the match (25 ms apart) and each fruit swells before it goes
+            float chain = ((ctx.boardPosition.x + ctx.boardPosition.y) % 4) * 0.025f;
+            if (chain > 0f) yield return new WaitForSeconds(chain);
+            Vector3 s0 = transform.localScale;
+            for (float t = 0f; t < 0.06f; t += Time.deltaTime)
+            {
+                transform.localScale = s0 * (1f + 0.12f * Mathf.Sin(t / 0.06f * Mathf.PI * 0.5f));
+                yield return null;
+            }
+            curve = EaseInBack;
+        }
+        yield return ItemAnimator.Play(ctx.animation, transform, popDuration, curve, shakeStrength);
+        yield return new WaitForSeconds(0.05f);
+        CellSlotItemPool.Release(this);
+    }
+
+    /// <summary>Shrink progress that dips below zero first (a tiny swell) and then accelerates away.</summary>
+    static readonly AnimationCurve EaseInBack = MakeEaseInBack();
+
+    static AnimationCurve MakeEaseInBack()
+    {
+        var keys = new Keyframe[9];
+        for (int i = 0; i < keys.Length; i++)
+        {
+            float t = i / (keys.Length - 1f);
+            const float c1 = 1.70158f, c3 = c1 + 1f;
+            keys[i] = new Keyframe(t, c3 * t * t * t - c1 * t * t);
+        }
+        var c = new AnimationCurve(keys);
+        for (int i = 0; i < keys.Length; i++) c.SmoothTangents(i, 0f);
+        return c;
     }
 
     /// <summary>Maps a phase to the pop cause used for callbacks.</summary>
@@ -427,9 +575,7 @@ public class CellSlotItem : MonoBehaviour
         }
         SearchLaunched?.Invoke(this, transform.parent != null ? transform.parent.TransformPoint(end) : end);
 
-        use.volume = 1f;
-        use.loop = true;
-        use.Play();
+        if (!Sfx.Has(Cue.BoardRainbow)) Sfx.PlayClip(useClip, 1f);
 
         const float searchTime = 0.75f;
         float time = 0f;
@@ -440,20 +586,22 @@ public class CellSlotItem : MonoBehaviour
             yield return null;
         }
         transform.localScale = Vector3.zero;
-        use.Stop();
 
         board.Pop(targetSlot);
-        destroy.volume = slot.phase == MatchItem.Phase.normal ? 0.2f : 0.85f;
-        destroy.Play();
+        PlayDestroy(slot.phase);
 
         slot.id = 0;
         slot.phase = MatchItem.Phase.normal;
+        // Already flagged popped, so the clear pass skips it: leave the grid here or gravity
+        // reuses this piece after it has gone back to the pool.
+        DetachFromBoard();
         MatchBoard.Instance.queuedPops.Add(slot.pos);
 
         AnyPopped?.Invoke(new PopContext(transform.position, slot.pos, 0,
                           MatchItem.Phase.search, PopMethod.Search, ItemPopAnimation.Shrink, 1));
 
-        Destroy(gameObject, 0.5f);
+        yield return new WaitForSeconds(0.5f);
+        CellSlotItemPool.Release(this);
     }
 
     // ── Streams ────────────────────────────────────────────────────────────────────
@@ -492,7 +640,7 @@ public class CellSlotItem : MonoBehaviour
             if (juice != null) juice.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(k * 18f) * 20f);
             yield return null;
         }
-        Destroy(gameObject);
+        CellSlotItemPool.Release(this);
     }
 
     // ── Juice: small feedback animations on the art ──────────────────────────────
@@ -709,6 +857,6 @@ public class CellSlotItem : MonoBehaviour
             transform.position = Vector3.Lerp(start, end, time / 2f);
             yield return null;
         }
-        Destroy(gameObject, 0.05f);
+        yield return RecycleAfter(0.05f);
     }
 }

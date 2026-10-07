@@ -22,6 +22,8 @@ namespace FruitBlast.EditorTools.Agent
         public int[] types;
         public GameMode mode;
         public int targetType, targetAmount, targetScore, tileGoal, freedomAmount, freedomLock, liquidAmount;
+        /// <summary>Cells the liquid starts in (at least 1).</summary>
+        public int liquidSources = 1;
 
         public static SimLevel From(LevelRecord r)
         {
@@ -38,6 +40,7 @@ namespace FruitBlast.EditorTools.Agent
                 targetType = r.targetType, targetAmount = r.targetAmount, targetScore = Math.Max(1, r.score),
                 tileGoal = r.tileGoal, freedomAmount = r.freedomAmount, freedomLock = Math.Max(1, r.freedomLock),
                 liquidAmount = r.liquidAmount,
+                liquidSources = Math.Max(1, r.liquidSources),
             };
             var types = new List<int>();
             if (!string.IsNullOrEmpty(r.types))
@@ -363,9 +366,15 @@ namespace FruitBlast.EditorTools.Agent
             tmp.Clear();
             for (int i = 0; i < N; i++) if (kind[i] == 1) tmp.Add(i);
             if (tmp.Count == 0) return;
-            int s = tmp[rng.Next(tmp.Count)];
-            liquid[s] = true;
-            filled = 1;
+            int sources = Math.Min(Math.Max(1, L.liquidSources), tmp.Count);
+            for (int k = 0; k < sources; k++)
+            {
+                int j = rng.Next(tmp.Count);
+                liquid[tmp[j]] = true;
+                tmp[j] = tmp[tmp.Count - 1];
+                tmp.RemoveAt(tmp.Count - 1);
+            }
+            filled = sources;
         }
 
         void Shuffle(List<int> list)
@@ -619,6 +628,17 @@ namespace FruitBlast.EditorTools.Agent
                         if (kind[k] == 1 && id[k] == pid && phase[k] is not (SimPhase.ColorBomb or SimPhase.Locked))
                             work.Enqueue(k);
                     break;
+                case SimPhase.Search:
+                {
+                    // the bee: a goal tile first (goal fruit, iced or tied), else one of its colour
+                    int pick = -1;
+                    for (int k = 0; k < N && pick < 0; k++)
+                        if (k != i && kind[k] == 1 && id[k] != 0 && (phase[k] == SimPhase.Target || ovHp[k] > 0)) pick = k;
+                    for (int k = 0; k < N && pick < 0; k++)
+                        if (k != i && kind[k] == 1 && id[k] == pid) pick = k;
+                    if (pick >= 0) Blast(pick, i);
+                    break;
+                }
             }
             for (int d = 0; d < 4; d++)
             {
@@ -757,6 +777,18 @@ namespace FruitBlast.EditorTools.Agent
             matched.Clear();
             specials.Clear();
             Array.Clear(inResult, 0, N);
+            // L / T shapes make a jam jar (bomb) at the crossing, before the line checks
+            for (int cx = 0; cx < W; cx++)
+                for (int cy = 0; cy < H; cy++)
+                {
+                    if (kind[I(cx, cy)] != 1 || inResult[I(cx, cy)]) continue;
+                    int l = RunXY(cx, cy, -1, 0), r = RunXY(cx, cy, 1, 0), d = RunXY(cx, cy, 0, -1), u = RunXY(cx, cy, 0, 1);
+                    int h = 1 + l + r, v = 1 + d + u;
+                    if (h < 3 || v < 3 || h >= 5 || v >= 5) continue;
+                    for (int k = -l; k <= r; k++) Add(cx + k, cy);
+                    for (int k = -d; k <= u; k++) if (k != 0) Add(cx, cy + k);
+                    AddSpecial(I(cx, cy), SimPhase.Bomb);
+                }
             for (int x = 0; x < W; x++)
                 for (int y = 0; y < H; y++)
                 {
@@ -791,7 +823,7 @@ namespace FruitBlast.EditorTools.Agent
                     if (kind[i] == 1 && SameXY(x, y, x + 1, y) && SameXY(x, y, x, y + 1) && SameXY(x, y, x + 1, y + 1))
                     {
                         Add(x, y); Add(x + 1, y);
-                        if (Add(x, y + 1)) AddSpecial(I(x, y + 1), SimPhase.Bomb);
+                        if (Add(x, y + 1)) AddSpecial(I(x, y + 1), SimPhase.Search);   // 2x2 makes a bee
                         Add(x + 1, y + 1);
                     }
                     if (SameXY(x, y, x + 1, y) && SameXY(x, y, x + 2, y))
@@ -803,6 +835,14 @@ namespace FruitBlast.EditorTools.Agent
                         Add(x, y); Add(x, y + 1); Add(x, y + 2);
                     }
                 }
+        }
+
+        int RunXY(int x, int y, int dx, int dy)
+        {
+            int n = 0;
+            int px = x + dx, py = y + dy;
+            while (SameXY(x, y, px, py)) { n++; px += dx; py += dy; }
+            return n;
         }
 
         /// <summary>Adds a cell to the result; false when it was already there.</summary>

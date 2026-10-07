@@ -30,6 +30,8 @@ namespace FruitBlast
         /// Drives combo words and score popups.
         /// </summary>
         public static event Action<CascadeInfo> Cascade;
+        /// <summary>A move's cascades are over: the highest <see cref="CascadeInfo.combo"/> it reached.</summary>
+        public static event Action<int> ChainEnded;
         /// <summary>The level was won and the leftover moves are being spent as specials.</summary>
         public static event Action BonusRound;
         /// <summary>Two specials were swapped into each other (board positions of both).</summary>
@@ -51,6 +53,15 @@ namespace FruitBlast
         /// <summary>A saved game was stamped back onto the board: rebuild anything drawn from tile state.</summary>
         public static event Action BoardRestored;
         public static void RaiseBoardRestored() => BoardRestored?.Invoke();
+        /// <summary>
+        /// The board settled with no possible swap and is about to be reset. Show the
+        /// "no more moves" banner and play the cue here; the reset follows after a short beat.
+        /// </summary>
+        public static event Action BoardResetStarted;
+        /// <summary>The reset finished and the pieces are back in place (the kind that actually ran).</summary>
+        public static event Action<BoardResetKind> BoardResetFinished;
+        public static void RaiseBoardResetStarted() => BoardResetStarted?.Invoke();
+        public static void RaiseBoardResetFinished(BoardResetKind kind) => BoardResetFinished?.Invoke(kind);
 
         public static void RaiseLevelStarted(GameData g) => LevelStarted?.Invoke(g);
         public static void RaiseTick(GameData g) => Tick?.Invoke(g);
@@ -58,6 +69,7 @@ namespace FruitBlast
         public static void RaiseBeforeGravity(IReadOnlyList<Vector2Int> popped) => BeforeGravity?.Invoke(popped);
         public static void RaiseGameOver(GameOverInfo info) => GameOver?.Invoke(info);
         public static void RaiseCascade(CascadeInfo info) => Cascade?.Invoke(info);
+        public static void RaiseChainEnded(int combo) => ChainEnded?.Invoke(combo);
         public static void RaiseBonusRound() => BonusRound?.Invoke();
         public static void RaiseSpecialsCombined(Vector2Int a, Vector2Int b) => SpecialsCombined?.Invoke(a, b);
         public static void RaiseOverlayHit(Vector2Int p, OverlayKind kind, int left) => OverlayHit?.Invoke(p, kind, left);
@@ -67,6 +79,15 @@ namespace FruitBlast
         public static void RaisePieceWashed(Vector2Int from, Vector2Int to) => PieceWashed?.Invoke(from, to);
         public static void RaiseSwapAccepted(Vector2Int a, Vector2Int b) => SwapAccepted?.Invoke(a, b);
         public static void RaiseSwapRejected(Vector2Int a, Vector2Int b) => SwapRejected?.Invoke(a, b);
+    }
+
+    /// <summary>How a board with no possible swap was fixed.</summary>
+    public enum BoardResetKind
+    {
+        /// <summary>The same pieces were moved to new cells.</summary>
+        Shuffle,
+        /// <summary>No arrangement of the pieces had a move, so fresh fruit replaced them.</summary>
+        Refill
     }
 
     /// <summary>One resolved cascade pass.</summary>

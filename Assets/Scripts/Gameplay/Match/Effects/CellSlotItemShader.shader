@@ -14,10 +14,17 @@
 //    6 = target          → float + golden glint
 //    7 = locked          → frosty sparkles
 //
-//  All animation is driven by _Time (GPU-side). CPU only writes properties when the
-//  phase or sprite changes, via MaterialPropertyBlock (CellSlotItemStateController).
-//  _SpriteUV maps atlas UVs back to 0..1 inside the tile's own sprite, so every effect
-//  is centred on the piece no matter where it lives in the atlas.
+//  All animation is driven by _Time (GPU-side) and nothing is per-renderer, so every
+//  tile shares one material with no property block and the whole board batches:
+//    • the fruit art lives on a 256 px grid atlas; the cell a pixel falls in maps atlas
+//      UVs back to 0..1 inside the tile's own sprite, so effects stay centred on it;
+//    • on the fruit atlas (_PiecesAtlasHeight tall) the phase is the sprite's column:
+//      normal, stripeH, stripeV, bomb, fish, target, locked, and the colour bomb in
+//      column 7; any other atlas (the blocker tiles) plays the "normal" idle;
+//    • the idle seed comes from where the tile stands on the board (its world
+//      position rounded to half cells), so neighbours never sway in step.
+//  _FB_IdleReduce (global, set by FarmQuality): 0 all idle life, 1 no glints,
+//  2 no breathing or sway, 3 specials' idle motion halved too.
 //  No clip()/discard: alpha test is expensive on mobile tile-based GPUs.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -33,6 +40,8 @@ Shader "FruitBlast/CellSlotItem"
         [PerRendererData] _Phase         ("Phase",             Float)  = 0
         // xy = sprite UV min, zw = 1 / sprite UV size (0 = use raw UVs)
         [PerRendererData] _SpriteUV      ("Sprite UV Rect",    Vector) = (0,0,0,0)
+        _PiecesAtlasHeight               ("Fruit Atlas Height (px)", Float) = 2048
+        _TileWorldSize                   ("Tile World Size",   Float)  = 1
 
         // ── Stripes (phases 1 & 2) ────────────────────────────────────────────
         [PerRendererData] _StripeCount   ("Stripe Count",      Float)  = 6
@@ -117,6 +126,8 @@ Shader "FruitBlast/CellSlotItem"
             float     _SwayAmount;
             float     _SwaySpeed;
             float     _SwayOffset;
+            float     _FB_IdleReduce;   // global (FarmQuality)
+            float     _PiecesAtlasHeight, _TileWorldSize;
 
             sampler2D _AlphaTex;
             float     _EnableExternalAlpha;
@@ -135,6 +146,7 @@ Shader "FruitBlast/CellSlotItem"
                 fixed4 color   : COLOR;
                 float2 uv      : TEXCOORD0;
                 float2 local   : TEXCOORD1;   // 0..1 inside this tile's sprite
+                float2 state   : TEXCOORD2;   // x = phase, y = seed
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
@@ -166,9 +178,37 @@ Shader "FruitBlast/CellSlotItem"
                 return saturate(1.0 - abs(x) / w);
             }
 
-            float2 LocalUV(float2 uv)
+            // cells per axis of the 256 px grid, or 0 when the texture is not such an atlas
+            float2 GridCells()
             {
-                return _SpriteUV.z > 0.0 ? (uv - _SpriteUV.xy) * _SpriteUV.zw : uv;
+                float2 cells = _MainTex_TexelSize.zw / 256.0;
+                return all(abs(cells - round(cells)) < 0.01) && all(cells >= 1.0) ? round(cells) : float2(0, 0);
+            }
+
+            // 0..1 inside the tile's own sprite (raw UVs off the grid)
+            float2 LocalUV(float2 uv, out float2 cell)
+            {
+                float2 cells = GridCells();
+                if (cells.x < 1.0) { cell = float2(-1, -1); return uv; }
+                float2 g = uv * cells;
+                cell = floor(g);
+                return g - cell;
+            }
+
+            // the shader phase for an atlas cell (see header)
+            float PhaseOf(float2 cell)
+            {
+                if (cell.x < 0.0 || abs(_MainTex_TexelSize.w - _PiecesAtlasHeight) > 0.5) return 0.0;
+                float c = cell.x;
+                return c < 4.5 ? c : (c < 5.5 ? 6.0 : (c < 6.5 ? 7.0 : 5.0));
+            }
+
+            // a stable per-tile number from where the tile stands (half-cell steps)
+            float SeedOf(float3 world, float2 local)
+            {
+                float2 centre = world.xy - (local - 0.5) * _TileWorldSize;
+                float2 q = floor(centre * 2.0 + 0.5);
+                return frac(sin(dot(q, float2(12.9898, 78.233))) * 43758.5453) * 100.0;
             }
 
             float3 Hue(float h)
@@ -188,44 +228,50 @@ Shader "FruitBlast/CellSlotItem"
 
                 float4 pos   = v.vertex;
                 pos.xy      *= _Flip.xy;
-                float2 local = LocalUV(v.texcoord);
-                int    phase = (int)round(_Phase);
+                float2 cell;
+                float2 local = LocalUV(v.texcoord, cell);
+                float3 world = mul(unity_ObjectToWorld, v.vertex).xyz;   // batched sprites are already in world space
+                int    phase = (int)PhaseOf(cell);
                 float  t     = _Time.y;
-                float  seed  = _SwayOffset;
+                float  seed  = SeedOf(world, local);
+                float2 state = float2(phase, seed);
+                float  still = step(1.5, _FB_IdleReduce);            // quality: no breathing / sway
+                float  calm  = 1.0 - step(2.5, _FB_IdleReduce) * 0.5; // quality: specials' idle halved
 
                 // Sway: noise-seeded pendulum, strongest at the top of the sprite.
                 float tSway = t * _SwaySpeed + seed;
                 float nz    = VNoise(float2(tSway * 0.29, seed * 0.063));
-                pos.x      += sin(tSway + nz * 6.28318) * _SwayAmount * saturate(local.y);
+                pos.x      += sin(tSway + nz * 6.28318) * _SwayAmount * saturate(local.y) * (1.0 - still);
 
                 if (phase == 3)
                 {
                     // wrapped bomb: nervous throb
                     float throb = 0.5 + 0.5 * sin(t * 6.5 + seed);
-                    pos.xy *= 1.0 + throb * throb * 0.045;
+                    pos.xy *= 1.0 + throb * throb * 0.045 * calm;
                 }
                 else if (phase == 4)
                 {
                     // fish: tail (left third of the art) wags, whole body bobs
                     float tail = saturate((0.42 - local.x) / 0.42);
-                    pos.y += pos.x * sin(t * 9.0 + seed) * 0.22 * tail * tail;
-                    pos.xy = Rot(pos.xy, sin(t * 2.6 + seed) * 0.06);
+                    pos.y += pos.x * sin(t * 9.0 + seed) * 0.22 * tail * tail * calm;
+                    pos.xy = Rot(pos.xy, sin(t * 2.6 + seed) * 0.06 * calm);
                 }
                 else if (phase == 5)
                 {
                     // colour bomb: wobble and breathe
-                    pos.xy  = Rot(pos.xy, sin(t * _WiggleSpeed * 0.6 + seed) * 0.1);
-                    pos.xy *= 1.0 + sin(t * _PulseSpeed) * _PulseAmount * 0.45;
+                    pos.xy  = Rot(pos.xy, sin(t * _WiggleSpeed * 0.6 + seed) * 0.1 * calm);
+                    pos.xy *= 1.0 + sin(t * _PulseSpeed) * _PulseAmount * 0.45 * calm;
                 }
                 else if (phase == 6)
                 {
                     // target: gentle float
-                    pos.xy *= 1.0 + sin(t * 2.2 + seed) * 0.025;
+                    pos.xy *= 1.0 + sin(t * 2.2 + seed) * 0.025 * (1.0 - still);
                 }
 
                 o.vertex = UnityObjectToClipPos(pos);
                 o.uv     = TRANSFORM_TEX(v.texcoord, _MainTex);
                 o.local  = local;
+                o.state  = state;
                 o.color  = v.color * _Color * _RendererColor;
 
                 #ifdef PIXELSNAP_ON
@@ -239,10 +285,12 @@ Shader "FruitBlast/CellSlotItem"
             fixed4 frag(v2f i) : SV_Target
             {
                 float2 uv    = i.uv;
-                float2 lc    = i.local;
+                float2 lc;
                 float  t     = _Time.y;
-                float  seed  = _SwayOffset;
-                int    phase = (int)round(_Phase);
+                float  seed  = i.state.y;
+                float2 fcell;
+                lc = LocalUV(i.uv, fcell);                      // per pixel: exact inside the cell
+                int    phase = (int)PhaseOf(fcell);
 
                 fixed4 col = tex2D(_MainTex, uv) * i.color;
 
@@ -336,9 +384,9 @@ Shader "FruitBlast/CellSlotItem"
                 {
                     // normal: slow breathing plus a quick glint once every ~7 s per tile
                     // (the band spends ~0.45 s of each 7 s cycle crossing the piece)
-                    col.rgb *= 0.97 + 0.03 * sin(t * 0.85 + seed);
+                    col.rgb *= 0.97 + 0.03 * sin(t * 0.85 + seed) * (1.0 - step(1.5, _FB_IdleReduce));
                     float sweep = frac((t + seed * 7.3) / 7.0) * 30.0 - 0.8;
-                    float s = Band(lc.x * 0.8 + lc.y - sweep, 0.1);
+                    float s = Band(lc.x * 0.8 + lc.y - sweep, 0.1) * (1.0 - step(0.5, _FB_IdleReduce));
                     col.rgb += s * s * 0.3 * body;
                 }
 

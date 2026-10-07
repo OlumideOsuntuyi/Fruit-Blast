@@ -1,0 +1,7 @@
+# Trailer media is large; keep it out of git. The README and the edit list stay tracked.
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.png
+*.jpg

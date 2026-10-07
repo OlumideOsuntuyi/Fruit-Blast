@@ -126,7 +126,9 @@ namespace FruitBlast.Backdrops
             }
             var info = board._info;
             if (info == null || info.data == null) return 0;
-            if (info.state is GameData.GameState.none or GameData.GameState.quit) return 0;
+            // a finished level keeps its backdrop behind the results until the map comes back
+            if (info.state is GameData.GameState.none or GameData.GameState.quit
+                && !FruitBlast.UI.Farm.FarmUiRoot.BoardOnScreen) return 0;
             return (int)ThemeFor(info.data);
         }
 
@@ -146,7 +148,7 @@ namespace FruitBlast.Backdrops
         {
             // unscaled so the scene lives on while the game is paused; a fixed step when frames are captured
             float dt = Mathf.Min(Time.captureDeltaTime > 0f ? Time.captureDeltaTime : Time.unscaledDeltaTime, 0.1f);
-            time += dt;
+            if (FruitBlast.Quality.FarmQuality.Current.backdrop > 0) time += dt;
             int want = Desired();
             if (want != shown)
             {
@@ -170,8 +172,11 @@ namespace FruitBlast.Backdrops
 
             if (!Mathf.Approximately(fade, fadeTarget)) fade = Mathf.MoveTowards(fade, fadeTarget, dt / 0.45f);
             if (shown == 0 || root == null) return;
-            Animate(dt);
+            // Saver / "moving backgrounds" off: critters and clouds hold still (the sway shader reads a global)
+            Animate(FruitBlast.Quality.FarmQuality.Current.backdrop > 0 ? dt : 0f);
         }
+
+        Vector3 tiltOffset;
 
         void LateUpdate()
         {
@@ -180,6 +185,12 @@ namespace FruitBlast.Backdrops
             if (cam == null || !cam.orthographic) return;
             if (maskedCam != cam) HideMenuLayer(true);
             Layout();
+            // tilt parallax: the whole scene drifts a touch against the phone's tilt (Tilt effects on)
+            if (FruitBlast.Quality.FarmQuality.Tilt && FruitBlast.Quality.FarmQuality.Current.backdrop >= 2)
+            {
+                tiltOffset = Vector3.Lerp(tiltOffset, new Vector3(-Input.acceleration.x * 0.35f, -Input.acceleration.y * 0.12f, 0f), Time.unscaledDeltaTime * 4f);
+                root.position += tiltOffset;
+            }
         }
 
         static Camera FindCamera()

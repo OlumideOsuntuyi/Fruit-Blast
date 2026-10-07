@@ -56,7 +56,7 @@ namespace FruitBlast.FX
         public bool animateFish = true;
 
         [Header("Sorting (Default layer)")]
-        public int underSortingOrder = 1;
+        public int underSortingOrder = BoardLayers.FxUnder;
         public int overSortingOrder = 60;
         public int textSortingOrder = 80;
         public int flyerSortingOrder = 70;

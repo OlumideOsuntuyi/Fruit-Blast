@@ -41,6 +41,10 @@ namespace FruitBlast.FX
         AnimateInEffect comboIn;
         GradientTint comboGradient;
         float comboTime = -1f;
+        // Fruit Stand "liquid text": the word fills with its juice colour, which sloshes as it tilts
+        Gradient liquidGradient, sourceGradient;
+        readonly GradientColorKey[] liquidKeys = new GradientColorKey[5];
+        readonly GradientAlphaKey[] liquidAlpha = { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 1f) };
         Vector3 comboAnchor;
         float comboScale = 1f;
 
@@ -174,6 +178,15 @@ namespace FruitBlast.FX
             L.shadow.enabled = true;
             L.shadow.offset = new Vector2(0.03f, -0.16f);
             L.shadow.color = new Color(0.1f, 0f, 0.15f, 0.45f);
+            if (FruitBlast.UI.Farm.FarmTheme.Active.IsStand)
+            {
+                // printed in brown ink with a kraft-card edge instead of candy purple
+                L.outline.color = new Color(0.17f, 0.11f, 0.07f, 1f);
+                L.outline.colorSecondary = new Color(0.36f, 0.24f, 0.14f, 1f);
+                L.extrude.nearColor = new Color(0.66f, 0.49f, 0.29f, 1f);
+                L.extrude.farColor = new Color(0.36f, 0.24f, 0.13f, 1f);
+                L.shadow.color = new Color(0.17f, 0.11f, 0.07f, 0.4f);
+            }
             comboFx.SetDirty();
         }
 
@@ -183,7 +196,9 @@ namespace FruitBlast.FX
             if (!Ready || string.IsNullOrEmpty(word)) return;
             EnsureCombo();
             comboText.text = word;
+            sourceGradient = gradient;
             comboGradient.gradient = gradient;
+            comboGradient.angle = 90f;
             comboAnchor = worldPos;
             comboScale = cellSize * scale;
             comboText.transform.position = worldPos;
@@ -215,6 +230,27 @@ namespace FruitBlast.FX
             s.text.gameObject.SetActive(true);
         }
 
+        /// <summary>
+        /// Juice rises inside the letters and rocks from side to side: the gradient is rebuilt with a
+        /// hard juice line (and a light foam band) and its angle tilts. Juicy tier and up only.
+        /// </summary>
+        void Slosh(float t)
+        {
+            if (sourceGradient == null || !FruitBlast.UI.Farm.FarmTheme.Active.IsStand || FruitBlast.Quality.FarmQuality.Liquid < 2) return;
+            liquidGradient ??= new Gradient { mode = GradientMode.Blend };
+            Color juice = sourceGradient.Evaluate(0f), top = Color.Lerp(sourceGradient.Evaluate(1f), Color.white, 0.55f);
+            float level = Mathf.Clamp01(0.3f + (t - ComboIn) * 0.8f) * 0.62f + Mathf.Sin(t * 6f) * 0.03f;
+            liquidKeys[0] = new GradientColorKey(juice * 0.8f, 0f);
+            liquidKeys[1] = new GradientColorKey(juice, Mathf.Max(0.01f, level - 0.03f));
+            liquidKeys[2] = new GradientColorKey(Color.Lerp(juice, Color.white, 0.75f), level);
+            liquidKeys[3] = new GradientColorKey(top, Mathf.Min(0.99f, level + 0.05f));
+            liquidKeys[4] = new GradientColorKey(top, 1f);
+            liquidGradient.SetKeys(liquidKeys, liquidAlpha);
+            comboGradient.gradient = liquidGradient;
+            comboGradient.angle = 90f + Mathf.Sin(t * 4.2f) * 9f;
+            comboFx.SetDirty();
+        }
+
         // ─────────────────────────────────────────────────────────── tick
 
         public void Tick(float dt)
@@ -230,6 +266,7 @@ namespace FruitBlast.FX
                 else if (comboTime < ComboIn + ComboHold)
                 {
                     comboIn.progress = 1f;
+                    Slosh(comboTime);
                     float k = (comboTime - ComboIn) / ComboHold;
                     comboText.transform.position = comboAnchor + Vector3.up * (k * 0.25f * comboScale);
                 }

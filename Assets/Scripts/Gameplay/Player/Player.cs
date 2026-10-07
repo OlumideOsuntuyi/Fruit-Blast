@@ -36,6 +36,12 @@ namespace FruitBlast.Player
         {
             return data.Coins();
         }
+        /// <summary>Seconds until the next life regenerates (only meaningful below the maximum).</summary>
+        public float TimeTillNextHeart()
+        {
+            return data != null ? data.TimeTillNextHeart() : 0f;
+        }
+        public bool HasLoaded => data != null;
         public bool Purchase(int id)
         {
             return data.Purchase(id);

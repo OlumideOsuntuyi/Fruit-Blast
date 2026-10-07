@@ -1,0 +1,25 @@
+segment,motion graphics clip,timeline in (s),timeline out (s),gameplay source,source in (s),source out (s),shown as
+open,MG01_open.mp4,0.000,7.946,(graphics only),,,
+swipe,MG02_swipe.mp4,7.946,13.814,S02_first_matches.mp4,0.667,6.535,phone
+specials,MG03_specials.mp4,13.814,15.770,S03_stitched.mp4,2.167,4.123,full
+specials,MG03_specials.mp4,15.770,17.726,S04_jam_jar.mp4,2.533,4.489,full
+specials,MG03_specials.mp4,17.726,19.682,S05_bee.mp4,2.050,4.006,full
+specials,MG03_specials.mp4,19.682,21.638,S06_basket.mp4,2.733,4.689,full
+combos,MG04_combos.mp4,21.638,23.594,S07_combo_line_jar.mp4,0.867,2.823,phone
+combos,MG04_combos.mp4,23.594,25.550,S08_combo_line_line.mp4,1.067,3.023,phone
+levels,MG05_levels.mp4,25.550,26.528,S18_world_meadow.mp4,0.967,1.945,phone
+levels,MG05_levels.mp4,26.528,27.506,S18_world_beach.mp4,0.967,1.945,phone
+levels,MG05_levels.mp4,27.506,28.484,S18_world_orchard.mp4,0.917,1.895,phone
+levels,MG05_levels.mp4,28.484,29.462,S18_world_pier.mp4,0.967,1.945,phone
+levels,MG05_levels.mp4,29.462,30.440,S14_conveyor.mp4,0.850,1.828,phone
+levels,MG05_levels.mp4,30.440,31.418,S15_river.mp4,0.750,1.728,phone
+climax,MG06_climax.mp4,31.418,35.330,S09_basket_basket.mp4,0.933,4.845,full
+modes,MG07_modes.mp4,35.330,39.242,S11_liquid.mp4,0.817,4.729,phoneL
+modes,MG07_modes.mp4,35.330,39.242,S16_gravity.mp4,0.850,4.762,phoneC
+modes,MG07_modes.mp4,35.330,39.242,S17_freedom.mp4,0.783,4.695,phoneR
+obstacles,MG08_obstacles.mp4,39.242,41.198,S12_obstacles.mp4,0.500,2.456,full
+obstacles,MG08_obstacles.mp4,41.198,43.154,S13_ice.mp4,0.867,2.823,full
+friends,MG09_friends.mp4,43.154,47.066,S21_friends.mp4,0.550,4.462,phone
+win,MG10_win.mp4,47.066,48.616,S20_win_frenzy_results.mp4,14.467,16.017,full
+win,MG10_win.mp4,48.616,50.978,S20_win_frenzy_results.mp4,18.017,20.379,full
+end,MG11_end.mp4,50.978,60.000,S18_world_meadow.mp4,0.000,9.022,phone

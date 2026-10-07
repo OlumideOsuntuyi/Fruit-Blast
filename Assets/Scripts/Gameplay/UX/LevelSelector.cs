@@ -27,6 +27,13 @@ public class LevelSelector : Singleton<LevelSelector>
     /// </summary>
     public void OnOpen()
     {
+        // the farm map replaces this list: don't build a thousand hidden buttons
+        if (FruitBlast.UI.Farm.FarmUiRoot.Instance != null)
+        {
+            OnClose();
+            ScreenManager.Set("Menu", 0);
+            return;
+        }
         MegaUtils.ClearChildren(UI.content);
         if (building != null) StopCoroutine(building);
         building = null;

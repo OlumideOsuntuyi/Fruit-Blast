@@ -161,6 +161,10 @@ namespace FruitBlast
         public float gravityShiftInterval;
         public int gravityShiftTrigger = -1;
         public string designer;
+        /// <summary>Liquid levels: slots the liquid starts in (0 = one). Absent in older packs.</summary>
+        public int liquidSources;
+        /// <summary>Liquid levels: juice flavour 1 orange, 2 berry, 3 apple, 4 grape (0 = by level). Absent in older packs.</summary>
+        public int liquidFlavour;
 
         public LevelInfo ToLevel(int index)
         {
@@ -179,6 +183,8 @@ namespace FruitBlast
                 freedomReleaseAmount = freedomAmount,
                 freedomLockLevels = freedomLock,
                 liquidFillAmount = liquidAmount,
+                liquidSources = liquidSources,
+                liquidFlavour = liquidFlavour,
                 gravity = (LevelInfo.Gravity)gravity,
                 backdrop = backdrop,
                 agentWinRate = winRate,
@@ -218,6 +224,8 @@ namespace FruitBlast
                 freedomAmount = info.freedomReleaseAmount,
                 freedomLock = info.freedomLockLevels,
                 liquidAmount = info.liquidFillAmount,
+                liquidSources = info.liquidSources,
+                liquidFlavour = info.liquidFlavour,
                 types = sb.ToString(),
                 gravity = (int)info.gravity,
                 backdrop = info.backdrop,

@@ -118,7 +118,48 @@ fruit sliding in diagonally.
 | **Clean** (juice splash) | Wash every stain | Pop fruit on top of the stains; two-layer stains need two pops. |
 | **Demolish** (crate) | Clear every blocker | Jam that spreads adds to the goal, so clear jam early. Stone needs specials. |
 | **Freedom** | Release the locked fruit | Each pop in the 8 cells around a locked fruit loosens it. Locked fruit can't be matched or blasted. |
-| *Liquid* | *Fill cells with liquid* | *Available in the engine but not in the current pack.* |
+| **Liquid** | Fill the shown number of cells with juice | Juice starts in one cell (two on some levels) and flows into cleared cells next to it. See below. |
+
+### Liquid
+
+- Juice starts in one random cell (some levels start it in two) and **flows into cells that were
+  just cleared** next to it, then on through any cleared cells connected to those. Each move, every
+  cascade step lets the juice spread before new fruit fall in.
+- A filled cell **stays filled** even when fruit fall back in. The goal counts filled cells,
+  including the starting ones ("Fill 30 with juice").
+- Only normal cells take juice: holes and blockers don't. Frozen or chained fruit don't pop, so
+  they hold the juice back until they are cleared. Clear the fruit next to the juice.
+- Juice keeps flowing through the bonus round. When gravity shifts, the surface re-forms for the
+  new direction. A saved game keeps every filled cell.
+- Every Liquid level picks a **flavour** (orange, berry, apple, grape) that only changes the colour.
+- The pack's Liquid levels start at level 96 (a gentle intro that fills about a third of the
+  board) and then come up roughly once in ten Collect/Score slots, asking for 45 to 70 percent of
+  the fruit cells, a little more on later levels. They get two extra moves over the level they
+  replaced, and their bot win rate is tuned against the same curve as every other mode.
+
+**Tuning the look.** `Assets/Resources/Liquid/FluidSettings.asset` (create it with
+**Tools ▸ Fruit Blast ▸ Liquid ▸ Create Fluid Settings**; the editor also makes it on load) holds
+every visual setting, and is loaded by `LiquidBinder` at run time:
+
+| Group | What it does |
+|---|---|
+| Shader | The fluid shader. Keep it assigned: the asset is what puts the shader into a build. |
+| Colour | `Depth Gradient` is the orange juice (surface to deep colour); `Alpha` is the opacity. Berry, apple and grape use built-in gradients in `FluidSettings.GradientFor`. |
+| Surface / Waves | Wave height, length, speed and octaves along the free surface. Keep octaves at 1 on low-end phones. |
+| Noise | Soft colour variation and its drift speed. |
+| Bubbles | Rate, size range, rise speed, wobble, lifetime and pool size. Ambient bubbles rise from filled cells. |
+| Flow | `Viscosity` slows waves, noise and bubbles (0 watery, 1 syrupy). |
+| Edge / Meniscus | The bright glossy rim where juice meets an empty cell. |
+| Fill Animation | How long a newly filled cell takes to fade in. |
+
+Per level, `liquidSources` (how many starting cells; more is easier) and `liquidFlavour`
+(1 orange, 2 berry, 3 apple, 4 grape; 0 picks one from the level number) are set in the Board
+Creator's Liquid panel, or as `liquidSources` / `liquidFlavour` in `FruitLevels.json` (both optional).
+
+**Variants not built yet.** Two juices with their own colour per source (see the Juice Press idea in
+`GAMEPLAY_IDEAS.md`); named target cells (barrels) to fill instead of a count; juice that drains
+away on a timer; a special fruit that pours juice into a chosen row or column; a rising tide
+that fills from the bottom each move regardless of matches.
 
 ## 8. Worlds, loading and feel
 
@@ -166,7 +207,7 @@ Nothing is authored level by level; each level is a combination of:
    | 18 | Stains, Clean | | 80 | Conveyor loops |
    | 25 | Crates | | 90 | Freedom |
    | 32 | Chains, Unchain | | | |
-   | 40 | Rivers | | | |
+   | 40 | Rivers | | 96 | Liquid |
 
 4. **Settings and targets:** colours (4 early, then mostly 5, sometimes 4 or 6), goal amounts,
    hit points, lock levels, patterns for each tile type (rows, rings, checkers, clusters, walls,
@@ -177,7 +218,10 @@ Nothing is authored level by level; each level is a combination of:
    and a much harder one every 10th, each followed by a breather. Levels the bot can't finish are
    redesigned lighter; levels it breezes through are redesigned heavier.
 
-The current pack: 175 Collect, 98 Score, 187 Thaw, 112 Unchain, 193 Clean, 181 Demolish and
-54 Freedom levels, 14 to 23 moves on average depending on the mode. Tweak the curve, the
+The current pack: 165 Collect, 88 Score, 187 Thaw, 112 Unchain, 193 Clean, 181 Demolish,
+54 Freedom and 20 Liquid levels, 14 to 23 moves on average depending on the mode. The Liquid
+levels were made by converting about one in ten Collect/Score levels from level 96 on (the
+board and its tiles, such as ice or blockers, stay as they were), then tuning the amount against
+the bot. Tweak the curve, the
 seed or the settings in **FruitBlast ▸ Level Agent** and regenerate in about 15 seconds, or
 hand-edit any level in **FruitBlast ▸ Board Creator**.

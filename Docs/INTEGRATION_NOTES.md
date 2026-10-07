@@ -90,14 +90,18 @@ GameEvents.RaiseLevelStarted(info);
 ```
 (You can delete the old `UI.targetItem.sprite = …` / `UI.loadingScreen.OnClose()` lines.)
 
-**4. Liquid before-gravity hook** — in `OnClear()`, just before `await CheckGravity();`:
+**4. Liquid before-gravity hook (applied)** — in `OnClear()`, just before `popping = false;` and
+`await CheckGravity();`:
 ```csharp
 if (checkGrav)
 {
     GameEvents.RaiseBeforeGravity(matchedItems);
+    popping = false;
     await CheckGravity();
 }
 ```
+`LevelModeRunner` passes it on to `LiquidSystem.OnBeforeGravity`. The liquid is drawn by
+`LiquidBinder` / `LiquidRenderer` with no scene setup.
 
 **5. Result panel via events** — where the game ends (in `HandleEndGame` / `UseRemainingMoves`),
 keep your `Player`/`PlayerHistory` submission and add:

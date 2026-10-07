@@ -15,7 +15,7 @@ MonoBehaviour:
   itemName: Cucumber
   itemID: 2
   phases:
-  - icon: {fileID: -513590313336307935, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
+  - icon: {fileID: 7765003652150644304, guid: 88f7bcc59dab429e3728e3095fffccbe, type: 3}
     phase: 0
     reward: 30
     sizeMultiplier: 0.6
@@ -52,7 +52,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: -513590313336307935, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
+  - icon: {fileID: -7415073166554397103, guid: 88f7bcc59dab429e3728e3095fffccbe, type: 3}
     phase: 1
     reward: 400
     sizeMultiplier: 0.8
@@ -89,7 +89,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: -513590313336307935, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
+  - icon: {fileID: 712018843894733821, guid: 88f7bcc59dab429e3728e3095fffccbe, type: 3}
     phase: 2
     reward: 400
     sizeMultiplier: 0.8
@@ -126,7 +126,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: -1125653685376602382, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
+  - icon: {fileID: -8959874627489527083, guid: 88f7bcc59dab429e3728e3095fffccbe, type: 3}
     phase: 3
     reward: 500
     sizeMultiplier: 0.8
@@ -163,7 +163,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: -513590313336307935, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
+  - icon: {fileID: 5247997847542779971, guid: 88f7bcc59dab429e3728e3095fffccbe, type: 3}
     phase: 4
     reward: 100
     sizeMultiplier: 0.8
@@ -200,7 +200,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: 1238036043553056152, guid: 5cc53e35220cba740949c07e1dc9b488, type: 3}
+  - icon: {fileID: -4032534827019832947, guid: 88f7bcc59dab429e3728e3095fffccbe, type: 3}
     phase: 6
     reward: 1000
     sizeMultiplier: 1.3
@@ -237,7 +237,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  - icon: {fileID: -1528386328, guid: 2be81614fb9390f498580c3084e7ebb0, type: 3}
+  - icon: {fileID: -2909125333568653250, guid: 88f7bcc59dab429e3728e3095fffccbe, type: 3}
     phase: 7
     reward: 0
     sizeMultiplier: 0.8

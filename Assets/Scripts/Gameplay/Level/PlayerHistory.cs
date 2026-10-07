@@ -22,6 +22,16 @@ namespace FruitBlast
             }
         }
 
+        /// <summary>The highest level index the player may play (every level below it has been beaten).</summary>
+        public static int MaxLevel
+        {
+            get
+            {
+                TryLoadPlayerHistoryData();
+                return _playerHistoryData.maxLevel;
+            }
+        }
+
         private static string GetLevelPath(int level)
         {
             return Path.Combine(Application.persistentDataPath, "local", "history", "levels", $"level_{level}_data.bin");
@@ -98,7 +108,8 @@ namespace FruitBlast
             string path = Path.Combine(Application.persistentDataPath, "local", "history", "levels");
             if (!Directory.Exists(path)) return;
 
-            Directory.Delete(path);
+            Directory.Delete(path, true);
+            playerHistoryDataLoaded = false;
         }
 
         [System.Serializable]

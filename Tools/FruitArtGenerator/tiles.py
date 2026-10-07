@@ -445,7 +445,7 @@ def ice(hp, solid=False):
     n = dome_normals(cube, 0.2, 1.0)
     frost = fbm(8, 55, 4)
     n = perturb(n, frost * 0.006, 1.0)
-    col = shade(n, ICE, wrap=0.5, spec=1.0, spec_pow=30, rim=0.6)
+    col = shade(n, ICE, wrap=0.6, spec=0.3, spec_pow=18, rim=0.35)   # matte frost, not glossy glass
     thick = {3: 1.0, 2: 0.8, 1: 0.62}[hp]
     alpha = body * (0.16 + 0.12 * thick + (0.42 + 0.22 * thick) * (1.0 - inner) + 0.12 * frost)
     if solid:
@@ -460,11 +460,10 @@ def ice(hp, solid=False):
             cr = sd_polyline(pts, 0.009, 0.003)
             c.over(WHITE, cov(cr) * body * 0.85)
             c.over(ICE.deep, cov(sd_polyline([(x + 0.01, y - 0.012) for x, y in pts], 0.006, 0.002)) * body * 0.35)
-    s1 = sd_box(-0.3, 0.3, 0.07, 0.62, 0.06, math.radians(-40))
-    s2 = sd_box(0.02, 0.3, 0.025, 0.6, 0.02, math.radians(-40))
-    c.over(WHITE, smoothstep(0.03, -0.03, s1) * inner * 0.32)
-    c.over(WHITE, smoothstep(0.02, -0.01, s2) * inner * 0.28)
-    c.over(WHITE, gloss_spot(-0.56, 0.58, 0.14, 0.05, math.radians(40), cube, 0.04, strength=0.9))
+    # rime: feathery frost crystals growing in from the edges instead of glass streaks
+    rime = sat(fbm(22, 71, 4) * 1.6 - 0.55) * smoothstep(-0.55, -0.05, cube)
+    c.over(WHITE, rime * body * 0.55)
+    c.over(WHITE, sat(fbm(60, 72, 2) * 2.0 - 1.2) * inner * 0.25)
     if hp >= 2:
         low = 0.6 if hp == 3 else 0.72
         line = low + 0.05 * np.sin(G.X * 8.0 + 1.0) + 0.06 * (fbm(6, 58, 2) - 0.5)
@@ -479,57 +478,52 @@ def ice(hp, solid=False):
     return c
 
 
-# ------------------------------------------------------------------ chains overlay (2 hp)
+# ------------------------------------------------------------------ twine ties overlay (2 hp)
 
-def chain(c, p0, p1, phase=0):
-    """A steel chain from p0 to p1: face-on rings alternating with edge-on links."""
+TWINE = Pal('#6E5030', '#B08A52', '#E6C993', deep='#453018', rim='#F2DDB4', outline='#2E1E0C')
+
+
+def rope(c, p0, p1, width=0.06, twist=16.0):
+    """A length of garden twine from p0 to p1: two strands twisted together, with fibres."""
+    d = sd_segment(p0[0], p0[1], p1[0], p1[1], width)
     dx, dy = p1[0] - p0[0], p1[1] - p0[1]
     L = math.hypot(dx, dy)
     ux, uy = dx / L, dy / L
-    ang = math.atan2(dy, dx)
-    step = 0.23
-    count = int(L / step)
-    off = (L - (count - 1) * step) * 0.5
-    edge = Canvas()
-    face = Canvas()
-    for i in range(count):
-        t = off + i * step
-        cx, cy = p0[0] + ux * t, p0[1] + uy * t
-        if (i + phase) % 2 == 0:
-            outer = sd_box(cx, cy, 0.165, 0.1, 0.095, ang)
-            ring = np.abs(outer + 0.034) - 0.034
-            n = dome_normals(ring, 0.034, 1.0)
-            face.cast_shadow(cov(ring), 0.006, -0.012, 0.01, 0.5)
-            face.over(shade(n, STEEL, wrap=0.35, spec=1.3, spec_pow=46, rim=0.6), cov(ring))
-        else:
-            bar = sd_segment(cx - ux * 0.16, cy - uy * 0.16, cx + ux * 0.16, cy + uy * 0.16, 0.04)
-            n = dome_normals(bar, 0.04, 1.0)
-            edge.over(shade(n, STEEL, wrap=0.35, spec=1.1, spec_pow=40, rim=0.5), cov(bar))
-    face.under(edge)
-    face.under(c)
-    return face
+    along = (G.X - p0[0]) * ux + (G.Y - p0[1]) * uy
+    across = (G.X - p0[0]) * -uy + (G.Y - p0[1]) * ux
+    strand = np.sin(along * twist + across / width * 1.6)
+    n = dome_normals(d, width, 1.0)
+    n = perturb(n, strand * 0.004, 1.0)
+    col = shade(n, TWINE, wrap=0.55, spec=0.25, spec_pow=16, rim=0.3)
+    col = col * (0.82 + 0.22 * (0.5 + 0.5 * strand))[..., None]
+    fuzz = sat(fbm(90, 73, 2) * 2.0 - 1.3) * smoothstep(width + 0.02, width - 0.01, np.abs(across))
+    c.cast_shadow(cov(d), 0.006, -0.014, 0.012, 0.45)
+    c.over(col, cov(d))
+    c.over(TWINE.light, fuzz * 0.35)
+    return c
 
 
-def padlock(c, cx, cy, s=1.0):
-    outer = sd_box(cx, cy + 0.14 * s, 0.17 * s, 0.22 * s, 0.17 * s)
-    shackle = np.maximum(np.abs(outer + 0.045 * s) - 0.045 * s, (cy - 0.02 * s) - G.Y)
-    c.over(shade(dome_normals(shackle, 0.045 * s, 1.0), STEEL, spec=1.2, spec_pow=46, rim=0.5), cov(shackle))
-    body = sd_box(cx, cy - 0.12 * s, 0.26 * s, 0.21 * s, 0.07 * s)
-    c.cast_shadow(cov(body), 0.0, -0.025 * s, 0.015 * s, 0.4)
-    c.over(OUTLINE, cov(body - 0.02 * s) * 0.9)
-    c.over(shade(dome_normals(body, 0.08 * s, 1.0), GOLD, wrap=0.45, spec=1.0, spec_pow=44, rim=0.5), cov(body))
-    kh = smin(sd_circle(cx, cy - 0.08 * s, 0.05 * s), sd_box(cx, cy - 0.17 * s, 0.022 * s, 0.07 * s, 0.01 * s), 0.01 * s)
-    c.over(hexc('#3A1C00'), cov(kh))
-    c.over(WHITE, gloss_spot(cx - 0.13 * s, cy - 0.03 * s, 0.07 * s, 0.03 * s, math.radians(30), body, 0.02, strength=0.8))
+def bow(c, cx, cy, s=1.0):
+    """A twine bow: two loops, a knot and two tails."""
+    for side in (-1, 1):
+        loop = np.abs(sd_ellipse(cx + side * 0.17 * s, cy + 0.04 * s, 0.17 * s, 0.1 * s, math.radians(side * 18))) - 0.035 * s
+        c.cast_shadow(cov(loop), 0.006, -0.014, 0.012, 0.45)
+        c.over(shade(dome_normals(loop, 0.035 * s, 1.0), TWINE, spec=0.25, spec_pow=16, rim=0.3), cov(loop))
+        tail = sd_polyline(bezier((cx, cy - 0.02 * s), (cx + side * 0.1 * s, cy - 0.2 * s), (cx + side * 0.2 * s, cy - 0.3 * s), 10), 0.034 * s, 0.024 * s)
+        c.over(shade(dome_normals(tail, 0.03 * s, 1.0), TWINE, spec=0.25, spec_pow=16, rim=0.3), cov(tail))
+    knot = sd_circle(cx, cy, 0.07 * s)
+    c.over(shade(dome_normals(knot, 0.06 * s, 1.0), TWINE, spec=0.3, spec_pow=16, rim=0.4), cov(knot))
 
 
 def chains(hp):
+    """The Fruit Stand version of chains: the fruit is tied up with garden twine. Two ties and a
+    bow at 2 hp; one tie left at 1 hp."""
     c = Canvas()
-    c = chain(c, (-0.92, 0.92), (0.92, -0.92), 0)
+    c = rope(c, (-0.9, 0.9), (0.9, -0.9))
     if hp >= 2:
-        c = chain(c, (-0.92, -0.92), (0.92, 0.92), 1)
-        padlock(c, 0.0, -0.02, 0.95)
-    return outlined(c, STEEL.outline, 0.018, 0.45)
+        c = rope(c, (-0.9, -0.9), (0.9, 0.9))
+        bow(c, 0.0, 0.02, 1.0)
+    return outlined(c, TWINE.outline, 0.018, 0.45)
 
 
 # ------------------------------------------------------------------ juice stain floor (2 hp)
@@ -625,10 +619,11 @@ def icon_ice():
 
 
 def icon_chain():
+    """HUD icon for the Unchain goal: a twine bow."""
     c = Canvas()
-    c = chain(c, (-0.95, -0.55), (0.95, 0.55), 0)
-    padlock(c, 0.0, -0.05, 1.9)
-    return outlined(c, STEEL.outline, 0.026, 0.35)
+    c = rope(c, (-0.95, -0.4), (0.95, 0.4), 0.08)
+    bow(c, 0.0, 0.0, 2.2)
+    return outlined(c, TWINE.outline, 0.026, 0.35)
 
 
 def icon_stain():

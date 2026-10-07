@@ -16,6 +16,7 @@ import fxcore
 fxcore.use_grid(1024)
 import fruits as F  # noqa: E402
 import specials as S  # noqa: E402
+import farm_specials as FS  # noqa: E402
 
 SS = 4
 VARIANTS = ['normal', 'stripeH', 'stripeV', 'bomb', 'fish', 'target', 'locked']
@@ -32,8 +33,8 @@ def job_list():
 
 def render(fruit, variant):
     if fruit == 'colorbomb':
-        cv = S.colorbomb()
-        outline = S.BOMB.outline
+        cv = FS.basket()                          # harvest basket
+        outline = FS.WICKER.outline
     else:
         fn = getattr(F, fruit)
         pal = F.BODY_PAL[fruit]
@@ -41,13 +42,13 @@ def render(fruit, variant):
         if variant == 'normal':
             cv = fn()
         elif variant == 'stripeH':
-            cv = fn(S.stripe_mod('h', pal))
+            cv = FS.stitched(fn, pal, 'h')          # stitched fruit: the seam unzips the row
         elif variant == 'stripeV':
-            cv = fn(S.stripe_mod('v', pal))
+            cv = FS.stitched(fn, pal, 'v')
         elif variant == 'bomb':
-            cv = S.wrapped(fn, pal)
+            cv = FS.jam_jar(fn, pal)                # jam jar
         elif variant == 'fish':
-            cv = S.fish(fruit)
+            cv = FS.bee(fruit)                      # bee
         elif variant == 'target':
             return S.target(fn, pal), None          # already outlined inside
         elif variant == 'locked':
@@ -104,7 +105,8 @@ if __name__ == '__main__':
     jobs = [(f, v, pdir) for f, v in job_list()
             if only is None or f in only or v in only or f'{f}_{v}' in only]
     t0 = time.time()
-    with Pool(min(len(jobs), os.cpu_count() or 4)) as pool:
+    workers = int(os.environ.get("FB_WORKERS", "6"))   # each worker holds ~1 GB of float canvases
+    with Pool(min(len(jobs), workers, os.cpu_count() or 4)) as pool:
         for name, dt in pool.imap_unordered(work, jobs):
             print(f'{name:28s} {dt:5.1f}s', flush=True)
     contact_sheet(pdir, os.path.join(out, 'pieces_sheet.png'))

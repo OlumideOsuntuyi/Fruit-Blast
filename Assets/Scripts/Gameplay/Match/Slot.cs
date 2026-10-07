@@ -71,6 +71,9 @@ namespace FruitBlast
         /// Chips one layer off an obstacle. <paramref name="fromSpecial"/> marks hits from striped,
         /// bomb or fish specials — the only thing that can crack stone.
         /// </summary>
+        /// <summary>Raised when an obstacle takes a hit: the slot, and true when that was its last layer.</summary>
+        public static event System.Action<Slot, bool> ObstacleHit;
+
         public void Break(bool fromSpecial = false)
         {
             if (!fromSpecial && ObstacleRules.NeedsSpecial(id)) return;
@@ -80,6 +83,7 @@ namespace FruitBlast
                 if (phase is MatchItem.Phase.breakable_1)
                 {
                     MatchBoard.Instance.queuedPops.Add(pos);
+                    ObstacleHit?.Invoke(this, true);
                 }
                 else
                 {
@@ -88,6 +92,7 @@ namespace FruitBlast
                     {
                         display.Set(this);
                     }
+                    ObstacleHit?.Invoke(this, false);
                 }
             }
         }

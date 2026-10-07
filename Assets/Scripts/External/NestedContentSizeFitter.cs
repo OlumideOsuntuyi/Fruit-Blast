@@ -70,9 +70,11 @@ public class NestedContentSizeFitter : UIBehaviour, ILayoutSelfController, ILayo
     public virtual float minWidth { get { return -1; } }
     public virtual float preferredWidth { get { return -1; } }
     public virtual float flexibleWidth { get { return -1; } }
+    public virtual float maxWidth { get { return LayoutUtility.DefaultMaxSize; } }
     public virtual float minHeight { get { return -1; } }
     public virtual float preferredHeight { get { return -1; } }
     public virtual float flexibleHeight { get { return -1; } }
+    public virtual float maxHeight { get { return LayoutUtility.DefaultMaxSize; } }
     public virtual int layoutPriority { get { return 0; } }
 
     public virtual void CalculateLayoutInputHorizontal() { }

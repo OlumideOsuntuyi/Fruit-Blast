@@ -654,6 +654,10 @@ namespace FruitBlast.EditorTools
                     break;
                 case GameMode.Liquid:
                     rec.liquidAmount = Mathf.Max(1, EditorGUILayout.IntField("Cells to fill", rec.liquidAmount));
+                    rec.liquidSources = Mathf.Clamp(EditorGUILayout.IntField(new GUIContent("Sources", "Cells the juice starts in (more = easier)"),
+                        Mathf.Max(1, rec.liquidSources)), 1, 6);
+                    rec.liquidFlavour = EditorGUILayout.Popup("Juice", Mathf.Clamp(rec.liquidFlavour, 0, FluidSettings.FlavourCount),
+                        new[] { "Automatic", "Orange", "Berry", "Apple", "Grape" });
                     break;
                 case GameMode.Thaw: case GameMode.Unchain: case GameMode.Clean: case GameMode.Demolish:
                     rec.tileGoal = Mathf.Max(0, EditorGUILayout.IntField(new GUIContent("Tile goal", "0 = every one on the board"), rec.tileGoal));

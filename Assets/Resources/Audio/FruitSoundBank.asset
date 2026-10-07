@@ -1,0 +1,737 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 687bf210649c94d4e82f1b390329bf4b, type: 3}
+  m_Name: FruitSoundBank
+  m_EditorClassIdentifier: Assembly-CSharp::FruitBlast.Audio.SoundBank
+  entries:
+  - id: ui.tap
+    clips:
+    - {fileID: 8300000, guid: b43a44e2a956b6b4c9536a78e69f32cb, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: Generic button press.
+  - id: ui.back
+    clips:
+    - {fileID: 8300000, guid: 50ebdc5bbfd4b4f42a365c2ddb7f7c37, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: Back or cancel button.
+  - id: ui.open
+    clips:
+    - {fileID: 8300000, guid: 90386ec887ca0954d95eabd02e35227b, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A panel, popup or menu opens.
+  - id: ui.close
+    clips:
+    - {fileID: 8300000, guid: 270db2eb3c8615345b3ca4db062e1240, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A panel, popup or menu closes.
+  - id: ui.toggle
+    clips:
+    - {fileID: 8300000, guid: 83cb031d43f50ee4aae762493d884acc, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A switch or checkbox is flipped.
+  - id: ui.locked
+    clips:
+    - {fileID: 8300000, guid: 4df58d85ca1e215478caa0a3cdef300a, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: Tapping something locked or unavailable.
+  - id: ui.tab
+    clips:
+    - {fileID: 8300000, guid: b8b89dcee9802a849b68ff92ea5cedcb, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: Switching tabs or pages.
+  - id: meta.coin
+    clips:
+    - {fileID: 8300000, guid: ad04f933cf795484f905b43c7cc8833a, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 3
+    pitchStep: 0
+    loop: 0
+    note: Coins are earned or counted up.
+  - id: meta.star
+    clips:
+    - {fileID: 8300000, guid: c11725e8e88da4a489667892d8b34c96, type: 3}
+    - {fileID: 8300000, guid: 7ca6ea112910204438d1994f4de9e3fe, type: 3}
+    - {fileID: 8300000, guid: 7056fdc4fa0a5a74e8e350b42c9c57f8, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 3
+    pitchStep: 0.12
+    loop: 0
+    note: A result star lands (step 1 to 3 picks the variant and raises the pitch).
+  - id: meta.level_unlock
+    clips:
+    - {fileID: 8300000, guid: afce1f4dc523a1e4193e56fb4a0cebec, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 3
+    pitchStep: 0
+    loop: 0
+    note: A new level becomes available on the map.
+  - id: meta.area_unlock
+    clips:
+    - {fileID: 8300000, guid: 14a3c85d4f547ad449de5222c7e55bca, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 3
+    pitchStep: 0
+    loop: 0
+    note: A new world or area unlocks.
+  - id: meta.heart_lost
+    clips:
+    - {fileID: 8300000, guid: 7024e817f1b2b50489fcc210458cb6e3, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 3
+    pitchStep: 0
+    loop: 0
+    note: A heart (life) is spent or lost.
+  - id: meta.reward
+    clips:
+    - {fileID: 8300000, guid: 295da3837fdd26040a9a98468cfcb80b, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 3
+    pitchStep: 0
+    loop: 0
+    note: A reward is claimed or a chest opens.
+  - id: meta.map_travel
+    clips:
+    - {fileID: 8300000, guid: 8ec9a35bbafd21948b163b6534e8978a, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 3
+    pitchStep: 0
+    loop: 0
+    note: The map marker hops to the next level.
+  - id: board.swap
+    clips:
+    - {fileID: 8300000, guid: 69bb493af3fc12141b68812530804766, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A swap between two fruits is accepted.
+  - id: board.swap_fail
+    clips:
+    - {fileID: 8300000, guid: 84e2fb2266153054dac337699f9a6e08, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A swap is rejected (no match) and the fruits bounce back.
+  - id: board.land
+    clips:
+    - {fileID: 8300000, guid: 8e98ea953b699ef40b1ee43a43dff041, type: 3}
+    - {fileID: 8300000, guid: 8007f1502fc73c443911ebb7b3432b4f, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.08
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: Fruit settles after falling.
+  - id: board.match
+    clips:
+    - {fileID: 8300000, guid: abbec2acd420e8f4488529743fea29f4, type: 3}
+    - {fileID: 8300000, guid: 49684513db449394aac68a5c88a316f3, type: 3}
+    - {fileID: 8300000, guid: d2152730afd5c274bbb96837e963fea9, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A normal match pops (first pass of a move).
+  - id: board.cascade
+    clips:
+    - {fileID: 8300000, guid: 7e3eace776682e643a71cdbf802c81c8, type: 3}
+    - {fileID: 8300000, guid: 0aeacb41914bf194e8f566d401cf20b6, type: 3}
+    - {fileID: 8300000, guid: 78f1735897d24f24fb6ab9ca5178a527, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0.06
+    loop: 0
+    note: A chain reaction pops (step is combo minus one; pitch climbs).
+  - id: board.special_line_created
+    clips: []
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A striped (line) special fruit is formed.
+  - id: board.special_bomb_created
+    clips:
+    - {fileID: 8300000, guid: deee71318773efb4a82dce907811f0ec, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A bomb special fruit is formed.
+  - id: board.special_rainbow_created
+    clips:
+    - {fileID: 8300000, guid: 4199e7156b597b24d9768455c30652ce, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A colour-bomb or search (fish) special is formed.
+  - id: board.line_blast
+    clips:
+    - {fileID: 8300000, guid: 8e8baffe264720944a4cfdac8da63d8f, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A striped fruit sweeps its row or column.
+  - id: board.bomb
+    clips:
+    - {fileID: 8300000, guid: cc519a1c4949e5a4faf6dbe17741b17c, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A bomb explodes.
+  - id: board.rainbow
+    clips:
+    - {fileID: 8300000, guid: 12568f276061bdc4ab7b155db0b280f3, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A colour bomb fires, or a search fish launches.
+  - id: board.combo_special
+    clips:
+    - {fileID: 8300000, guid: 46145c8835df6cd409c8094a919d417c, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: Two specials are swapped into each other.
+  - id: board.blocker_break
+    clips:
+    - {fileID: 8300000, guid: 5ed7735f439f8ba4881d74fb2efabbca, type: 3}
+    - {fileID: 8300000, guid: e507884b892ba2249b90cd9b837e6f03, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A crate, lock or chain is broken.
+  - id: board.ice_crack
+    clips: []
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: Ice around a fruit cracks.
+  - id: board.stain_clean
+    clips: []
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A juice stain loses a layer.
+  - id: board.target_collect
+    clips:
+    - {fileID: 8300000, guid: eec366ff7355cb24fa00b9a04f408075, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A target fruit is collected.
+  - id: board.no_moves
+    clips:
+    - {fileID: 8300000, guid: c90f9f5a222112749be04061376b6328, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: The board has no possible move (banner appears).
+  - id: board.shuffle
+    clips: []
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: The pieces are shuffled or refilled after no moves.
+  - id: board.reset
+    clips:
+    - {fileID: 8300000, guid: 1b8cc1beee86a6d43b2cde452de242bc, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: The shuffle finishes and the pieces settle.
+  - id: level.start
+    clips:
+    - {fileID: 8300000, guid: de344e3e6659e5440bab744b14827334, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A level begins.
+  - id: level.goal_done
+    clips:
+    - {fileID: 8300000, guid: 5e787f219ed7fc74f8d7610283af4eb4, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: The level goal is reached.
+  - id: level.moves_low
+    clips:
+    - {fileID: 8300000, guid: a8a78f9adb72bc34a954fd1c39e9cede, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: Only a few moves are left (5).
+  - id: level.bonus_round
+    clips:
+    - {fileID: 8300000, guid: 523c487ea82dd2c4394f72e2f71102fa, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: The bonus round starts and the leftover moves turn into specials.
+  - id: level.win
+    clips:
+    - {fileID: 8300000, guid: 942e25c5da35ae844b2a1657a4e07ed8, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: The level is won (result panel).
+  - id: level.lose
+    clips:
+    - {fileID: 8300000, guid: d241cc9bd0f01324092539c20d18da47, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: The level is lost (result panel).
+  - id: level.last_chance
+    clips:
+    - {fileID: 8300000, guid: 8e256d85c8b846d4f91917417854c102, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: The very last move.
+  - id: liquid.pour
+    clips:
+    - {fileID: 8300000, guid: 3692774e0eccb234db28df9fd2bb28a1, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.1
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0.06
+    loop: 0
+    note: Liquid fills another cell (step is the fill count; throttled).
+  - id: liquid.splash
+    clips: []
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: Liquid starts spreading after a move.
+  - id: liquid.fill_done
+    clips:
+    - {fileID: 8300000, guid: 2aa82fb5851e076469adbcadba5a5e76, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: The liquid goal is reached.
+  - id: liquid.drain
+    clips:
+    - {fileID: 8300000, guid: e2da63b3f187a244c96d3a92f50a8466, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: The liquid drains away.
+  - id: char.cheer
+    clips:
+    - {fileID: 8300000, guid: 53572701192008d40a69f048cb4316bc, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: The mascot cheers.
+  - id: char.sad
+    clips:
+    - {fileID: 8300000, guid: 3d5809fc1117dc74bb6792cd301730fd, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: The mascot is sad.
+  - id: char.pop_in
+    clips:
+    - {fileID: 8300000, guid: 18bfa4b3f9a57c14fb8cb01a87707507, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: The mascot pops into view.
+  - id: char.speech
+    clips:
+    - {fileID: 8300000, guid: 261988e009a242a408afcde4dac19f4e, type: 3}
+    volume: 1
+    pitch: {x: 1, y: 1}
+    minInterval: 0.2
+    channel: 2
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A speech bubble appears or a short voice bit plays.
+  - id: music.menu
+    clips:
+    - {fileID: 8300000, guid: 69d5a767ba0e63d4392f689cabaffac3, type: 3}
+    volume: 0.6
+    pitch: {x: 1, y: 1}
+    minInterval: 0
+    channel: 0
+    maxVoices: 1
+    pitchStep: 0
+    loop: 1
+    note: Looping background music for the menu and map.
+  - id: music.level
+    clips:
+    - {fileID: 8300000, guid: 8ce60305ed4a30b45b0a56af1728b434, type: 3}
+    volume: 0.6
+    pitch: {x: 1, y: 1}
+    minInterval: 0
+    channel: 0
+    maxVoices: 1
+    pitchStep: 0
+    loop: 1
+    note: Looping background music while playing a level.
+  - id: music.bonus
+    clips: []
+    volume: 0.6
+    pitch: {x: 1, y: 1}
+    minInterval: 0
+    channel: 0
+    maxVoices: 1
+    pitchStep: 0
+    loop: 1
+    note: Looping music during the bonus round.
+  - id: ui.paper_in
+    clips:
+    - {fileID: 8300000, guid: bb7d926b46dd7a5468e32885f0f38e00, type: 3}
+    - {fileID: 8300000, guid: c65e926867faba24285aeb014fad3418, type: 3}
+    - {fileID: 8300000, guid: 7f07b48b02a4352479a06d3ccea9b610, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A paper sheet or label slaps down (popups arriving).
+  - id: ui.paper_out
+    clips:
+    - {fileID: 8300000, guid: 6993aead568101f4d98b44f582032662, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A sheet is lifted away (popups leaving).
+  - id: ui.stamp
+    clips:
+    - {fileID: 8300000, guid: 38ff7eebeaea0004db9d04513bfdd497, type: 3}
+    - {fileID: 8300000, guid: 2b667115a567f4e4fa074f9d5ea641f9, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: An ink stamp thunks down (grades, rewards, HARD).
+  - id: ui.tag_swing
+    clips:
+    - {fileID: 8300000, guid: 1b50ae8f1e8643c489ebbcb0be47e642, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A hanging tag is flicked and swings on its twine.
+  - id: ui.peg
+    clips:
+    - {fileID: 8300000, guid: 84029755f3210ed4cab2ab448ed724b0, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A clothes peg clips a card in place.
+  - id: ui.sticker_peel
+    clips:
+    - {fileID: 8300000, guid: debb13037188d014ca4c4746fbe84abe, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: A sticker is peeled off or stuck down.
+  - id: ui.jar_fill
+    clips:
+    - {fileID: 8300000, guid: 40cf3118dea9a7d4299fd69434956c2b, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: Jam or juice pours into a jar (score jar, area jars).
+  - id: ui.rosette
+    clips:
+    - {fileID: 8300000, guid: 289056164a941424f91eaeba61730240, type: 3}
+    - {fileID: 8300000, guid: da04ed9f7779d57468793738582591dc, type: 3}
+    - {fileID: 8300000, guid: 8d6f9b078848ba5458ae57b0c9fc70a6, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.05
+    channel: 1
+    maxVoices: 2
+    pitchStep: 0
+    loop: 0
+    note: 'A fair rosette is pinned on (step 1 to 3: white, red, blue).'
+  - id: board.seam_unzip
+    clips:
+    - {fileID: 8300000, guid: 6d23e3da01cfe9f45a4ea58bb5cf0d91, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: 'A stitched fruit fires: its seam unzips along the row or column.'
+  - id: board.jar_pop
+    clips:
+    - {fileID: 8300000, guid: 91f8f757eeeb3bb48b661dd085955294, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: 'A jam jar special fires: the lid pops and jam splashes.'
+  - id: board.bee
+    clips:
+    - {fileID: 8300000, guid: d993fafc2bf652243b33fd3df7d88fe1, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A bee special takes off toward the goal.
+  - id: board.basket
+    clips:
+    - {fileID: 8300000, guid: 983d2e3c58085d843b92c35b0c29b6b1, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A harvest basket gathers every fruit of one colour.
+  - id: fx.pour
+    clips:
+    - {fileID: 8300000, guid: 3083741579b65354483e3c21b219b13c, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: The juice-pour transition between the map and the board.
+  - id: fx.slosh
+    clips:
+    - {fileID: 8300000, guid: 768f5c5e2b0c1b540977404ff59fe46c, type: 3}
+    volume: 1
+    pitch: {x: 0.96, y: 1.04}
+    minInterval: 0.04
+    channel: 2
+    maxVoices: 4
+    pitchStep: 0
+    loop: 0
+    note: A jar or the jam in a button sloshes.

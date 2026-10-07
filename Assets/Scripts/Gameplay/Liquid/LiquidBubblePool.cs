@@ -63,7 +63,8 @@ namespace FruitBlast
             {
                 var go = new GameObject($"LiquidBubble_{i:D2}")
                 {
-                    hideFlags = HideFlags.HideInHierarchy
+                    hideFlags = HideFlags.HideInHierarchy,
+                    layer = parent.gameObject.layer   // same camera layer as the fluid quad
                 };
                 go.transform.SetParent(parent, worldPositionStays: false);
                 go.SetActive(false);

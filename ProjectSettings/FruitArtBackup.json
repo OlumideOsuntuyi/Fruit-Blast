@@ -1,0 +1,341 @@
+{
+    "items": [
+        {
+            "asset": "Assets/Match/Blue.asset",
+            "phase": 0,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -4888718896546230129
+            }
+        },
+        {
+            "asset": "Assets/Match/Blue.asset",
+            "phase": 1,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -4888718896546230129
+            }
+        },
+        {
+            "asset": "Assets/Match/Blue.asset",
+            "phase": 2,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -4888718896546230129
+            }
+        },
+        {
+            "asset": "Assets/Match/Blue.asset",
+            "phase": 3,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 3228903892712671954
+            }
+        },
+        {
+            "asset": "Assets/Match/Blue.asset",
+            "phase": 4,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -4888718896546230129
+            }
+        },
+        {
+            "asset": "Assets/Match/Blue.asset",
+            "phase": 6,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 2118958311618589481
+            }
+        },
+        {
+            "asset": "Assets/Match/Blue.asset",
+            "phase": 7,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -4888718896546230129
+            }
+        },
+        {
+            "asset": "Assets/Match/Green.asset",
+            "phase": 0,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -513590313336307935
+            }
+        },
+        {
+            "asset": "Assets/Match/Green.asset",
+            "phase": 1,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -513590313336307935
+            }
+        },
+        {
+            "asset": "Assets/Match/Green.asset",
+            "phase": 2,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -513590313336307935
+            }
+        },
+        {
+            "asset": "Assets/Match/Green.asset",
+            "phase": 3,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -1125653685376602382
+            }
+        },
+        {
+            "asset": "Assets/Match/Green.asset",
+            "phase": 4,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -513590313336307935
+            }
+        },
+        {
+            "asset": "Assets/Match/Green.asset",
+            "phase": 6,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 1238036043553056152
+            }
+        },
+        {
+            "asset": "Assets/Match/Green.asset",
+            "phase": 7,
+            "sprite": {
+                "guid": "2be81614fb9390f498580c3084e7ebb0",
+                "localId": -1528386328
+            }
+        },
+        {
+            "asset": "Assets/Match/Orange.asset",
+            "phase": 0,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 756911166660455246
+            }
+        },
+        {
+            "asset": "Assets/Match/Orange.asset",
+            "phase": 1,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 756911166660455246
+            }
+        },
+        {
+            "asset": "Assets/Match/Orange.asset",
+            "phase": 2,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 756911166660455246
+            }
+        },
+        {
+            "asset": "Assets/Match/Orange.asset",
+            "phase": 3,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 6961653080833796888
+            }
+        },
+        {
+            "asset": "Assets/Match/Orange.asset",
+            "phase": 4,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 756911166660455246
+            }
+        },
+        {
+            "asset": "Assets/Match/Orange.asset",
+            "phase": 6,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 403005533434085257
+            }
+        },
+        {
+            "asset": "Assets/Match/Orange.asset",
+            "phase": 7,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 756911166660455246
+            }
+        },
+        {
+            "asset": "Assets/Match/Purple.asset",
+            "phase": 0,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 6266472923241529454
+            }
+        },
+        {
+            "asset": "Assets/Match/Purple.asset",
+            "phase": 1,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 6266472923241529454
+            }
+        },
+        {
+            "asset": "Assets/Match/Purple.asset",
+            "phase": 2,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 6266472923241529454
+            }
+        },
+        {
+            "asset": "Assets/Match/Purple.asset",
+            "phase": 3,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 7021449457718125206
+            }
+        },
+        {
+            "asset": "Assets/Match/Purple.asset",
+            "phase": 4,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 6266472923241529454
+            }
+        },
+        {
+            "asset": "Assets/Match/Purple.asset",
+            "phase": 6,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -5282911695883833476
+            }
+        },
+        {
+            "asset": "Assets/Match/Purple.asset",
+            "phase": 7,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 6266472923241529454
+            }
+        },
+        {
+            "asset": "Assets/Match/Red.asset",
+            "phase": 0,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 8633881525917383573
+            }
+        },
+        {
+            "asset": "Assets/Match/Red.asset",
+            "phase": 1,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 8633881525917383573
+            }
+        },
+        {
+            "asset": "Assets/Match/Red.asset",
+            "phase": 2,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 8633881525917383573
+            }
+        },
+        {
+            "asset": "Assets/Match/Red.asset",
+            "phase": 3,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 2091829175261615561
+            }
+        },
+        {
+            "asset": "Assets/Match/Red.asset",
+            "phase": 4,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 8633881525917383573
+            }
+        },
+        {
+            "asset": "Assets/Match/Red.asset",
+            "phase": 6,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -1771866121167276815
+            }
+        },
+        {
+            "asset": "Assets/Match/Red.asset",
+            "phase": 7,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 8633881525917383573
+            }
+        },
+        {
+            "asset": "Assets/Match/Yellow.asset",
+            "phase": 0,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 7357123456376359846
+            }
+        },
+        {
+            "asset": "Assets/Match/Yellow.asset",
+            "phase": 1,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 7357123456376359846
+            }
+        },
+        {
+            "asset": "Assets/Match/Yellow.asset",
+            "phase": 2,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 7357123456376359846
+            }
+        },
+        {
+            "asset": "Assets/Match/Yellow.asset",
+            "phase": 3,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -3531878321590394162
+            }
+        },
+        {
+            "asset": "Assets/Match/Yellow.asset",
+            "phase": 4,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 7357123456376359846
+            }
+        },
+        {
+            "asset": "Assets/Match/Yellow.asset",
+            "phase": 6,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": -7343860702648896561
+            }
+        },
+        {
+            "asset": "Assets/Match/Yellow.asset",
+            "phase": 7,
+            "sprite": {
+                "guid": "5cc53e35220cba740949c07e1dc9b488",
+                "localId": 7357123456376359846
+            }
+        }
+    ],
+    "scenes": []
+}

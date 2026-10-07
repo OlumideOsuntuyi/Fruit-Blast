@@ -35,10 +35,10 @@ namespace FruitBlast.EditorTools.Agent
         public const int ChapterSize = 20;
 
         /// <summary>
-        /// Liquid levels need the liquid to be visible: turn this on once a LiquidRenderer is wired
-        /// into the scene (the fill logic itself runs through LevelModeRunner).
+        /// Adds Liquid levels (from <see cref="LiquidAt"/>). The juice is drawn by LiquidBinder, which
+        /// needs no scene setup; the fill logic runs through LevelModeRunner.
         /// </summary>
-        public static bool IncludeLiquid = false;
+        public static bool IncludeLiquid = true;
         public const int ThemeCount = 4;
 
         /// <summary>Win rate the bot should hit, by level: a slow ramp with a hard level every fifth.</summary>
@@ -968,6 +968,7 @@ namespace FruitBlast.EditorTools.Agent
                         break;
                     case GameMode.Liquid:
                         rec.liquidAmount = Math.Max(10, (int)Math.Round(fruit * (0.4 + 0.35 * Math.Min(1.0, Depth + Rand() * 0.3)) * k));
+                        rec.liquidFlavour = 1 + r.Next(FluidSettings.FlavourCount);
                         tags.Insert(0, $"fill {rec.liquidAmount}");
                         rec.targetType = rec.types[0] - '0';
                         break;

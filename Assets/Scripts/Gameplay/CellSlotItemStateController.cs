@@ -14,11 +14,13 @@
 //  DESIGN NOTES
 //  ────────────
 //  • All animation runs on the GPU via _Time — no per-frame CPU uploads.
-//  • Properties are written once per phase/sprite change using MaterialPropertyBlock,
-//    so tiles share the same Material instance. (A property block does stop Unity
-//    batching the tiles together; see the FruitArt README for the batching notes.)
-//  • The sway offset is randomised per-tile on Awake, making every tile on the
-//    board sway independently (no synchronised "wave" effect).
+//  • Nothing is written per tile: the shader reads the phase from the sprite's atlas
+//    column and an idle seed from the tile's board position (see the header of
+//    CellSlotItemShader), so every tile shares the material with no property block
+//    and the board batches. The style values (stripes, sway, colour bomb) live on the
+//    shared material "Cell Item Icon".
+//  • The optional outline is the one per-tile extra: it uses a property block, which
+//    takes only that tile out of the batch.
 //  • Bounds are expanded slightly for phases that use outline or UV-warp effects
 //    so the sprite renderer doesn't cull the extra pixels.
 //  • On bomb pop the icon is detached and handed to BombIconPop (a self-contained
@@ -48,24 +50,8 @@ namespace FruitBlast
         [Tooltip("Outline thickness in texels (pixels). 2–4 works well for most sprites.")]
         [SerializeField] [Range(1f, 8f)] private float outlineWidthPx = 3f;
 
-        [Header("Stripes")]
-        [Tooltip("Number of white stripe lines.")]
-        [SerializeField] [Range(2, 20)]       private int   stripeCount = 6;
-        [Tooltip("Stripe band width in UV space.")]
-        [SerializeField] [Range(0.01f, 0.4f)] private float stripeWidth = 0.08f;
-        [SerializeField] [Range(0f, 1f)]      private float stripeAlpha = 0.75f;
-
-        [Header("Sway")]
-        [Tooltip("Maximum horizontal displacement in local units.")]
-        [SerializeField] [Range(0f, 0.06f)]   private float swayAmount  = 0.018f;
-        [SerializeField] [Range(0f, 3f)]      private float swaySpeed   = 1.2f;
-
-        [Header("Color Bomb")]
-        [SerializeField] [Range(0f,  0.15f)]  private float wiggleStrength = 0.045f;
-        [SerializeField] [Range(1f,  8f)]     private float wiggleSpeed    = 3.5f;
-        [SerializeField] [Range(10f, 120f)]   private float glitterDensity = 45f;
-        [SerializeField] [Range(0f,  0.3f)]   private float pulseAmount    = 0.09f;
-        [SerializeField] [Range(0.5f, 5f)]    private float pulseSpeed     = 2.2f;
+        // Stripe, sway and colour-bomb styling live on the shared "Cell Item Icon" material,
+        // so every tile batches. Edit them there.
 
         [Header("Bomb Pop Explosion")]
         [Tooltip("Peak scale multiplier at the apex of the explosion.")]
@@ -79,22 +65,9 @@ namespace FruitBlast
         [SerializeField] [Range(1f, 1.4f)]    private float boundsExpansion  = 1.1f;
 
         // ── Shader property IDs (cached once at class load) ──────────────────────
-        static readonly int SID_Phase          = Shader.PropertyToID("_Phase");
-        static readonly int SID_StripeCount    = Shader.PropertyToID("_StripeCount");
-        static readonly int SID_StripeWidth    = Shader.PropertyToID("_StripeWidth");
-        static readonly int SID_StripeAlpha    = Shader.PropertyToID("_StripeAlpha");
-        static readonly int SID_WiggleStrength = Shader.PropertyToID("_WiggleStrength");
-        static readonly int SID_WiggleSpeed    = Shader.PropertyToID("_WiggleSpeed");
-        static readonly int SID_GlitterDensity = Shader.PropertyToID("_GlitterDensity");
-        static readonly int SID_PulseAmount    = Shader.PropertyToID("_PulseAmount");
-        static readonly int SID_PulseSpeed     = Shader.PropertyToID("_PulseSpeed");
         static readonly int SID_OutlineEnabled = Shader.PropertyToID("_OutlineEnabled");
         static readonly int SID_OutlineColor   = Shader.PropertyToID("_OutlineColor");
         static readonly int SID_OutlineWidth   = Shader.PropertyToID("_OutlineWidth");
-        static readonly int SID_SwayAmount     = Shader.PropertyToID("_SwayAmount");
-        static readonly int SID_SwaySpeed      = Shader.PropertyToID("_SwaySpeed");
-        static readonly int SID_SwayOffset     = Shader.PropertyToID("_SwayOffset");
-        static readonly int SID_SpriteUV       = Shader.PropertyToID("_SpriteUV");
 
         // ── Runtime ──────────────────────────────────────────────────────────────
         CellSlotItem         item;
@@ -107,8 +80,7 @@ namespace FruitBlast
         // The scale CellSlotItem set on the icon BEFORE we apply our expansion
         Vector3               iconBaseLocalScale = Vector3.one;
 
-        // Per-tile random sway seed; randomised in Awake so each tile is unique
-        float                 swayOffset;
+
 
         // ── Lifecycle ─────────────────────────────────────────────────────────────
 
@@ -116,7 +88,6 @@ namespace FruitBlast
         {
             item       = GetComponent<CellSlotItem>();
             mpb        = new MaterialPropertyBlock();
-            swayOffset = Random.Range(0f, 100f);
 
             // Auto-find icon if not wired up in the Inspector
             if (icon == null)
@@ -159,14 +130,13 @@ namespace FruitBlast
             // so our bounds expansion is layered on top of it, not instead of it.
             iconBaseLocalScale = icon.transform.localScale;
 
-            // Only re-push if something actually changed (a shuffle can swap the sprite
-            // without changing the phase, so the sprite is tracked too)
-            bool outlineChanged = false;    // set to true if you cache outline state too
-            if (phase == lastPhase && icon.sprite == lastSprite && !outlineChanged) return;
+            // Bounds and outline only change with the phase or sprite (a shuffle can swap the
+            // sprite without changing the phase, so the sprite is tracked too)
+            if (phase == lastPhase && icon.sprite == lastSprite) return;
             lastPhase = phase;
             lastSprite = icon.sprite;
 
-            PushShaderProperties(phase);
+            PushOutline();
             UpdateBounds(phase);
         }
 
@@ -185,49 +155,25 @@ namespace FruitBlast
 
         // ── Shader upload ─────────────────────────────────────────────────────────
 
-        void PushShaderProperties(MatchItem.Phase phase)
+        void PushOutline()
         {
+            if (!outlineEnabled)
+            {
+                if (icon.HasPropertyBlock()) icon.SetPropertyBlock(null);
+                return;
+            }
             icon.GetPropertyBlock(mpb);
-
-            mpb.SetFloat(SID_Phase,          PhaseIndex(phase));
-            mpb.SetFloat(SID_StripeCount,    stripeCount);
-            mpb.SetFloat(SID_StripeWidth,    stripeWidth);
-            mpb.SetFloat(SID_StripeAlpha,    stripeAlpha);
-            mpb.SetFloat(SID_WiggleStrength, wiggleStrength);
-            mpb.SetFloat(SID_WiggleSpeed,    wiggleSpeed);
-            mpb.SetFloat(SID_GlitterDensity, glitterDensity);
-            mpb.SetFloat(SID_PulseAmount,    pulseAmount);
-            mpb.SetFloat(SID_PulseSpeed,     pulseSpeed);
-            mpb.SetFloat(SID_OutlineEnabled, outlineEnabled ? 1f : 0f);
+            mpb.SetFloat(SID_OutlineEnabled, 1f);
             mpb.SetColor(SID_OutlineColor,   outlineColor);
             mpb.SetFloat(SID_OutlineWidth,   outlineWidthPx);
-            mpb.SetFloat(SID_SwayAmount,     swayAmount);
-            mpb.SetFloat(SID_SwaySpeed,      swaySpeed);
-            mpb.SetFloat(SID_SwayOffset,     swayOffset);
-            mpb.SetVector(SID_SpriteUV,      SpriteUVRect(icon.sprite));
-
             icon.SetPropertyBlock(mpb);
         }
 
-        /// <summary>
-        /// (uvMin.x, uvMin.y, 1/uvSize.x, 1/uvSize.y) of the sprite inside its texture, so the
-        /// shader can work in 0..1 coordinates local to this tile's art.
-        /// </summary>
-        static Vector4 SpriteUVRect(Sprite sp)
+        /// <summary>A pooled tile is about to show a new piece: forget cached state and pick a new seed.</summary>
+        public void ResetForReuse()
         {
-            if (sp == null || sp.texture == null) return Vector4.zero;
-            if (!sp.packed || sp.packingMode == SpritePackingMode.Rectangle)
-            {
-                Rect r = sp.textureRect;
-                float w = sp.texture.width, h = sp.texture.height;
-                return new Vector4(r.x / w, r.y / h, w / Mathf.Max(1f, r.width), h / Mathf.Max(1f, r.height));
-            }
-            // tightly packed atlas sprite: fall back to the bounds of its mesh UVs
-            var uv = sp.uv;
-            Vector2 min = uv[0], max = uv[0];
-            for (int i = 1; i < uv.Length; i++) { min = Vector2.Min(min, uv[i]); max = Vector2.Max(max, uv[i]); }
-            Vector2 size = Vector2.Max(max - min, new Vector2(1e-5f, 1e-5f));
-            return new Vector4(min.x, min.y, 1f / size.x, 1f / size.y);
+            lastPhase = (MatchItem.Phase)(-1);
+            lastSprite = null;
         }
 
         /// <summary>
